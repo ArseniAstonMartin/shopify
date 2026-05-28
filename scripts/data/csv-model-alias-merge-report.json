@@ -1,0 +1,17 @@
+{
+  "applied": true,
+  "rowsBefore": 7260,
+  "rowsAfter": 7260,
+  "rowsRemovedExactDupes": 0,
+  "mergeCounts": {
+    "Mazda|B Series -> B-Series": 16,
+    "Buick|Lacrosse -> LaCrosse": 12,
+    "Scion|Iq -> iQ": 4,
+    "Scion|Tc -> tC": 11,
+    "Scion|Xd -> xD": 7,
+    "Cadillac|Deville -> DeVille": 6,
+    "BMW|3 Series -> 3-Series": 19,
+    "Saturn|ION -> Ion": 5,
+    "BMW|5 Series -> 5-Series": 8
+  }
+}

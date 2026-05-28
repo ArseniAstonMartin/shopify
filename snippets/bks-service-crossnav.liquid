@@ -1,0 +1,55 @@
+{%- comment -%}
+  Hub pages: comma-separated handle fallbacks per logical page (first existing wins).
+{%- endcomment -%}
+{%- assign cur_handle = page.handle -%}
+{%- assign hub_rows = 'spare-key,spare-key-1,spare-key-2|home-lockout,home-lockout-1|residential-lock-replacement,residential-lock-replacement-1|all-keys-lost,all-keys-lost-1|car-lockout,car-lockout-1|rekeying,rekeying-1|automotive,automotive-1|other-locks,other-locks-1' | split: '|' -%}
+<nav class="bks-svc-nav" aria-label="Related pages and collections">
+  <div class="bks-svc-nav__group">
+    <p class="bks-svc-nav__label">{{ section.settings.cross_nav_services_label | default: 'Locksmith services' }}</p>
+    <ul class="bks-svc-nav__list">
+      {%- for row in hub_rows -%}
+        {%- assign cand = row | split: ',' -%}
+        {%- assign shown = false -%}
+        {%- for h_raw in cand -%}
+          {%- assign h = h_raw | strip -%}
+          {%- assign p = pages[h] -%}
+          {%- if shown == false and p != empty and h != cur_handle -%}
+            <li><a href="{{ p.url }}">{{ p.title }}</a></li>
+            {%- assign shown = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="bks-svc-nav__group">
+    <p class="bks-svc-nav__label">{{ section.settings.cross_nav_shop_label | default: 'Shop' }}</p>
+    <ul class="bks-svc-nav__list">
+      {%- if collections['remote-keys'] != empty -%}
+        <li><a href="{{ collections['remote-keys'].url }}">{{ collections['remote-keys'].title }}</a></li>
+      {%- endif -%}
+      {%- capture bks_hw_nav -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+      {%- assign bks_hw_nav = bks_hw_nav | strip -%}
+      {%- if bks_hw_nav != blank -%}
+        <li>
+          <a href="{{ bks_hw_nav }}">
+            {%- if settings.bks_hardware_equipment_collection != blank -%}
+              {{- settings.bks_hardware_equipment_collection.title -}}
+            {%- else -%}
+              {{- section.settings.cross_nav_hardware_label | default: 'Hardware & equipment' -}}
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endif -%}
+      {%- if collections['hardware-tools'] != empty -%}
+        <li><a href="{{ collections['hardware-tools'].url }}">{{ collections['hardware-tools'].title }}</a></li>
+      {%- endif -%}
+      {%- if collections['other-keys'] != empty -%}
+        <li><a href="{{ collections['other-keys'].url }}">{{ collections['other-keys'].title }}</a></li>
+      {%- endif -%}
+      {%- if collections['smart-keys'] != empty -%}
+        <li><a href="{{ collections['smart-keys'].url }}">{{ collections['smart-keys'].title }}</a></li>
+      {%- endif -%}
+      <li><a href="{{ routes.all_products_collection_url }}">{{ section.settings.cross_nav_all_label | default: 'All products' }}</a></li>
+    </ul>
+  </div>
+</nav>

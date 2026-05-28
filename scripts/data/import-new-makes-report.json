@@ -1,0 +1,143 @@
+{
+  "created": [
+    {
+      "handle": "gap-genesis-2024-oem-smart-remote-key-7-buttons-433mhz-95440t1ab0-2526",
+      "ymm": []
+    },
+    {
+      "handle": "gap-2008-2016-alfa-romeo-mito-3-button-flip-key-delphi-rfk-alf-dlp",
+      "ymm": [
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2008
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2009
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2010
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2011
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2012
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2013
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2014
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2015
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Mito",
+          "year": 2016
+        }
+      ]
+    },
+    {
+      "handle": "gap-genesis-g70-oem-8button-tq8fob4f35-95440ar010-2414",
+      "ymm": [
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2020
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2021
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2022
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2023
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2024
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2025
+        }
+      ]
+    },
+    {
+      "handle": "gap-new-genesis-g70-tq8fob4f35-oem1429",
+      "ymm": [
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2020
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2021
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2022
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2023
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2024
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2025
+        }
+      ]
+    },
+    {
+      "handle": "gap-genesis-g70-6button-tq8fob4f36-95440g9630-oem1978",
+      "ymm": [
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2021
+        },
+        {
+          "make": "Genesis",
+          "model": "g70",
+          "year": 2022
+        }
+      ]
+    }
+  ]
+}

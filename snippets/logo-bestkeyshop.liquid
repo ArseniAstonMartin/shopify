@@ -1,0 +1,30 @@
+{%- liquid
+  assign logo_variant = variant | default: 'default'
+  assign wm_class = 'bks-brand'
+  if logo_variant == 'compact'
+    assign wm_class = wm_class | append: ' bks-brand--compact'
+    assign logo_mark_asset = 'bestkeyshop-logo-mark.png'
+  else
+    assign logo_mark_asset = 'bestkeyshop-logo-crest.png'
+  endif
+-%}
+<span class="{{ wm_class }}">
+  <span class="bks-brand__crest" aria-hidden="true">
+    <img
+      class="bks-brand__crest-img"
+      src="{{ logo_mark_asset | asset_url }}"
+      width="220"
+      height="220"
+      alt=""
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    >
+  </span>
+  <span class="bks-brand__type">
+    <span class="bks-brand__name">
+      <span class="bks-brand__w1">BestKey</span><span class="bks-brand__w2">Shop</span>
+    </span>
+    <span class="bks-brand__tag">Honolulu · automotive keys and remotes</span>
+  </span>
+</span>

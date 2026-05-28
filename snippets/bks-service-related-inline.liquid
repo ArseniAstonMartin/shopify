@@ -1,0 +1,56 @@
+{%- comment -%}
+  Contextual inline links under the hero (per service page handle).
+{%- endcomment -%}
+{%- assign cur = page.handle -%}
+{%- if cur == 'spare-key-1' or cur == 'spare-key-2' -%}{%- assign cur = 'spare-key' -%}
+{%- elsif cur == 'home-lockout-1' -%}{%- assign cur = 'home-lockout' -%}
+{%- elsif cur == 'residential-lock-replacement-1' -%}{%- assign cur = 'residential-lock-replacement' -%}
+{%- elsif cur == 'all-keys-lost-1' -%}{%- assign cur = 'all-keys-lost' -%}
+{%- elsif cur == 'car-lockout-1' -%}{%- assign cur = 'car-lockout' -%}
+{%- elsif cur == 'rekeying-1' -%}{%- assign cur = 'rekeying' -%}
+{%- elsif cur == 'automotive-1' -%}{%- assign cur = 'automotive' -%}
+{%- elsif cur == 'other-locks-1' -%}{%- assign cur = 'other-locks' -%}
+{%- endif -%}
+{%- if cur == 'spare-key' or cur == 'home-lockout' or cur == 'residential-lock-replacement' or cur == 'all-keys-lost' or cur == 'car-lockout' or cur == 'automotive' or cur == 'other-locks' or cur == 'rekeying' -%}
+  <div class="container bks-svc-related-inline">
+    <p class="bks-svc-related-inline__label">Also useful</p>
+    <ul class="bks-svc-related-inline__list">
+      {%- case cur -%}
+        {%- when 'spare-key' -%}
+          {%- if pages['all-keys-lost'] != empty -%}<li><a href="{{ pages['all-keys-lost'].url }}">{{ pages['all-keys-lost'].title }}</a></li>{%- elsif pages['all-keys-lost-1'] != empty -%}<li><a href="{{ pages['all-keys-lost-1'].url }}">{{ pages['all-keys-lost-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['automotive'] != empty -%}<li><a href="{{ pages['automotive'].url }}">{{ pages['automotive'].title }}</a></li>{%- elsif pages['automotive-1'] != empty -%}<li><a href="{{ pages['automotive-1'].url }}">{{ pages['automotive-1'].title }}</a></li>{%- endif -%}
+          {%- if collections['key-blanks'] != empty -%}<li><a href="{{ collections['key-blanks'].url }}">{{ collections['key-blanks'].title }}</a></li>{%- endif -%}
+        {%- when 'home-lockout' -%}
+          {%- if pages['residential-lock-replacement'] != empty -%}<li><a href="{{ pages['residential-lock-replacement'].url }}">{{ pages['residential-lock-replacement'].title }}</a></li>{%- elsif pages['residential-lock-replacement-1'] != empty -%}<li><a href="{{ pages['residential-lock-replacement-1'].url }}">{{ pages['residential-lock-replacement-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['rekeying'] != empty -%}<li><a href="{{ pages['rekeying'].url }}">{{ pages['rekeying'].title }}</a></li>{%- elsif pages['rekeying-1'] != empty -%}<li><a href="{{ pages['rekeying-1'].url }}">{{ pages['rekeying-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['spare-key'] != empty -%}<li><a href="{{ pages['spare-key'].url }}">{{ pages['spare-key'].title }}</a></li>{%- elsif pages['spare-key-1'] != empty -%}<li><a href="{{ pages['spare-key-1'].url }}">{{ pages['spare-key-1'].title }}</a></li>{%- endif -%}
+        {%- when 'residential-lock-replacement' -%}
+          {%- if pages['rekeying'] != empty -%}<li><a href="{{ pages['rekeying'].url }}">{{ pages['rekeying'].title }}</a></li>{%- elsif pages['rekeying-1'] != empty -%}<li><a href="{{ pages['rekeying-1'].url }}">{{ pages['rekeying-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['home-lockout'] != empty -%}<li><a href="{{ pages['home-lockout'].url }}">{{ pages['home-lockout'].title }}</a></li>{%- elsif pages['home-lockout-1'] != empty -%}<li><a href="{{ pages['home-lockout-1'].url }}">{{ pages['home-lockout-1'].title }}</a></li>{%- endif -%}
+          {%- if collections['door-hardware'] != empty -%}<li><a href="{{ collections['door-hardware'].url }}">{{ collections['door-hardware'].title }}</a></li>{%- endif -%}
+        {%- when 'all-keys-lost' -%}
+          {%- if pages['spare-key'] != empty -%}<li><a href="{{ pages['spare-key'].url }}">{{ pages['spare-key'].title }}</a></li>{%- elsif pages['spare-key-1'] != empty -%}<li><a href="{{ pages['spare-key-1'].url }}">{{ pages['spare-key-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['automotive'] != empty -%}<li><a href="{{ pages['automotive'].url }}">{{ pages['automotive'].title }}</a></li>{%- elsif pages['automotive-1'] != empty -%}<li><a href="{{ pages['automotive-1'].url }}">{{ pages['automotive-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['car-lockout'] != empty -%}<li><a href="{{ pages['car-lockout'].url }}">{{ pages['car-lockout'].title }}</a></li>{%- elsif pages['car-lockout-1'] != empty -%}<li><a href="{{ pages['car-lockout-1'].url }}">{{ pages['car-lockout-1'].title }}</a></li>{%- endif -%}
+        {%- when 'car-lockout' -%}
+          {%- if pages['all-keys-lost'] != empty -%}<li><a href="{{ pages['all-keys-lost'].url }}">{{ pages['all-keys-lost'].title }}</a></li>{%- elsif pages['all-keys-lost-1'] != empty -%}<li><a href="{{ pages['all-keys-lost-1'].url }}">{{ pages['all-keys-lost-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['automotive'] != empty -%}<li><a href="{{ pages['automotive'].url }}">{{ pages['automotive'].title }}</a></li>{%- elsif pages['automotive-1'] != empty -%}<li><a href="{{ pages['automotive-1'].url }}">{{ pages['automotive-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['spare-key'] != empty -%}<li><a href="{{ pages['spare-key'].url }}">{{ pages['spare-key'].title }}</a></li>{%- elsif pages['spare-key-1'] != empty -%}<li><a href="{{ pages['spare-key-1'].url }}">{{ pages['spare-key-1'].title }}</a></li>{%- endif -%}
+        {%- when 'automotive' -%}
+          {%- if pages['car-lockout'] != empty -%}<li><a href="{{ pages['car-lockout'].url }}">{{ pages['car-lockout'].title }}</a></li>{%- elsif pages['car-lockout-1'] != empty -%}<li><a href="{{ pages['car-lockout-1'].url }}">{{ pages['car-lockout-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['all-keys-lost'] != empty -%}<li><a href="{{ pages['all-keys-lost'].url }}">{{ pages['all-keys-lost'].title }}</a></li>{%- elsif pages['all-keys-lost-1'] != empty -%}<li><a href="{{ pages['all-keys-lost-1'].url }}">{{ pages['all-keys-lost-1'].title }}</a></li>{%- endif -%}
+          {%- if collections['remote-keys'] != empty -%}<li><a href="{{ collections['remote-keys'].url }}">{{ collections['remote-keys'].title }}</a></li>{%- endif -%}
+        {%- when 'other-locks' -%}
+          {%- if pages['residential-lock-replacement'] != empty -%}<li><a href="{{ pages['residential-lock-replacement'].url }}">{{ pages['residential-lock-replacement'].title }}</a></li>{%- elsif pages['residential-lock-replacement-1'] != empty -%}<li><a href="{{ pages['residential-lock-replacement-1'].url }}">{{ pages['residential-lock-replacement-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['rekeying'] != empty -%}<li><a href="{{ pages['rekeying'].url }}">{{ pages['rekeying'].title }}</a></li>{%- elsif pages['rekeying-1'] != empty -%}<li><a href="{{ pages['rekeying-1'].url }}">{{ pages['rekeying-1'].title }}</a></li>{%- endif -%}
+          {%- capture bks_hw_rel -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+          {%- assign bks_hw_rel = bks_hw_rel | strip -%}
+          {%- if bks_hw_rel != blank -%}<li><a href="{{ bks_hw_rel }}">Equipment &amp; tools</a></li>{%- endif -%}
+        {%- when 'rekeying' -%}
+          {%- if pages['residential-lock-replacement'] != empty -%}<li><a href="{{ pages['residential-lock-replacement'].url }}">{{ pages['residential-lock-replacement'].title }}</a></li>{%- elsif pages['residential-lock-replacement-1'] != empty -%}<li><a href="{{ pages['residential-lock-replacement-1'].url }}">{{ pages['residential-lock-replacement-1'].title }}</a></li>{%- endif -%}
+          {%- if pages['home-lockout'] != empty -%}<li><a href="{{ pages['home-lockout'].url }}">{{ pages['home-lockout'].title }}</a></li>{%- elsif pages['home-lockout-1'] != empty -%}<li><a href="{{ pages['home-lockout-1'].url }}">{{ pages['home-lockout-1'].title }}</a></li>{%- endif -%}
+          {%- if collections['smart-keys'] != empty -%}<li><a href="{{ collections['smart-keys'].url }}">{{ collections['smart-keys'].title }}</a></li>{%- endif -%}
+      {%- endcase -%}
+    </ul>
+  </div>
+{%- endif -%}

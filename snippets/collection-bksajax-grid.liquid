@@ -1,0 +1,24 @@
+{%- assign item = settings -%}
+{%- assign pagination_limit_const = settings.pagination_limit | times: 1 -%}
+{%- assign page_size = current_pagination_limit | default: pagination_limit_const -%}
+{%- assign bks_ajax_view = ajax_view | default: 'bksajax' -%}
+
+{%- paginate collection.products by page_size -%}
+<div class="tt-product-listing row">
+  {%- if collection.products.size > 0 -%}
+  {%- for product in collection.products -%}
+  <div class="col-6 col-md-{% if item.products_in_column == '5' %}4{% else %}{{ item.products_in_column }}{% endif %}{% if item.products_in_column == '5' %} col-5-inrow-lg{% endif %} tt-col-item bks-lazy-item">
+    {%- include "product-grid-item" -%}
+  </div>
+  {%- endfor -%}
+  {%- endif -%}
+</div>
+
+<div class="text-center tt_product_showmore infinitybutton{% if paginate.next == empty? %} hide{% endif %}">
+  {%- if paginate.next -%}
+  <div class="show-more">
+    <a href="{{ paginate.next.url }}{% if paginate.next.url contains '?' %}&amp;{% else %}?{% endif %}view={{ bks_ajax_view }}" class="btn btn-border ttshowmorestyle">{{ 'collections.toolbar.button_show_more' | t }}</a>
+  </div>
+  {%- endif -%}
+</div>
+{%- endpaginate -%}

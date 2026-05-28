@@ -1,0 +1,52 @@
+{%- comment -%}
+  Thematic collection shortcuts (facets live on collection pages). Pass bks_ph = normalized service key.
+{%- endcomment -%}
+{%- if bks_ph == blank -%}{%- assign bks_ph = page.handle -%}{%- endif -%}
+<div class="bks-svc-quickshop">
+  <p class="bks-svc-quickshop__label">{{ section.settings.quick_shop_label | default: 'Browse related categories' }}</p>
+  <p class="bks-svc-quickshop__hint">{{ section.settings.quick_shop_hint | default: 'Open any collection below — filters for price, stock, and product options are on those pages.' }}</p>
+  <div class="bks-svc-quickshop__track">
+    <ul class="bks-svc-quickshop__list" role="list">
+      {%- case bks_ph -%}
+        {%- when 'spare-key' -%}
+          {%- if collections['key-blanks'] != empty -%}<li><a href="{{ collections['key-blanks'].url }}">{{ collections['key-blanks'].title }}</a></li>{%- endif -%}
+          {%- if collections['key-cutting'] != empty -%}<li><a href="{{ collections['key-cutting'].url }}">{{ collections['key-cutting'].title }}</a></li>{%- endif -%}
+          {%- if collections['spare-keys'] != empty -%}<li><a href="{{ collections['spare-keys'].url }}">{{ collections['spare-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['remote-keys'] != empty -%}<li><a href="{{ collections['remote-keys'].url }}">{{ collections['remote-keys'].title }}</a></li>{%- endif -%}
+        {%- when 'home-lockout' -%}
+          {%- if collections['locksmith-tools'] != empty -%}<li><a href="{{ collections['locksmith-tools'].url }}">{{ collections['locksmith-tools'].title }}</a></li>{%- endif -%}
+          {%- if collections['door-hardware'] != empty -%}<li><a href="{{ collections['door-hardware'].url }}">{{ collections['door-hardware'].title }}</a></li>{%- endif -%}
+          {%- if collections['deadbolts-cylinders'] != empty -%}<li><a href="{{ collections['deadbolts-cylinders'].url }}">{{ collections['deadbolts-cylinders'].title }}</a></li>{%- endif -%}
+        {%- when 'residential-lock-replacement' -%}
+          {%- if collections['deadbolts-cylinders'] != empty -%}<li><a href="{{ collections['deadbolts-cylinders'].url }}">{{ collections['deadbolts-cylinders'].title }}</a></li>{%- endif -%}
+          {%- if collections['door-locks'] != empty -%}<li><a href="{{ collections['door-locks'].url }}">{{ collections['door-locks'].title }}</a></li>{%- endif -%}
+          {%- if collections['door-hardware'] != empty -%}<li><a href="{{ collections['door-hardware'].url }}">{{ collections['door-hardware'].title }}</a></li>{%- endif -%}
+        {%- when 'all-keys-lost' -%}
+          {%- if collections['remote-keys'] != empty -%}<li><a href="{{ collections['remote-keys'].url }}">{{ collections['remote-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['smart-keys'] != empty -%}<li><a href="{{ collections['smart-keys'].url }}">{{ collections['smart-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['key-blanks'] != empty -%}<li><a href="{{ collections['key-blanks'].url }}">{{ collections['key-blanks'].title }}</a></li>{%- endif -%}
+        {%- when 'car-lockout' -%}
+          {%- if collections['remote-keys'] != empty -%}<li><a href="{{ collections['remote-keys'].url }}">{{ collections['remote-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['smart-keys'] != empty -%}<li><a href="{{ collections['smart-keys'].url }}">{{ collections['smart-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['key-blanks'] != empty -%}<li><a href="{{ collections['key-blanks'].url }}">{{ collections['key-blanks'].title }}</a></li>{%- endif -%}
+        {%- when 'automotive' -%}
+          {%- if collections['remote-keys'] != empty -%}<li><a href="{{ collections['remote-keys'].url }}">{{ collections['remote-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['other-keys'] != empty -%}<li><a href="{{ collections['other-keys'].url }}">{{ collections['other-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['smart-keys'] != empty -%}<li><a href="{{ collections['smart-keys'].url }}">{{ collections['smart-keys'].title }}</a></li>{%- endif -%}
+        {%- when 'rekeying' -%}
+          {%- if collections['smart-keys'] != empty -%}<li><a href="{{ collections['smart-keys'].url }}">{{ collections['smart-keys'].title }}</a></li>{%- endif -%}
+          {%- if collections['hardware-tools'] != empty -%}<li><a href="{{ collections['hardware-tools'].url }}">{{ collections['hardware-tools'].title }}</a></li>{%- endif -%}
+          {%- if collections['locksmith-tools'] != empty -%}<li><a href="{{ collections['locksmith-tools'].url }}">{{ collections['locksmith-tools'].title }}</a></li>{%- endif -%}
+        {%- when 'other-locks' -%}
+          {%- if collections['other-locks'] != empty -%}<li><a href="{{ collections['other-locks'].url }}">{{ collections['other-locks'].title }}</a></li>{%- endif -%}
+          {%- if collections.locks != empty -%}<li><a href="{{ collections.locks.url }}">{{ collections.locks.title }}</a></li>{%- endif -%}
+          {%- capture bks_hwq -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+          {%- assign bks_hwq = bks_hwq | strip -%}
+          {%- if bks_hwq != blank -%}<li><a href="{{ bks_hwq }}">{{ section.settings.quick_shop_equipment_label | default: 'Equipment & tools' }}</a></li>{%- endif -%}
+      {%- endcase -%}
+      {%- if collections.all != empty -%}
+        <li><a href="{{ routes.all_products_collection_url }}">{{ section.settings.quick_shop_all_label | default: 'All products' }}</a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,426 @@
+{%- comment -%}
+  Menu URL resolver. Classic {% if %} only — avoids parser errors when mixing
+  or / == / contains inside {% liquid %} ("Expected dotdot but found comparison").
+{%- endcomment -%}
+{%- assign t = nav_title | strip | downcase -%}
+{%- assign bks_nav_slug = nav_title | handle -%}
+{%- assign out = nav_default_url -%}
+{%- if out == blank -%}
+  {%- assign out = '#' -%}
+{%- endif -%}
+
+{%- if t contains 'locksmith service' -%}
+  {%- assign out = '#' -%}
+
+{%- elsif t contains 'automotive' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['automotive'] != empty -%}
+    {%- assign out = pages['automotive'].url -%}
+  {%- elsif collections.automotive != empty -%}
+    {%- assign out = collections.automotive.url -%}
+  {%- elsif collections['automotive-keys'] != empty -%}
+    {%- assign out = collections['automotive-keys'].url -%}
+  {%- elsif collections['car-keys'] != empty -%}
+    {%- assign out = collections['car-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'car keys' -%}
+  {%- if pages['automotive'] != empty -%}
+    {%- assign out = pages['automotive'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'vehicle key' -%}
+  {%- if pages['automotive'] != empty -%}
+    {%- assign out = pages['automotive'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t == 'auto' -%}
+  {%- if pages['automotive'] != empty -%}
+    {%- assign out = pages['automotive'].url -%}
+  {%- elsif collections.automotive != empty -%}
+    {%- assign out = collections.automotive.url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'other lock' -%}
+  {%- if settings.bks_other_locks_collection != blank and settings.bks_other_locks_collection.url != blank -%}
+    {%- assign out = settings.bks_other_locks_collection.url -%}
+  {%- elsif nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['other-locks'] != empty -%}
+    {%- assign out = pages['other-locks'].url -%}
+  {%- elsif collections['other-locks'] != empty -%}
+    {%- assign out = collections['other-locks'].url -%}
+  {%- elsif collections.locks != empty -%}
+    {%- assign out = collections.locks.url -%}
+  {%- elsif collections['door-locks'] != empty -%}
+    {%- assign out = collections['door-locks'].url -%}
+  {%- elsif collections.hardware != empty -%}
+    {%- assign out = collections.hardware.url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'door' and t contains 'hardware' -%}
+  {%- if collections['door-hardware'] != empty -%}
+    {%- assign out = collections['door-hardware'].url -%}
+  {%- elsif collections['hardware-tools'] != empty -%}
+    {%- assign out = collections['hardware-tools'].url -%}
+  {%- elsif collections['locksmith-tools'] != empty -%}
+    {%- assign out = collections['locksmith-tools'].url -%}
+  {%- else -%}
+    {%- capture bks_hw_dh -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+    {%- assign out = bks_hw_dh | strip -%}
+  {%- endif -%}
+
+{%- elsif t == 'hardware' -%}
+  {%- capture bks_hw_out -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+  {%- assign out = bks_hw_out | strip -%}
+
+{%- elsif t == 'locksmith hardware' -%}
+  {%- capture bks_hw_lh -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+  {%- assign out = bks_hw_lh | strip -%}
+
+{%- elsif t contains 'хардвер' -%}
+  {%- capture bks_hw_ru1 -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+  {%- assign out = bks_hw_ru1 | strip -%}
+
+{%- elsif t contains 'аппаратур' -%}
+  {%- capture bks_hw_ru2 -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+  {%- assign out = bks_hw_ru2 | strip -%}
+
+{%- elsif t contains 'фурнитур' -%}
+  {%- if collections['door-hardware'] != empty -%}
+    {%- assign out = collections['door-hardware'].url -%}
+  {%- elsif collections['hardware-tools'] != empty -%}
+    {%- assign out = collections['hardware-tools'].url -%}
+  {%- elsif collections.locks != empty -%}
+    {%- assign out = collections.locks.url -%}
+  {%- else -%}
+    {%- capture bks_hw_ru3 -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+    {%- assign out = bks_hw_ru3 | strip -%}
+  {%- endif -%}
+
+{%- elsif t contains 'hardware' -%}
+  {%- capture bks_hw_gen -%}{%- render 'bks-hardware-collection-url' -%}{%- endcapture -%}
+  {%- assign out = bks_hw_gen | strip -%}
+
+{%- elsif t contains 'other keys' -%}
+  {%- if settings.bks_other_keys_collection != blank and settings.bks_other_keys_collection.url != blank -%}
+    {%- assign out = settings.bks_other_keys_collection.url -%}
+  {%- elsif collections['other-keys'] != empty -%}
+    {%- assign out = collections['other-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'other key' -%}
+  {%- if settings.bks_other_keys_collection != blank and settings.bks_other_keys_collection.url != blank -%}
+    {%- assign out = settings.bks_other_keys_collection.url -%}
+  {%- elsif collections['other-keys'] != empty -%}
+    {%- assign out = collections['other-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'other-keys' -%}
+  {%- if settings.bks_other_keys_collection != blank and settings.bks_other_keys_collection.url != blank -%}
+    {%- assign out = settings.bks_other_keys_collection.url -%}
+  {%- elsif collections['other-keys'] != empty -%}
+    {%- assign out = collections['other-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'прочие ключ' -%}
+  {%- if settings.bks_other_keys_collection != blank and settings.bks_other_keys_collection.url != blank -%}
+    {%- assign out = settings.bks_other_keys_collection.url -%}
+  {%- elsif collections['other-keys'] != empty -%}
+    {%- assign out = collections['other-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'другие ключ' -%}
+  {%- if settings.bks_other_keys_collection != blank and settings.bks_other_keys_collection.url != blank -%}
+    {%- assign out = settings.bks_other_keys_collection.url -%}
+  {%- elsif collections['other-keys'] != empty -%}
+    {%- assign out = collections['other-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'остальные ключ' -%}
+  {%- if settings.bks_other_keys_collection != blank and settings.bks_other_keys_collection.url != blank -%}
+    {%- assign out = settings.bks_other_keys_collection.url -%}
+  {%- elsif collections['other-keys'] != empty -%}
+    {%- assign out = collections['other-keys'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'spare key' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['spare-key'] != empty -%}
+    {%- assign out = pages['spare-key'].url -%}
+  {%- elsif pages['spare-key-1'] != empty -%}
+    {%- assign out = pages['spare-key-1'].url -%}
+  {%- elsif pages['spare-key-2'] != empty -%}
+    {%- assign out = pages['spare-key-2'].url -%}
+  {%- elsif collections['spare-keys'] != empty -%}
+    {%- assign out = collections['spare-keys'].url -%}
+  {%- elsif collections['key-cutting'] != empty -%}
+    {%- assign out = collections['key-cutting'].url -%}
+  {%- elsif collections['key-blanks'] != empty -%}
+    {%- assign out = collections['key-blanks'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'home lockout' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['home-lockout'] != empty -%}
+    {%- assign out = pages['home-lockout'].url -%}
+  {%- elsif pages['home-lockout-1'] != empty -%}
+    {%- assign out = pages['home-lockout-1'].url -%}
+  {%- elsif collections['door-hardware'] != empty -%}
+    {%- assign out = collections['door-hardware'].url -%}
+  {%- elsif collections['locksmith-tools'] != empty -%}
+    {%- assign out = collections['locksmith-tools'].url -%}
+  {%- elsif collections.locks != empty -%}
+    {%- assign out = collections.locks.url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'residential lock' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['residential-lock-replacement'] != empty -%}
+    {%- assign out = pages['residential-lock-replacement'].url -%}
+  {%- elsif pages['residential-lock-replacement-1'] != empty -%}
+    {%- assign out = pages['residential-lock-replacement-1'].url -%}
+  {%- elsif collections['deadbolts-cylinders'] != empty -%}
+    {%- assign out = collections['deadbolts-cylinders'].url -%}
+  {%- elsif collections['door-locks'] != empty -%}
+    {%- assign out = collections['door-locks'].url -%}
+  {%- elsif collections['door-hardware'] != empty -%}
+    {%- assign out = collections['door-hardware'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'all keys lost' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['all-keys-lost'] != empty -%}
+    {%- assign out = pages['all-keys-lost'].url -%}
+  {%- elsif pages['all-keys-lost-1'] != empty -%}
+    {%- assign out = pages['all-keys-lost-1'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'car lockout' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['car-lockout'] != empty -%}
+    {%- assign out = pages['car-lockout'].url -%}
+  {%- elsif pages['car-lockout-1'] != empty -%}
+    {%- assign out = pages['car-lockout-1'].url -%}
+  {%- elsif collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'rekey' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['rekeying'] != empty -%}
+    {%- assign out = pages['rekeying'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- elsif collections.hardware != empty -%}
+    {%- assign out = collections.hardware.url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 're-key' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['rekeying'] != empty -%}
+    {%- assign out = pages['rekeying'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- elsif collections.hardware != empty -%}
+    {%- assign out = collections.hardware.url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'master key' -%}
+  {%- if nav_default_url contains '/pages/' -%}
+    {%- assign out = nav_default_url -%}
+  {%- elsif pages[bks_nav_slug] != empty -%}
+    {%- assign out = pages[bks_nav_slug].url -%}
+  {%- elsif pages['rekeying'] != empty -%}
+    {%- assign out = pages['rekeying'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- elsif collections.hardware != empty -%}
+    {%- assign out = collections.hardware.url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'transponder' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'proximity' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'key programming' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- elsif collections['smart-keys'] != empty -%}
+    {%- assign out = collections['smart-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'remote program' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['universal-remotes'] != empty -%}
+    {%- assign out = collections['universal-remotes'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'fob program' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'ignition' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['automotive-keys'] != empty -%}
+    {%- assign out = collections['automotive-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'immobilizer' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['automotive-keys'] != empty -%}
+    {%- assign out = collections['automotive-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'ecu' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['automotive-keys'] != empty -%}
+    {%- assign out = collections['automotive-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- elsif t contains 'eeprom' -%}
+  {%- if collections['remote-keys'] != empty -%}
+    {%- assign out = collections['remote-keys'].url -%}
+  {%- elsif collections['automotive-keys'] != empty -%}
+    {%- assign out = collections['automotive-keys'].url -%}
+  {%- else -%}
+    {%- assign out = routes.all_products_collection_url -%}
+  {%- endif -%}
+
+{%- endif -%}
+{{- out | strip -}}

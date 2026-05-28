@@ -1,0 +1,164 @@
+{
+  "created": [
+    {
+      "handle": "gap-alfa-romeo-giulia-5-button-kr5alfa434",
+      "catalogTitle": "FCC: KR5ALFA434 | Remote Key for 2017-2022 | PN: 68465851AA",
+      "ymmList": [
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2017
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2018
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2019
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2020
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2021
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2022
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Stelvio",
+          "year": 2017
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Stelvio",
+          "year": 2018
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Stelvio",
+          "year": 2019
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Stelvio",
+          "year": 2020
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Stelvio",
+          "year": 2021
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Stelvio",
+          "year": 2022
+        }
+      ],
+      "sourceId": "bestkeysupply"
+    },
+    {
+      "handle": "gap-alfa-romeo-giulia-5button-remote-kr5alfa434-aftermarket-bks2262",
+      "catalogTitle": "FCC: For-KR5ALFA434 | Remote Key for 2017-2024",
+      "ymmList": [
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2023
+        },
+        {
+          "make": "Alfa Romeo",
+          "model": "Giulia",
+          "year": 2024
+        }
+      ],
+      "sourceId": "bestkeysupply"
+    },
+    {
+      "handle": "gap-genesis-gv70-2022-8-buttons-smart-key-tq8fob4f35-95440ar011-oem2095",
+      "catalogTitle": "FCC: TQ8-FOB-4F35 | Smart Key for 2022-2025 | PN: 95440-AR011",
+      "ymmList": [
+        {
+          "make": "Genesis",
+          "model": "GV70",
+          "year": 2022
+        },
+        {
+          "make": "Genesis",
+          "model": "GV70",
+          "year": 2023
+        },
+        {
+          "make": "Genesis",
+          "model": "GV70",
+          "year": 2024
+        },
+        {
+          "make": "Genesis",
+          "model": "GV70",
+          "year": 2025
+        }
+      ],
+      "sourceId": "bestkeysupply"
+    },
+    {
+      "handle": "gap-genesis-g90-2022-2024-7button-smart-key-95440-t4120ph3-oem2178",
+      "catalogTitle": "Smart Key for 2022-2025 | PN: 95440-T4120PH3",
+      "ymmList": [
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2022
+        },
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2023
+        },
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2024
+        },
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2025
+        }
+      ],
+      "sourceId": "bestkeysupply"
+    },
+    {
+      "handle": "gap-2019-2021-genesis-g70-g90-4-button-smart-key-pn-95440-g9000-tq8-fob-4f16-oem",
+      "catalogTitle": "FCC: TQ8-FOB-4F16 | Smart Key for 2019-2021 | PN: 95440-G9000",
+      "ymmList": [
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2019
+        },
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2020
+        },
+        {
+          "make": "Genesis",
+          "model": "G90",
+          "year": 2021
+        }
+      ],
+      "sourceId": "uhs-hardware"
+    }
+  ]
+}

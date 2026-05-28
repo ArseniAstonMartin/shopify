@@ -1,0 +1,2 @@
+{% capture easysearchWidget %}{% render "easysearch" %}{% endcapture %}
+{% unless easysearchWidget contains "Liquid error" %}{{ easysearchWidget }}{% endunless %}

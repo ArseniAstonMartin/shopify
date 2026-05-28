@@ -1,0 +1,64 @@
+<ul>
+  {%- for child_level_2 in level_2.links -%}
+  {%- capture bks_h2 -%}{%- render 'bks-resolve-nav-url', nav_title: child_level_2.title, nav_default_url: child_level_2.url -%}{%- endcapture -%}
+  {%- assign bks_h2 = bks_h2 | strip -%}
+  <li><a href="{{ bks_h2 }}"{% if bks_h2 == '#' %} class="bks-nav-no-navigate"{% endif %}><span>{{ child_level_2.title }}</span></a>
+
+    {%- capture return -%}{%- include "get_linklist_dropdown", link: child_level_2 -%}{%- endcapture -%}{%- assign return = return | split: "%%" -%}{%- assign has_drop_down = return | first | strip -%}{%- assign child_list_handle = return | last | strip -%}
+
+    {%- assign level_3 = linklists[child_list_handle] -%}
+    {%- if level_3.empty? -%}
+    {%- assign child_list_handle = child_level_2.title | handle -%}
+    {%- assign level_3 = linklists[child_list_handle] -%}
+    {%- endif -%}
+
+    {%- if level_3.links != blank -%}
+    <ul>
+      {%- for child_level_3 in level_3.links -%}
+      <li>
+        {%- capture bks_h3 -%}{%- render 'bks-resolve-nav-url', nav_title: child_level_3.title, nav_default_url: child_level_3.url -%}{%- endcapture -%}
+        {%- assign bks_h3 = bks_h3 | strip -%}
+        <a href="{{ bks_h3 }}"{% if bks_h3 == '#' %} class="bks-nav-no-navigate"{% endif %}><span>{{ child_level_3.title }}</span></a>
+
+        {%- capture return -%}{%- include "get_linklist_dropdown", link: child_level_3 -%}{%- endcapture -%}{%- assign return = return | split: "%%" -%}{%- assign has_drop_down = return | first | strip -%}{%- assign child_list_handle = return | last | strip -%}
+
+        {%- assign level_4 = linklists[child_list_handle] -%}
+        {%- if level_4.empty? -%}
+        {%- assign child_list_handle = child_level_3.title | handle -%}
+        {%- assign level_4 = linklists[child_list_handle] -%}
+        {%- endif -%}
+
+        {%- if level_4.links != blank -%}
+        <ul>
+          {%- for child_level_4 in level_4.links -%}
+          <li>
+            {%- capture bks_h4 -%}{%- render 'bks-resolve-nav-url', nav_title: child_level_4.title, nav_default_url: child_level_4.url -%}{%- endcapture -%}
+            {%- assign bks_h4 = bks_h4 | strip -%}
+            <a href="{{ bks_h4 }}"{% if bks_h4 == '#' %} class="bks-nav-no-navigate"{% endif %}><span>{{ child_level_4.title }}</span></a>
+
+            {%- capture return -%}{%- include "get_linklist_dropdown", link: child_level_4 -%}{%- endcapture -%}{%- assign return = return | split: "%%" -%}{%- assign has_drop_down = return | first | strip -%}{%- assign child_list_handle = return | last | strip -%}
+
+            {%- if has_drop_down == "true" -%}
+            {%- assign level_5 = linklists[child_list_handle] -%}
+            {%- unless level_5.empty? -%}
+            <ul>
+              {%- for child_level_5 in level_5.links -%}
+              {%- capture bks_h5 -%}{%- render 'bks-resolve-nav-url', nav_title: child_level_5.title, nav_default_url: child_level_5.url -%}{%- endcapture -%}
+              {%- assign bks_h5 = bks_h5 | strip -%}
+              <li><a href="{{ bks_h5 }}"{% if bks_h5 == '#' %} class="bks-nav-no-navigate"{% endif %}>{{ child_level_5.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+            {%- endunless -%}
+            {%- endif -%}
+          </li>
+          {%- endfor -%}
+        </ul>
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- endif -%}
+
+  </li>
+  {%- endfor -%}
+</ul>

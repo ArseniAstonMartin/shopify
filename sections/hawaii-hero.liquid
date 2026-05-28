@@ -1,0 +1,403 @@
+{%- assign s = section.settings -%}
+<section class="hawaii-hero hawaii-hero--natural" aria-labelledby="hawaii-hero-title-{{ section.id }}">
+  <div class="hawaii-hero__bg" aria-hidden="true">
+    <div class="hawaii-hero__overlay"></div>
+    {%- if s.bg_image != blank -%}
+      <img class="hawaii-hero__bg-img" src="{{ s.bg_image | image_url: width: 2400 }}" alt="" loading="eager" decoding="async">
+    {%- endif -%}
+  </div>
+
+  <div class="hawaii-hero__inner">
+    <span class="hawaii-hero__eyebrow">{{ s.eyebrow }}</span>
+    <h1 id="hawaii-hero-title-{{ section.id }}" class="hawaii-hero__title">{{ s.title }}</h1>
+    {%- if s.subtitle != blank -%}
+      <p class="hawaii-hero__subtitle">{{ s.subtitle }}</p>
+    {%- endif -%}
+
+    <div class="hawaii-hero__cta-row">
+      {%- if s.cta1_text != blank -%}
+        <a href="{{ s.cta1_link | default: '#' }}" class="hawaii-hero__cta hawaii-hero__cta--primary">
+          {{ s.cta1_text }}
+          <span aria-hidden="true" class="hawaii-hero__cta-arrow">→</span>
+        </a>
+      {%- endif -%}
+      {%- if s.cta2_text != blank -%}
+        <a href="{{ s.cta2_link | default: '#' }}" class="hawaii-hero__cta hawaii-hero__cta--ghost">{{ s.cta2_text }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="hawaii-hero__stats" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="hawaii-hero__stat" role="listitem" {{ block.shopify_attributes }}>
+            <span class="hawaii-hero__stat-icon" aria-hidden="true">{{ block.settings.icon }}</span>
+            <div class="hawaii-hero__stat-body">
+              <span class="hawaii-hero__stat-value">{{ block.settings.value }}</span>
+              <span class="hawaii-hero__stat-label">{{ block.settings.label }}</span>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hawaii-hero {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #ffffff;
+    isolation: isolate;
+  }
+  .hawaii-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #0a0e16 0%, #0f1f3a 50%, #102a52 100%);
+  }
+  .hawaii-hero__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    filter: saturate(1.1) contrast(1.05);
+  }
+  .hawaii-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(40, 121, 254, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 80% 80%, rgba(40, 121, 254, 0.18) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(15, 20, 25, 0.45) 0%, rgba(15, 20, 25, 0.65) 100%);
+    pointer-events: none;
+  }
+  .hawaii-hero__inner {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    padding: 80px 24px 64px;
+    text-align: center;
+    z-index: 1;
+  }
+  .hawaii-hero__eyebrow {
+    display: inline-block;
+    font-family: var(--brand-font-sans);
+    font-size: 13px;
+    font-weight: var(--brand-weight-bold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5b9bff;
+    padding: 8px 16px;
+    border: 1px solid rgba(91, 155, 255, 0.4);
+    border-radius: 999px;
+    background-color: rgba(40, 121, 254, 0.08);
+    margin-bottom: 24px;
+  }
+  .hawaii-hero__title {
+    font-family: var(--brand-font-sans);
+    font-size: 56px;
+    line-height: 1.05;
+    font-weight: var(--brand-weight-bold);
+    letter-spacing: -0.02em;
+    color: #ffffff !important;
+    margin: 0 0 20px;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hawaii-hero__subtitle {
+    font-family: var(--brand-font-sans);
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: var(--brand-weight-regular);
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 auto 36px;
+    max-width: 680px;
+  }
+  .hawaii-hero__cta-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .hawaii-hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--brand-font-sans);
+    font-size: 14px;
+    font-weight: var(--brand-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border-radius: var(--brand-radius);
+    transition: all 150ms ease;
+    text-decoration: none;
+  }
+  .hawaii-hero__cta--primary {
+    background-color: #2879fe;
+    color: #ffffff !important;
+    border: 1px solid #2879fe;
+  }
+  .hawaii-hero__cta--primary:hover {
+    background-color: #1a5dc7;
+    border-color: #1a5dc7;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(40, 121, 254, 0.3);
+  }
+  .hawaii-hero__cta--ghost {
+    background-color: transparent;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .hawaii-hero__cta--ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+  .hawaii-hero__cta-arrow {
+    display: inline-block;
+    transition: transform 150ms ease;
+  }
+  .hawaii-hero__cta:hover .hawaii-hero__cta-arrow {
+    transform: translateX(4px);
+  }
+  .hawaii-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    max-width: 920px;
+    margin: 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .hawaii-hero__stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-align: left;
+  }
+  .hawaii-hero__stat-icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(40, 121, 254, 0.18);
+    border-radius: 8px;
+    font-size: 20px;
+    color: #5b9bff;
+  }
+  .hawaii-hero__stat-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .hawaii-hero__stat-value {
+    font-family: var(--brand-font-sans);
+    font-size: 16px;
+    font-weight: var(--brand-weight-bold);
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .hawaii-hero__stat-label {
+    font-family: var(--brand-font-sans);
+    font-size: 12px;
+    font-weight: var(--brand-weight-regular);
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  @media (max-width: 1024px) {
+    .hawaii-hero { min-height: 480px; }
+    .hawaii-hero__title { font-size: 44px; }
+    .hawaii-hero__subtitle { font-size: 17px; }
+  }
+  @media (max-width: 767px) {
+    .hawaii-hero { min-height: 440px; }
+    .hawaii-hero__inner { padding: 56px 20px 44px; }
+    .hawaii-hero__title { font-size: 32px; }
+    .hawaii-hero__subtitle { font-size: 15px; margin-bottom: 28px; }
+    .hawaii-hero__cta-row { margin-bottom: 36px; }
+    .hawaii-hero__cta { padding: 12px 18px; font-size: 13px; }
+    .hawaii-hero__stats {
+      grid-template-columns: repeat(2, 1fr);
+      padding-top: 24px;
+    }
+    .hawaii-hero__stat { padding: 8px; gap: 10px; }
+    .hawaii-hero__stat-icon { width: 32px; height: 32px; font-size: 16px; }
+    .hawaii-hero__stat-value { font-size: 14px; }
+    .hawaii-hero__stat-label { font-size: 11px; }
+  }
+  .hawaii-hero--natural {
+    min-height: 480px;
+    color: #1c1917;
+    background-color: #f6f4ef;
+  }
+  .hawaii-hero--natural .hawaii-hero__bg {
+    background: linear-gradient(165deg, #eef6f4 0%, #f6f4ef 42%, #f0ebe3 100%);
+  }
+  .hawaii-hero--natural .hawaii-hero__bg-img {
+    opacity: 0.22;
+    filter: saturate(0.85) contrast(0.95);
+  }
+  .hawaii-hero--natural .hawaii-hero__overlay {
+    background: linear-gradient(180deg, rgba(246, 244, 239, 0.2) 0%, rgba(246, 244, 239, 0.75) 100%);
+  }
+  .hawaii-hero--natural .hawaii-hero__eyebrow {
+    color: #0f766e;
+    border-color: rgba(15, 118, 110, 0.25);
+    background-color: rgba(15, 118, 110, 0.06);
+    letter-spacing: 0.12em;
+  }
+  .hawaii-hero--natural .hawaii-hero__title {
+    color: #1c1917 !important;
+  }
+  .hawaii-hero--natural .hawaii-hero__subtitle {
+    color: #44403c;
+  }
+  .hawaii-hero--natural .hawaii-hero__stats {
+    border-top-color: rgba(28, 25, 23, 0.12);
+  }
+  .hawaii-hero--natural .hawaii-hero__stat-icon {
+    background-color: rgba(15, 118, 110, 0.1);
+    color: #0f766e;
+  }
+  .hawaii-hero--natural .hawaii-hero__stat-value {
+    color: #1c1917;
+  }
+  .hawaii-hero--natural .hawaii-hero__stat-label {
+    color: #57534e;
+  }
+  .hawaii-hero--natural .hawaii-hero__cta--primary {
+    background-color: #0f766e;
+    border-color: #0f766e;
+    color: #fff !important;
+  }
+  .hawaii-hero--natural .hawaii-hero__cta--primary:hover {
+    background-color: #0d5f59;
+    border-color: #0d5f59;
+    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+  }
+  .hawaii-hero--natural .hawaii-hero__cta--ghost {
+    color: #1c1917 !important;
+    border-color: rgba(28, 25, 23, 0.22);
+  }
+  .hawaii-hero--natural .hawaii-hero__cta--ghost:hover {
+    background-color: rgba(28, 25, 23, 0.05);
+    border-color: rgba(28, 25, 23, 0.35);
+  }
+  @media (max-width: 380px) {
+    .hawaii-hero__eyebrow { font-size: 11px; letter-spacing: 0.12em; }
+    .hawaii-hero__title { font-size: 28px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hawaii hero",
+  "class": "section-hawaii-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "By locksmiths, for locksmiths"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "Hawaii's locksmith parts warehouse"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Stop waiting weeks for mainland orders. Same-day shipping across the islands on automotive keys, blades, programming tools, and locksmith equipment."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image (optional)",
+      "info": "Subtle background photo. A dark overlay is applied automatically."
+    },
+    {
+      "type": "header",
+      "content": "Primary button"
+    },
+    {
+      "type": "text",
+      "id": "cta1_text",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "cta1_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary button"
+    },
+    {
+      "type": "text",
+      "id": "cta2_text",
+      "label": "Button label",
+      "default": "View catalog"
+    },
+    {
+      "type": "url",
+      "id": "cta2_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji or short text)",
+          "default": "⚡"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "Same-day"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shipping across HI"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Hawaii hero",
+      "blocks": [
+        { "type": "stat", "settings": { "icon": "⚡", "value": "Same-day", "label": "Shipping across HI" } },
+        { "type": "stat", "settings": { "icon": "🏝", "value": "Honolulu", "label": "Local warehouse" } },
+        { "type": "stat", "settings": { "icon": "🔧", "value": "Locksmith", "label": "Owned & operated" } },
+        { "type": "stat", "settings": { "icon": "✓", "value": "500+", "label": "Products in stock" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

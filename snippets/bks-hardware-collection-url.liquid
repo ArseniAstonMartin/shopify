@@ -1,0 +1,33 @@
+{%- comment -%}
+  Equipment-first URL for "Hardware" nav. Prefer theme setting, then tool/equipment
+  collection handles; generic `hardware` last (often mixed with keys in this catalog).
+{%- endcomment -%}
+{%- assign u = '' -%}
+{%- if settings.bks_hardware_equipment_collection != blank and settings.bks_hardware_equipment_collection.url != blank -%}
+  {%- assign u = settings.bks_hardware_equipment_collection.url -%}
+{%- elsif collections['locksmith-equipment'] != empty -%}
+  {%- assign u = collections['locksmith-equipment'].url -%}
+{%- elsif collections['equipment-only'] != empty -%}
+  {%- assign u = collections['equipment-only'].url -%}
+{%- elsif collections['hardware-equipment'] != empty -%}
+  {%- assign u = collections['hardware-equipment'].url -%}
+{%- elsif collections['shop-equipment'] != empty -%}
+  {%- assign u = collections['shop-equipment'].url -%}
+{%- elsif collections['locksmith-tools'] != empty -%}
+  {%- assign u = collections['locksmith-tools'].url -%}
+{%- elsif collections['hardware-tools'] != empty -%}
+  {%- assign u = collections['hardware-tools'].url -%}
+{%- elsif collections['diagnostic-tools'] != empty -%}
+  {%- assign u = collections['diagnostic-tools'].url -%}
+{%- elsif collections['programmers'] != empty -%}
+  {%- assign u = collections['programmers'].url -%}
+{%- elsif collections['door-hardware'] != empty -%}
+  {%- assign u = collections['door-hardware'].url -%}
+{%- elsif collections.tools != empty -%}
+  {%- assign u = collections.tools.url -%}
+{%- elsif collections.hardware != empty -%}
+  {%- assign u = collections.hardware.url -%}
+{%- else -%}
+  {%- assign u = routes.all_products_collection_url -%}
+{%- endif -%}
+{{- u -}}

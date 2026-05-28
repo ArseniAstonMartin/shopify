@@ -1,0 +1,123 @@
+{%- comment -%}
+  EasySearch: load YMM from theme CSV (mainland rows). Native search URLs unchanged.
+{%- endcomment -%}
+<script>
+(function () {
+  if (window.__bksEasysearchDbFix) return;
+  window.__bksEasysearchDbFix = true;
+
+  var dbUrl = {{ 's1zifj-t0_myshopify_com.csv' | asset_url | json }};
+  if (!dbUrl) return;
+  dbUrl += (dbUrl.indexOf('?') === -1 ? '?' : '&') + 'v=20260528modelmerge';
+  window.bksEasysearchDbUrl = dbUrl;
+
+  function toEmbedDb(url) {
+    if (!url) return url;
+    if (url.indexOf('//') === 0) return url;
+    return '//' + String(url).replace(/^https?:\/\//, '');
+  }
+
+  var embedDb = toEmbedDb(dbUrl);
+
+  function shouldRewriteDb(url) {
+    if (!url) return false;
+    url = String(url);
+    return (
+      url.indexOf('s1zifj-t0_myshopify_com.csv') !== -1 ||
+      url.indexOf('/t/2/') !== -1 ||
+      url.indexOf('1776854626') !== -1
+    );
+  }
+
+  if (window.fetch) {
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : input && input.url;
+      if (shouldRewriteDb(url)) {
+        if (typeof input === 'string') input = dbUrl;
+        else input = new Request(dbUrl, input);
+      }
+      return nativeFetch.call(this, input, init);
+    };
+  }
+
+  var xhrOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    if (shouldRewriteDb(url)) arguments[1] = dbUrl;
+    return xhrOpen.apply(this, arguments);
+  };
+
+  function applyDb(es) {
+    if (!es || !es.settings) return false;
+    if (!es.settings.form) es.settings.form = {};
+    var cur = es.settings.form.db || es.dbSRC || '';
+    if (cur === embedDb || cur === dbUrl) return true;
+    es.settings.form.db = embedDb;
+    if (typeof es.normalizeFormData === 'function') es.normalizeFormData(es.settings.form);
+    else es.dbSRC = embedDb;
+    return true;
+  }
+
+  function fixTreeProductLinks(es) {
+    if (!es || !es.tree) return;
+    function walk(node) {
+      if (!node || typeof node !== 'object') return;
+      for (var k in node) {
+        if (!Object.prototype.hasOwnProperty.call(node, k)) continue;
+        var v = node[k];
+        if (typeof v === 'string' && v.indexOf('/collections/all/') === 0) {
+          var tail = v.replace('/collections/all/', '');
+          var handle = tail.split('$$$')[0];
+          if (tail.split('$$$')[1] && tail.split('$$$')[1].charAt(0) === 'p') {
+            node[k] = '/products/' + handle;
+          }
+        } else if (typeof v === 'object') walk(v);
+      }
+    }
+    walk(es.tree);
+  }
+
+  function reloadTree(es) {
+    if (!es) return;
+    if (typeof es.initSearchTree === 'function') es.initSearchTree();
+    else if (typeof es.papaparseParse === 'function') es.papaparseParse();
+  }
+
+  document.addEventListener(
+    'easysearch_ready',
+    function () {
+      var es = window.easysearch;
+      if (!es || es.__bksDbHook) return;
+      es.__bksDbHook = true;
+      var orig = es.initDataByLiquid;
+      if (typeof orig !== 'function') return;
+      es.initDataByLiquid = function (data, force) {
+        if (data && data.settings && data.settings.form) data.settings.form.db = embedDb;
+        return orig.call(this, data, force);
+      };
+    },
+    true
+  );
+
+  document.addEventListener(
+    'easysearch_settings_inited',
+    function () {
+      var es = window.easysearch;
+      if (!applyDb(es)) return;
+      if (es.eventStates && es.eventStates.easysearch_tree_inited) reloadTree(es);
+    },
+    true
+  );
+
+  var n = 0;
+  var t = setInterval(function () {
+    var es = window.easysearch;
+    if (es && applyDb(es) && es.eventStates && es.eventStates.easysearch_tree_inited) {
+      clearInterval(t);
+      return;
+    }
+    if (es && applyDb(es) && n === 0) reloadTree(es);
+    if (++n > 100) clearInterval(t);
+  }, 150);
+})();
+</script>

@@ -1,0 +1,56 @@
+<!-- tt-mobile-header -->
+<div class="tt-mobile-header">
+  <div class="container-fluid">
+    <div class="tt-header-row">
+      <div class="tt-mobile-parent-menu">
+        <div class="tt-menu-toggle mainmenumob-js">
+          {% render 'bks-icon-bars' %}
+        </div>
+      </div>
+      <!-- search -->
+      <div class="tt-mobile-parent-search tt-parent-box"></div>
+      <!-- /search -->
+      {%- unless settings.catalogue_mode -%}
+      {%- if template != "cart" -%}
+      <!-- cart -->
+      <div class="tt-mobile-parent-cart tt-parent-box"></div>
+      <!-- /cart -->
+      {%- endif -%}
+      {%- endunless -%}
+      {%- if item.show_customer_links -%}
+      <!-- account -->
+      <div class="tt-mobile-parent-account tt-parent-box"></div>
+      <!-- /account -->
+      {%- endif -%}
+      {%- if item.show_options_links -%}
+      <!-- currency -->
+      <div class="tt-mobile-parent-multi tt-parent-box"></div>
+      <!-- /currency -->
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="container-fluid tt-top-line">
+    <div class="row">
+      <div class="tt-logo-container">
+        <a class="tt-logo tt-logo-alignment tt-logo--bestkeyshop"
+           href="{{ routes.root_url }}"
+           aria-label="{{ 'bestkeyshop.logo_aria' | t }}"
+           title="{{ 'bestkeyshop.logo_title' | t }}">
+          {%- if item.logomobile != blank -%}
+            <img src="{{ headerlogomobile }}"
+                 srcset="{{ headerlogomobile }} 1x, {{ headerlogomobileretina }} 2x"
+                 alt="{{ headerlogomobilealt | default: shop.name }}"
+                 class="tt-retina bks-logo-img">
+          {%- elsif item.logo != blank -%}
+            <img src="{{ item.logo | img_url: '320x' }}"
+                 srcset="{{ item.logo | img_url: '320x' }} 1x, {{ item.logo | img_url: '640x' }} 2x"
+                 alt="{{ item.logo.alt | default: shop.name }}"
+                 class="tt-retina bks-logo-img">
+          {%- else -%}
+            {%- render 'logo-bestkeyshop', variant: 'compact' -%}
+          {%- endif -%}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

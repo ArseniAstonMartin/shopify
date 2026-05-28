@@ -1,0 +1,29 @@
+{%- comment -%} Native YMM search (replaces broken EasySearch stale DB) {%- endcomment -%}
+<div class="bks-ymm-widget" data-bks-ymm-root>
+  <div class="bks-ymm-widget__inner">
+    <span class="bks-ymm-widget__label">Search By Vehicle</span>
+    <div class="bks-ymm-widget__fields">
+      <div class="bks-ymm-field">
+        <label class="visually-hidden" for="bksYmmMake">Make</label>
+        <select id="bksYmmMake" data-bks-ymm-make aria-label="Make">
+          <option value="">Select Make</option>
+        </select>
+      </div>
+      <div class="bks-ymm-field">
+        <label class="visually-hidden" for="bksYmmModel">Model</label>
+        <select id="bksYmmModel" data-bks-ymm-model aria-label="Model">
+          <option value="">Select Model</option>
+        </select>
+      </div>
+      <div class="bks-ymm-field">
+        <label class="visually-hidden" for="bksYmmYear">Year</label>
+        <select id="bksYmmYear" data-bks-ymm-year aria-label="Year">
+          <option value="">Select Year</option>
+        </select>
+      </div>
+      <button type="button" class="bks-ymm-widget__btn" data-bks-ymm-search aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 4.95 13.09l4.22 4.22-1.06 1.06-4.22-4.22A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11Z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>

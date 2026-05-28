@@ -1,0 +1,207 @@
+{%- assign s = section.settings -%}
+<section class="hawaii-trust" aria-labelledby="hawaii-trust-title-{{ section.id }}">
+  <div class="hawaii-trust__inner">
+    <div class="hawaii-trust__lead">
+      <span class="hawaii-trust__tag">{{ s.tag }}</span>
+      <h2 id="hawaii-trust-title-{{ section.id }}" class="hawaii-trust__title">{{ s.title }}</h2>
+      {%- if s.body != blank -%}
+        <div class="hawaii-trust__body">{{ s.body }}</div>
+      {%- endif -%}
+      {%- if s.cta_text != blank -%}
+        <a href="{{ s.cta_link | default: '#' }}" class="hawaii-trust__cta">
+          {{ s.cta_text }}
+          <span aria-hidden="true">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="hawaii-trust__pillars">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pillar' -%}
+          <div class="hawaii-trust__pillar" {{ block.shopify_attributes }}>
+            <span class="hawaii-trust__pillar-icon" aria-hidden="true">{{ block.settings.icon }}</span>
+            <h3 class="hawaii-trust__pillar-title">{{ block.settings.title }}</h3>
+            <p class="hawaii-trust__pillar-desc">{{ block.settings.description }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hawaii-trust {
+    background-color: var(--brand-bg-alt);
+    padding: 80px 24px;
+  }
+  .hawaii-trust__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .hawaii-trust__tag {
+    display: inline-block;
+    font-family: var(--brand-font-sans);
+    font-size: 12px;
+    font-weight: var(--brand-weight-bold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    padding: 6px 12px;
+    background-color: var(--brand-primary-tint);
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hawaii-trust__title {
+    font-family: var(--brand-font-sans);
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: var(--brand-weight-bold);
+    color: var(--brand-dark) !important;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hawaii-trust__body {
+    font-family: var(--brand-font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--brand-text);
+    margin-bottom: 24px;
+  }
+  .hawaii-trust__body p {
+    margin: 0 0 12px;
+  }
+  .hawaii-trust__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--brand-font-sans);
+    font-size: 14px;
+    font-weight: var(--brand-weight-bold);
+    color: var(--brand-primary);
+    text-decoration: none;
+    transition: color 150ms ease, transform 150ms ease;
+  }
+  .hawaii-trust__cta:hover {
+    color: var(--brand-primary-hover);
+    transform: translateX(2px);
+  }
+  .hawaii-trust__pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .hawaii-trust__pillar {
+    background-color: var(--brand-bg);
+    border: 1px solid var(--brand-border);
+    border-radius: 10px;
+    padding: 24px;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  }
+  .hawaii-trust__pillar:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--brand-shadow-md);
+    border-color: var(--brand-primary-tint);
+  }
+  .hawaii-trust__pillar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--brand-primary-tint);
+    color: var(--brand-primary);
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .hawaii-trust__pillar-title {
+    font-family: var(--brand-font-sans);
+    font-size: 16px;
+    font-weight: var(--brand-weight-bold);
+    color: var(--brand-dark) !important;
+    margin: 0 0 6px;
+  }
+  .hawaii-trust__pillar-desc {
+    font-family: var(--brand-font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--brand-muted);
+    margin: 0;
+  }
+  @media (max-width: 1024px) {
+    .hawaii-trust { padding: 64px 24px; }
+    .hawaii-trust__inner { grid-template-columns: 1fr; gap: 40px; }
+    .hawaii-trust__title { font-size: 30px; }
+  }
+  @media (max-width: 600px) {
+    .hawaii-trust { padding: 48px 20px; }
+    .hawaii-trust__title { font-size: 26px; }
+    .hawaii-trust__pillars { grid-template-columns: 1fr; }
+    .hawaii-trust__pillar { padding: 20px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hawaii trust block",
+  "class": "section-hawaii-trust",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag",
+      "default": "By locksmiths, for locksmiths"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "Built by Hawaii locksmiths who got tired of waiting"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>We're working locksmiths on the islands. When a customer needs a key today, waiting two weeks for mainland shipping isn't an option. So we built the warehouse we always wanted — fully stocked, locally based, and run by people who actually do the work.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA label",
+      "default": "Browse the catalog"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji or short text)", "default": "🏝" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Hawaii-based" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Warehouse on Oahu, shipping same-day across the islands." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Hawaii trust block",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon": "🏝", "title": "Hawaii-based", "description": "Warehouse on Oahu, shipping same-day across the islands." } },
+        { "type": "pillar", "settings": { "icon": "🔧", "title": "Run by locksmiths", "description": "We use this gear every day. If we don't stock it, we don't recommend it." } },
+        { "type": "pillar", "settings": { "icon": "⚡", "title": "Stop the wait", "description": "Skip 1-2 week mainland transit times. Most orders ship within hours." } },
+        { "type": "pillar", "settings": { "icon": "✓", "title": "OEM quality", "description": "Genuine and OEM-equivalent parts. No knock-offs, no surprises." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

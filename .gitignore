@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+
+# Shopify CLI local config
+.shopify/
+
+# Temp / generated script artifacts
+scripts/.tmp-gql/
+scripts/.tmp-*.mjs
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

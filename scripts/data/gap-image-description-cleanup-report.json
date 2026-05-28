@@ -1,0 +1,180 @@
+{
+  "dryRun": false,
+  "totalGapProducts": 260,
+  "noImage": [],
+  "csvRemoved": 0,
+  "descriptionsTargeted": 260,
+  "descriptionsUpdated": 260,
+  "descriptionsFailed": 0,
+  "deleted": [],
+  "preview": [
+    {
+      "handle": "gap-hu58-bmw-transponder",
+      "fitmentRows": 9,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 1,
+        "spanCount": 1,
+        "closingWords": 66,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement transponder key for BMW 3 Series 1995-2003 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2003-2005-mazda6-kpu41805-oem867",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 63,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement keyless-entry remote for Mazda 2003-2005 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2008-2010-saturn-vue-gm-transponder-key-b114-chip-46",
+      "fitmentRows": 5,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 1,
+        "spanCount": 1,
+        "closingWords": 65,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement transponder key for Saturn Vue 2011-2015 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2010-2013-ford-transit-connect-3-button-remote-head-key-kr55wk47899",
+      "fitmentRows": 4,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 1,
+        "spanCount": 1,
+        "closingWords": 65,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement remote-head key for Ford Transit Connect 2010-2013 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2011-2019-ford-emergency-key-blade-hu101",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement emergency key blade for Ford 2011-2019 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2013-2021-ford-lincoln-emergency-keyblade-hu101-bksb33",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement emergency key blade for Lincoln 2013-2021 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-toyota86-scionfrs-hyq12bel-gchip-490bks",
+      "fitmentRows": 2,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 1,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement remote-head key for Toyota 86 2016-2017 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2017-2020-buick-encore-5button-hyq4aa-oem1072",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement smart-key remote for Buick 2017-2020 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2021-buick-emergency-key-blade-insert",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement emergency key blade for Buick 2017-2021 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2019-2021-dodge-ram-2500-3500-4500-5500-4button-gq476t-oem574",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement smart-key remote for Dodge 2019-2021 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2019-2021-dodge-ram-2500-3500-5button-smart-key-gq476t-oem571",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement smart-key remote for Dodge 2019-2021 programming, cutting, and install work."
+    },
+    {
+      "handle": "gap-2019-2021-kia-stinger-gt-oem-4-button-smart-key-tq8-fob-4f17",
+      "fitmentRows": 0,
+      "validation": {
+        "pCount": 1,
+        "ulCount": 1,
+        "tableCount": 0,
+        "spanCount": 1,
+        "closingWords": 64,
+        "ok": true,
+        "badClosing": false
+      },
+      "intro": "Replacement smart-key remote for Kia 2019-2021 programming, cutting, and install work."
+    }
+  ]
+}

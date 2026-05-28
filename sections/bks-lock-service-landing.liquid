@@ -1,0 +1,467 @@
+{%- liquid
+  assign bks_kicker = ''
+  assign bks_lead = ''
+  assign bks_body = ''
+  assign bks_col = ''
+  assign bks_cta_label = 'Contact us'
+  assign bks_cta_url = ''
+  assign bks_limit = section.settings.products_limit | default: 12 | plus: 0
+  if bks_limit < 4
+    assign bks_limit = 4
+  endif
+  if bks_limit > 24
+    assign bks_limit = 24
+  endif
+
+  assign bks_ph = page.handle
+  if bks_ph == 'spare-key-1' or bks_ph == 'spare-key-2'
+    assign bks_ph = 'spare-key'
+  elsif bks_ph == 'home-lockout-1'
+    assign bks_ph = 'home-lockout'
+  elsif bks_ph == 'residential-lock-replacement-1'
+    assign bks_ph = 'residential-lock-replacement'
+  elsif bks_ph == 'all-keys-lost-1'
+    assign bks_ph = 'all-keys-lost'
+  elsif bks_ph == 'car-lockout-1'
+    assign bks_ph = 'car-lockout'
+  elsif bks_ph == 'rekeying-1'
+    assign bks_ph = 'rekeying'
+  elsif bks_ph == 'automotive-1'
+    assign bks_ph = 'automotive'
+  elsif bks_ph == 'other-locks-1'
+    assign bks_ph = 'other-locks'
+  endif
+
+  case bks_ph
+    when 'spare-key'
+      assign bks_kicker = 'Key services'
+      assign bks_lead = 'Precision duplicates and new keys cut to spec — residential, commercial, and automotive — with programming support when you need it.'
+      assign bks_body = '<p>Whether you want a spare before you lose the last key, or you are replacing a worn blade, we match profiles and transponder requirements carefully. Bring your key or cylinder when you can; we can often work from codes and documentation where permitted.</p><ul class="bks-svc-list"><li>High-security and restricted profiles (where permitted)</li><li>Automotive transponder and remote preparation</li><li>Same-day picks from our Honolulu warehouse when in stock</li></ul>'
+      assign bks_col = 'spare-keys'
+    when 'home-lockout'
+      assign bks_kicker = 'Emergency entry'
+      assign bks_lead = 'Locked out at home? We prioritize non-destructive entry, then help you re-secure the property with the right hardware.'
+      assign bks_body = '<p>Lockouts are stressful. Our approach protects your door, frame, and finish. After entry, we walk you through rekeying or replacement if keys are missing or the cylinder is compromised — with clear pricing before extra work.</p><ul class="bks-svc-list"><li>Techniques matched to your lock type</li><li>On-site rekeying when it is the fastest fix</li><li>Hardware upgrades if damage or age makes replacement smarter</li></ul>'
+      assign bks_col = 'door-hardware'
+    when 'residential-lock-replacement'
+      assign bks_kicker = 'Residential security'
+      assign bks_lead = 'Deadbolts, cylinders, and smart locks chosen for your door, jamb, and how you actually use the home.'
+      assign bks_body = '<p>Moving in, upgrading insurance readiness, or replacing tired hardware — we focus on strike alignment, screw reinforcement, and clean installs. Keyed-alike and simple master plans are available for multi-door homes.</p><ul class="bks-svc-list"><li>Grade-rated mechanical and smart options</li><li>Keyed-alike plans for side, garage, and utility doors</li><li>Neat installs — no unnecessary holes or gaps</li></ul>'
+      assign bks_col = 'deadbolts-cylinders'
+    when 'all-keys-lost'
+      assign bks_kicker = 'Total key loss'
+      assign bks_lead = 'Lost every key for the car or the property? We rebuild access with verification-first workflows and the right bench tools.'
+      assign bks_body = '<p>These jobs need proof of ownership and patience. For vehicles we follow OEM and vetted aftermarket procedures; for homes we can repin or replace cylinders after authorization. You leave with working keys tested on site.</p><ul class="bks-svc-list"><li>Automotive: decode, program, and cut to vehicle data</li><li>Property: rekey or replace with documented authorization</li><li>Spares created before we wrap up</li></ul>'
+      assign bks_col = 'remote-keys'
+    when 'car-lockout'
+      assign bks_kicker = 'Roadside access'
+      assign bks_lead = 'Vehicle lockouts without pry-bar damage — then optional spare key or remote so it does not happen twice.'
+      assign bks_body = '<p>We use tools suited to your door edge and latch geometry. Once you are back inside, we can cut a spare or program a remote from inventory when it makes sense.</p><ul class="bks-svc-list"><li>Damage-conscious entry on modern beams and seals</li><li>Keys locked in trunk or cabin — same visit</li><li>Add a spare while we are on site</li></ul>'
+      assign bks_col = 'remote-keys'
+    when 'automotive'
+      assign bks_kicker = 'Automotive keys & remotes'
+      assign bks_lead = 'OEM-style and aftermarket keys, remotes, smart keys, and programming accessories for working locksmiths.'
+      assign bks_body = '<p>Stock what turns fastest for your island customers, plus specialty items for bench programming. Use the vehicle filter on the storefront or ask us for a cross-reference when you are unsure.</p><ul class="bks-svc-list"><li>Prox, smart keys, and blade keys</li><li>Transponder chips and emergency blades</li><li>Adapters and cables you reorder often</li></ul>'
+      assign bks_col = 'remote-keys'
+    when 'other-locks'
+      assign bks_kicker = 'Door & cabinet hardware'
+      assign bks_lead = 'Padlocks, cylinders, latches, and specialty hardware beyond automotive keys — curated for mixed locksmith inventory.'
+      assign bks_body = '<p>Pair these SKUs with your cutting and rekey services. We bias toward items locksmiths actually reorder, not novelty one-offs.</p><ul class="bks-svc-list"><li>Mechanical cylinders and cores</li><li>Padlocks and hasps</li><li>Accessory hardware for common keyways</li></ul>'
+      assign bks_col = 'other-locks'
+    when 'rekeying'
+      assign bks_kicker = 'Rekeying & pinning'
+      assign bks_lead = 'Pins, kits, followers, and replacement cores to keep residential callbacks fast and profitable.'
+      assign bks_body = '<p>Balance your van and bench with the SKUs you burn through weekly. We emphasize restock-friendly packs and tools that speed disassembly.</p><ul class="bks-svc-list"><li>Pinning kits and springs</li><li>Drop-in cores when repinning is not economical</li><li>Lab tools that save minutes per job</li></ul>'
+      assign bks_col = 'smart-keys'
+    else
+      assign bks_kicker = 'Services'
+      assign bks_lead = page.title | default: shop.name
+      assign bks_body = ''
+      assign bks_col = ''
+  endcase
+
+  assign bks_is_hub = false
+  if bks_ph == 'spare-key' or bks_ph == 'home-lockout' or bks_ph == 'residential-lock-replacement' or bks_ph == 'all-keys-lost' or bks_ph == 'car-lockout' or bks_ph == 'automotive' or bks_ph == 'other-locks' or bks_ph == 'rekeying'
+    assign bks_is_hub = true
+  endif
+
+  assign bks_feat = blank
+  if bks_ph == 'spare-key'
+    if collections['spare-keys'] != empty
+      assign bks_feat = collections['spare-keys']
+    elsif collections['key-cutting'] != empty
+      assign bks_feat = collections['key-cutting']
+    elsif collections['key-blanks'] != empty
+      assign bks_feat = collections['key-blanks']
+    endif
+  elsif bks_ph == 'home-lockout'
+    if collections['door-hardware'] != empty
+      assign bks_feat = collections['door-hardware']
+    elsif collections['locksmith-tools'] != empty
+      assign bks_feat = collections['locksmith-tools']
+    elsif collections.locks != empty
+      assign bks_feat = collections.locks
+    endif
+  elsif bks_ph == 'residential-lock-replacement'
+    if collections['deadbolts-cylinders'] != empty
+      assign bks_feat = collections['deadbolts-cylinders']
+    elsif collections['door-locks'] != empty
+      assign bks_feat = collections['door-locks']
+    elsif collections['door-hardware'] != empty
+      assign bks_feat = collections['door-hardware']
+    endif
+  endif
+  if bks_feat == blank and bks_col != blank and collections[bks_col] != empty
+    assign bks_feat = collections[bks_col]
+  endif
+  if bks_feat == blank and collections['smart-keys'] != empty
+    assign bks_feat = collections['smart-keys']
+  endif
+  if bks_feat == blank and collections['remote-keys'] != empty
+    assign bks_feat = collections['remote-keys']
+  endif
+  if bks_feat == blank and collections.all != empty
+    assign bks_feat = collections.all
+  endif
+
+  if pages.contact != empty
+    assign bks_cta_url = pages.contact.url
+  endif
+-%}
+
+<div class="bks-service-landing container-indent" id="bks-svc-{{ section.id }}" data-bks-service-page>
+  <header class="bks-svc-hero">
+    <div class="bks-svc-hero__glow" aria-hidden="true"></div>
+    <div class="container bks-svc-hero__inner">
+      <nav class="bks-svc-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span class="bks-svc-breadcrumb__sep">/</span>
+        <span class="bks-svc-breadcrumb__current">{{ page.title }}</span>
+      </nav>
+      {%- if bks_kicker != '' -%}
+        <p class="bks-svc-kicker">{{ bks_kicker }}</p>
+      {%- endif -%}
+      <h1 class="bks-svc-title">{{ page.title }}</h1>
+      {%- if bks_lead != '' -%}
+        <p class="bks-svc-lead">{{ bks_lead }}</p>
+      {%- endif -%}
+      <div class="bks-svc-hero__actions">
+        {%- if bks_cta_url != '' -%}
+          <a href="{{ bks_cta_url }}" class="btn bks-svc-btn bks-svc-btn--primary">{{ bks_cta_label }}</a>
+        {%- endif -%}
+        <a href="{{ routes.all_products_collection_url }}" class="btn bks-svc-btn bks-svc-btn--ghost">{{ section.settings.hero_btn_catalog | default: 'Browse catalog' }}</a>
+        {%- if bks_feat != blank -%}
+          <a href="{{ bks_feat.url }}" class="btn bks-svc-btn bks-svc-btn--ghost">{{ section.settings.hero_btn_collection | default: 'Featured picks' }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </header>
+
+  {%- render 'bks-service-related-inline' -%}
+
+  {%- if section.settings.show_pillars -%}
+    <div class="container bks-svc-pillars">
+      <div class="bks-svc-pillar">
+        <span class="bks-svc-pillar__icon" aria-hidden="true">◆</span>
+        <h3 class="bks-svc-pillar__t">{{ section.settings.pillar_1_title | default: 'Honolulu warehouse' }}</h3>
+        <p class="bks-svc-pillar__d">{{ section.settings.pillar_1_text | default: 'Same-day picks for stocked SKUs across the islands.' }}</p>
+      </div>
+      <div class="bks-svc-pillar">
+        <span class="bks-svc-pillar__icon" aria-hidden="true">◆</span>
+        <h3 class="bks-svc-pillar__t">{{ section.settings.pillar_2_title | default: 'Pro locksmith catalog' }}</h3>
+        <p class="bks-svc-pillar__d">{{ section.settings.pillar_2_text | default: 'Curated for working locksmiths — not big-box overlap.' }}</p>
+      </div>
+      <div class="bks-svc-pillar">
+        <span class="bks-svc-pillar__icon" aria-hidden="true">◆</span>
+        <h3 class="bks-svc-pillar__t">{{ section.settings.pillar_3_title | default: 'Clear specs' }}</h3>
+        <p class="bks-svc-pillar__d">{{ section.settings.pillar_3_text | default: 'Titles and fitment notes tuned for fast counter decisions.' }}</p>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="container bks-svc-nav-outer bks-svc-nav-outer--top">
+    {%- render 'bks-service-crossnav' -%}
+  </div>
+
+  <div class="container bks-svc-layout">
+    <div class="bks-svc-layout__main">
+      <div class="bks-svc-copy">
+        {%- if page.content != blank -%}
+          <div class="rte bks-svc-rte">{{ page.content }}</div>
+        {%- elsif bks_body != '' -%}
+          <div class="rte bks-svc-rte">{{ bks_body }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+    <aside class="bks-svc-layout__aside">
+      <div class="bks-svc-trust">
+        <h3 class="bks-svc-trust__title">{{ section.settings.aside_title | default: 'Why BestKeyShop' }}</h3>
+        <ul class="bks-svc-trust__list">
+          <li>{% if section.settings.aside_b1 != blank %}{{ section.settings.aside_b1 }}{% else %}Island-wide shipping from our Oʻahu warehouse{% endif %}</li>
+          <li>{% if section.settings.aside_b2 != blank %}{{ section.settings.aside_b2 }}{% else %}Inventory aimed at locksmith workflows{% endif %}</li>
+          <li>{% if section.settings.aside_b3 != blank %}{{ section.settings.aside_b3 }}{% else %}Friendly help on fitment and alternates{% endif %}</li>
+        </ul>
+        {%- if bks_feat != blank -%}
+          <a class="btn btn-border bks-svc-trust__btn" href="{{ bks_feat.url }}">{{ section.settings.aside_btn | default: 'Shop this category' }}</a>
+        {%- endif -%}
+      </div>
+    </aside>
+  </div>
+
+  {%- if section.settings.show_quick_shop and bks_is_hub -%}
+    <div class="container">
+      {%- render 'bks-service-quick-shop', bks_ph: bks_ph -%}
+    </div>
+  {%- endif -%}
+
+  {%- if bks_feat != blank -%}
+    <section class="bks-svc-products-wrap" aria-labelledby="bks-svc-prod-head-{{ section.id }}">
+      <div class="container">
+        <div class="bks-svc-products-head">
+          <h2 id="bks-svc-prod-head-{{ section.id }}" class="bks-svc-products-head__title">{{ section.settings.products_heading | default: 'Recommended products' }}</h2>
+          <p class="bks-svc-products-head__sub">{{ section.settings.products_blurb | default: 'Hand-picked SKUs that pair with this service. Stock rotates — check live availability on the product page.' }}</p>
+          <div class="bks-svc-products-head__meta">
+            <span class="bks-svc-chip">{{ bks_feat.title }}</span>
+            <a href="{{ bks_feat.url }}" class="bks-svc-link-arrow">{{ section.settings.collection_btn | default: 'Open full collection' }} →</a>
+          </div>
+          {%- if section.settings.products_filters_hint != blank -%}
+            <p class="bks-svc-products-head__filters">{{ section.settings.products_filters_hint }}</p>
+          {%- endif -%}
+        </div>
+        <div class="bks-svc-product-grid row tt-layout-product-item">
+          {%- for product in bks_feat.products limit: bks_limit -%}
+            <div class="col-6 col-md-4 col-lg-3 bks-svc-product-grid__cell">
+              {%- include 'product-grid-item' -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="bks-svc-products-footer">
+          <a href="{{ bks_feat.url }}" class="btn bks-svc-btn bks-svc-btn--outline">{{ section.settings.collection_btn | default: 'View all in collection' }}</a>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <div class="bks-svc-bottom">
+    <div class="container bks-svc-bottom__inner">
+      <div class="bks-svc-bottom__text">
+        <h3 class="bks-svc-bottom__title">{{ section.settings.bottom_title | default: 'Need a different part or bulk quote?' }}</h3>
+        <p class="bks-svc-bottom__lead">{{ section.settings.bottom_text | default: 'Tell us make, model, or cylinder type — we will point you to the closest match in stock.' }}</p>
+      </div>
+      <div class="bks-svc-bottom__actions">
+        {%- if bks_cta_url != '' -%}
+          <a href="{{ bks_cta_url }}" class="btn bks-svc-btn bks-svc-btn--on-dark">{{ section.settings.bottom_btn_contact | default: 'Message us' }}</a>
+        {%- endif -%}
+        <a href="{{ routes.all_products_collection_url }}" class="btn bks-svc-btn bks-svc-btn--on-dark-ghost">{{ section.settings.bottom_btn_catalog | default: 'Search catalog' }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BKS lock service landing",
+  "tag": "section",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12,
+      "label": "Number of product cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_shop",
+      "label": "Show related collection shortcuts (filters on collection pages)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pillars",
+      "label": "Show trust pillars row",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_shop_label",
+      "label": "Shortcuts row title",
+      "default": "Browse related categories"
+    },
+    {
+      "type": "textarea",
+      "id": "quick_shop_hint",
+      "label": "Shortcuts row hint",
+      "default": "Open any collection below — filters for price, stock, and product options are on those pages."
+    },
+    {
+      "type": "text",
+      "id": "quick_shop_equipment_label",
+      "label": "Equipment shortcut label (other-locks hub)",
+      "default": "Equipment & tools"
+    },
+    {
+      "type": "text",
+      "id": "quick_shop_all_label",
+      "label": "All products shortcut label",
+      "default": "All products"
+    },
+    {
+      "type": "textarea",
+      "id": "products_filters_hint",
+      "label": "Hint under featured collection (leave blank to hide)",
+      "default": "Tip: open the full collection to use storefront filters — price, availability, brand, and more."
+    },
+    {
+      "type": "text",
+      "id": "hero_btn_catalog",
+      "label": "Hero button — catalog",
+      "default": "Browse catalog"
+    },
+    {
+      "type": "text",
+      "id": "hero_btn_collection",
+      "label": "Hero button — featured collection",
+      "default": "Featured picks"
+    },
+    {
+      "type": "text",
+      "id": "cross_nav_services_label",
+      "label": "Cross-nav label — services",
+      "default": "Locksmith services"
+    },
+    {
+      "type": "text",
+      "id": "cross_nav_shop_label",
+      "label": "Cross-nav label — shop",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "cross_nav_hardware_label",
+      "label": "Cross-nav — hardware link title (if no theme collection picked)",
+      "default": "Hardware & equipment"
+    },
+    {
+      "type": "text",
+      "id": "cross_nav_all_label",
+      "label": "Cross-nav — all products label",
+      "default": "All products"
+    },
+    {
+      "type": "text",
+      "id": "pillar_1_title",
+      "label": "Pillar 1 title",
+      "default": "Honolulu warehouse"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_1_text",
+      "label": "Pillar 1 text",
+      "default": "Same-day picks for stocked SKUs across the islands."
+    },
+    {
+      "type": "text",
+      "id": "pillar_2_title",
+      "label": "Pillar 2 title",
+      "default": "Pro locksmith catalog"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_2_text",
+      "label": "Pillar 2 text",
+      "default": "Curated for working locksmiths — not big-box overlap."
+    },
+    {
+      "type": "text",
+      "id": "pillar_3_title",
+      "label": "Pillar 3 title",
+      "default": "Clear specs"
+    },
+    {
+      "type": "textarea",
+      "id": "pillar_3_text",
+      "label": "Pillar 3 text",
+      "default": "Titles and fitment notes tuned for fast counter decisions."
+    },
+    {
+      "type": "text",
+      "id": "aside_title",
+      "label": "Sidebar card title",
+      "default": "Why BestKeyShop"
+    },
+    {
+      "type": "text",
+      "id": "aside_b1",
+      "label": "Sidebar bullet 1",
+      "default": "Island-wide shipping from our Oʻahu warehouse"
+    },
+    {
+      "type": "text",
+      "id": "aside_b2",
+      "label": "Sidebar bullet 2",
+      "default": "Inventory aimed at locksmith workflows"
+    },
+    {
+      "type": "text",
+      "id": "aside_b3",
+      "label": "Sidebar bullet 3",
+      "default": "Friendly help on fitment and alternates"
+    },
+    {
+      "type": "text",
+      "id": "aside_btn",
+      "label": "Sidebar button",
+      "default": "Shop this category"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products section title",
+      "default": "Recommended products"
+    },
+    {
+      "type": "textarea",
+      "id": "products_blurb",
+      "label": "Products section subtitle",
+      "default": "Hand-picked SKUs that pair with this service. Stock rotates — check live availability on the product page."
+    },
+    {
+      "type": "text",
+      "id": "collection_btn",
+      "label": "Collection buttons label",
+      "default": "View all in collection"
+    },
+    {
+      "type": "text",
+      "id": "bottom_title",
+      "label": "Bottom strip title",
+      "default": "Need a different part or bulk quote?"
+    },
+    {
+      "type": "textarea",
+      "id": "bottom_text",
+      "label": "Bottom strip text",
+      "default": "Tell us make, model, or cylinder type — we will point you to the closest match in stock."
+    },
+    {
+      "type": "text",
+      "id": "bottom_btn_contact",
+      "label": "Bottom strip — contact button",
+      "default": "Message us"
+    },
+    {
+      "type": "text",
+      "id": "bottom_btn_catalog",
+      "label": "Bottom strip — catalog button",
+      "default": "Search catalog"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}

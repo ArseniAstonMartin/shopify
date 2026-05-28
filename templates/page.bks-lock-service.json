@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "bks-lock-service-landing",
+      "settings": {
+        "products_limit": 12,
+        "show_quick_shop": true,
+        "show_pillars": true,
+        "quick_shop_label": "Browse related categories",
+        "quick_shop_hint": "Open any collection below — filters for price, stock, and product options are on those pages.",
+        "quick_shop_equipment_label": "Equipment & tools",
+        "quick_shop_all_label": "All products",
+        "products_filters_hint": "Tip: open the full collection to use storefront filters — price, availability, brand, and more.",
+        "hero_btn_catalog": "Browse catalog",
+        "hero_btn_collection": "Featured picks",
+        "cross_nav_services_label": "Locksmith services",
+        "cross_nav_shop_label": "Shop",
+        "cross_nav_hardware_label": "Hardware & equipment",
+        "cross_nav_all_label": "All products",
+        "pillar_1_title": "Honolulu warehouse",
+        "pillar_1_text": "Same-day picks for stocked SKUs across the islands.",
+        "pillar_2_title": "Pro locksmith catalog",
+        "pillar_2_text": "Curated for working locksmiths — not big-box overlap.",
+        "pillar_3_title": "Clear specs",
+        "pillar_3_text": "Titles and fitment notes tuned for fast counter decisions.",
+        "aside_title": "Why BestKeyShop",
+        "aside_b1": "Island-wide shipping from our Oʻahu warehouse",
+        "aside_b2": "Inventory aimed at locksmith workflows",
+        "aside_b3": "Friendly help on fitment and alternates",
+        "aside_btn": "Shop this category",
+        "products_heading": "Recommended products",
+        "products_blurb": "Hand-picked SKUs that pair with this service. Stock rotates — check live availability on the product page.",
+        "collection_btn": "View all in collection",
+        "bottom_title": "Need a different part or bulk quote?",
+        "bottom_text": "Tell us make, model, or cylinder type — we will point you to the closest match in stock.",
+        "bottom_btn_contact": "Message us",
+        "bottom_btn_catalog": "Search catalog"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

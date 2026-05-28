@@ -1,0 +1,47 @@
+{%- if item.show_customer_links -%}
+{%- assign root_url = routes.root_url -%}
+{%- if routes.root_url == "/" -%}
+{%- assign root_url = "" -%}
+{%- endif -%}
+<!-- tt-account -->
+<div class="tt-desctop-parent-account tt-parent-box">
+  <div class="tt-account tt-dropdown-obj">
+    <button class="tt-dropdown-toggle"
+            data-tooltip="{{ 'general.tooltip_texts.header_account' | t }}"
+            data-tposition="bottom"
+            >
+      {% if settings.header_design == "header_type_5" %}
+      {% if item.show_account_icon %}<i class="icon-f-94 bks-icon-slot">{% render 'bks-icon-user' %}</i>{% endif %}
+      {% if item.account_icon_text != "" %}<span class="tt-dropdown-toggle__text">{{ item.account_icon_text }}</span>{% endif %}
+      {% else %}<i class="icon-f-94 bks-icon-slot">{% render 'bks-icon-user' %}</i>
+      {% endif %}
+    </button>
+    <div class="tt-dropdown-menu">
+      <div class="tt-mobile-add">
+        <button class="tt-close">{{ "layout.customer.close" | t }}</button>
+      </div>
+      <div class="tt-dropdown-inner bks-account-menu">
+        <ul>
+          {%- if shop.customer_accounts_enabled and customer -%}<li><a href="{{ routes.account_url }}"><i class="icon-h-36 bks-icon-slot">{% render 'bks-icon-account' %}</i><span>{{ "layout.customer.account" | t }}</span></a></li>{%- endif -%}
+
+          {%- if shop.customer_accounts_enabled -%}
+          {%- if customer -%}<li><a href="{{ routes.account_logout_url }}"><i class="icon-f-76 bks-icon-slot">{% render 'bks-icon-logout' %}</i><span>{{ "layout.customer.log_out" | t }}</span></a></li>
+          {%- else -%}<li><a href="{{ routes.account_login_url }}"><i class="icon-f-77 bks-icon-slot">{% render 'bks-icon-signin' %}</i><span>{{ "layout.customer.sign_in" | t }}</span></a></li>
+          <li><a href="{{ routes.account_register_url }}"><i class="icon-f-94 bks-icon-slot">{% render 'bks-icon-register' %}</i><span>{{ "layout.customer.register" | t }}</span></a></li>
+          {%- endif -%}
+          {%- endif -%}
+          {%- if settings.terms_cond_checkbox_show -%}
+          <li><a href="{{ routes.cart_url }}"><i class="icon-f-39 bks-icon-slot">{% render 'bks-icon-cart' %}</i><span>{{ 'layout.customer.view_cart' | t }}</span></a></li>
+          {%- else -%}
+          <li><a href="/checkout"><i class="icon-f-68 bks-icon-slot">{% render 'bks-icon-checkout' %}</i><span>{{ "layout.customer.checkout" | t }}</span></a></li>
+          {%- endif -%}
+
+          {% if settings.show_wishlist %}<li><a href="{{ root_url }}/pages/wishlist"><i class="bks-icon-slot">{% render 'bks-icon-heart' %}</i><span>{{ "wishlist.header.wishlist" | t }}</span></a></li>{% endif %}
+          {% if settings.show_compare %}<li><a href="{{ root_url }}/pages/compare"><i class="bks-icon-slot">{% render 'bks-icon-compare' %}</i><span>{{ "compare.header.compare" | t }}</span></a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /tt-account -->
+{%- endif -%}

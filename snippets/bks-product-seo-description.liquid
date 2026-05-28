@@ -1,0 +1,110 @@
+{%- comment -%}
+  Product-page SEO copy for BestKeyShop.
+  mode: full | plain
+{%- endcomment -%}
+{%- render 'bks-mainland-ship', product: product -%}
+{%- liquid
+  assign bks_mode = mode | default: 'full'
+  assign bks_title = product.title | strip_html
+  assign bks_title_down = bks_title | downcase
+  assign bks_type = product.type | strip
+  assign bks_type_down = bks_type | downcase
+  assign bks_vendor = product.vendor | strip
+  assign bks_tags_blob = product.tags | join: ' ' | downcase
+  assign bks_blob = bks_title_down | append: ' ' | append: bks_type_down | append: ' ' | append: bks_tags_blob
+
+  assign bks_segment = 'general'
+  assign bks_geo = 'Oahu and Hawaii'
+
+  if bks_blob contains 'lishi'
+    assign bks_segment = 'lishi'
+  elsif bks_blob contains 'programmer' or bks_blob contains 'programming' or bks_blob contains 'autel' or bks_blob contains 'obd' or bks_blob contains 'diagnostic' or bks_blob contains 'vvdi' or bks_blob contains 'tango' or bks_blob contains 'im508' or bks_blob contains 'im608' or bks_blob contains 'xp400'
+    assign bks_segment = 'programming'
+  elsif bks_blob contains 'smart key' or bks_blob contains 'smart-key' or bks_blob contains 'proximity' or bks_blob contains ' prox ' or bks_blob contains 'push start' or bks_blob contains 'push-to-start'
+    assign bks_segment = 'smart'
+  elsif bks_blob contains 'remote' or bks_blob contains 'fob' or bks_blob contains 'keyless' or bks_blob contains 'flip key' or bks_blob contains 'fobik'
+    assign bks_segment = 'remote'
+  elsif bks_blob contains 'transponder' or bks_blob contains ' chip' or bks_blob contains '4d chip' or bks_blob contains '4c chip' or bks_blob contains '4a chip' or bks_blob contains '46 chip' or bks_blob contains '48 chip'
+    assign bks_segment = 'transponder'
+  elsif bks_blob contains 'blank' or bks_blob contains 'blade' or bks_blob contains 'key shell' or bks_blob contains 'shell key' or bks_blob contains 'insert key'
+    assign bks_segment = 'blank'
+  elsif bks_blob contains 'cylinder' or bks_blob contains 'padlock' or bks_blob contains 'deadbolt' or bks_blob contains 'cam lock' or bks_blob contains 'mortise' or bks_blob contains 'lock body' or bks_blob contains 'rekey'
+    assign bks_segment = 'hardware'
+  elsif bks_blob contains 'cutter' or bks_blob contains 'duplicat' or bks_blob contains 'machine' or bks_blob contains 'decoder' or bks_blob contains 'pick set' or bks_blob contains 'jig' or bks_blob contains 'tool'
+    assign bks_segment = 'tools'
+  elsif bks_blob contains 'equipment' or bks_blob contains 'bench' or bks_blob contains 'key machine' or bks_blob contains 'ignition'
+    assign bks_segment = 'equipment'
+  endif
+
+  case bks_segment
+    when 'lishi'
+      assign bks_lead = bks_title | append: ' — Lishi lock picks and decoders for professional automotive locksmith work on Oahu.'
+      assign bks_body = 'Use this tool for lock decoding, picking practice, vehicle entry work, and key generation workflows where the keyway and cut system match the job. BestKeyShop supports locksmiths who need reliable tools for car key replacement, lockout service, and shop restock across ' | append: bks_geo | append: '.'
+    when 'programming'
+      assign bks_lead = bks_title | append: ' — key fob programming tools and transponder programmers for auto locksmiths in Hawaii, from BestKeyShop.'
+      assign bks_body = 'Equip your bench for key programming, immobilizer work, remote pairing, and diagnostic service. This category supports locksmiths handling key fob replacement, lost car keys, spare key requests, and all-keys-lost jobs with practical programming tools for shops across ' | append: bks_geo | append: '.'
+    when 'smart'
+      assign bks_lead = bks_title | append: ' — smart keys and proximity remotes for professional car key replacement on Oahu.'
+      assign bks_body = 'Use this smart key listing for confirmed vehicle applications, push-start replacement work, spare key orders, and all-keys-lost service. BestKeyShop helps locksmiths source programming-ready fobs for key fob replacement, immobilizer pairing, and customer-ready jobs across ' | append: bks_geo | append: '.'
+    when 'remote'
+      assign bks_lead = bks_title | append: ' — remote keys, flip keys, and key fob replacement parts for Oahu locksmiths.'
+      assign bks_body = 'Use this remote key for matching, programming, and replacement work when the vehicle application and transmitter style are correct. BestKeyShop supports car key replacement, spare remote orders, keyless-entry repair, and mobile locksmith service across ' | append: bks_geo | append: '.'
+    when 'transponder'
+      assign bks_lead = bks_title | append: ' — transponder keys and chip keys for car key replacement and key programming in Hawaii, from BestKeyShop.'
+      assign bks_body = 'Use transponder keys and chip blanks for cutting, cloning or programming workflows, spare key orders, and all-keys-lost service. BestKeyShop supplies automotive locksmith inventory for car key replacement, immobilizer work, and dependable shop restock across ' | append: bks_geo | append: '.'
+    when 'blank'
+      assign bks_lead = bks_title | append: ' — key blanks and blades for key duplication, spare keys, and car key replacement on Oahu, from BestKeyShop.'
+      assign bks_body = 'Keep blades, shells, and inserts on hand for key duplication, spare key copies, worn remote repairs, and emergency replacement jobs. BestKeyShop helps locksmiths source practical automotive key parts and restock items for daily service across ' | append: bks_geo | append: '.'
+    when 'hardware'
+      assign bks_lead = bks_title | append: ' — residential locksmith hardware, cylinders, and deadbolts for rekeying and lock replacement in Hawaii, from BestKeyShop.'
+      assign bks_body = 'Support rekeying, lock replacement, padlock service, and door hardware jobs with parts selected for professional locksmith use. BestKeyShop carries hardware alongside automotive keys, remotes, and programming supplies for shops working across ' | append: bks_geo | append: '.'
+    when 'tools'
+      assign bks_lead = bks_title | append: ' — locksmith tools for auto work, car lockout service, and key duplication on Oahu.'
+      assign bks_body = 'Use these tools for daily shop work, mobile service, key preparation, decoding, cutting support, and repair workflows. BestKeyShop supplies professional locksmith tools that fit real car key replacement, key fob service, and transponder work across ' | append: bks_geo | append: '.'
+    when 'equipment'
+      assign bks_lead = bks_title | append: ' — locksmith equipment and key machines for car key replacement and key programming shops in Hawaii, from BestKeyShop.'
+      assign bks_body = 'Upgrade your bench for key duplication, transponder programming, remote service, and ignition repair support. BestKeyShop sources locksmith equipment for shops that need dependable tools, automotive key parts, and programming supplies across ' | append: bks_geo | append: '.'
+    else
+      assign bks_lead = bks_title | append: ' — automotive locksmith supplies for car key replacement and shop restock on Oahu.'
+      assign bks_body = 'Use this listing for professional locksmith work where the product type, vehicle application, and service workflow match the job. BestKeyShop supports key fob replacement, car key replacement, transponder service, spare key orders, and shop restock across ' | append: bks_geo | append: '.'
+  endcase
+
+  if bks_mainland_ship
+    case bks_segment
+      when 'smart'
+        assign bks_lead = bks_title | append: ' — programming-ready smart key sourcing for Oahu and Hawaii locksmiths.'
+        assign bks_body = 'Request this smart key for push-start replacement, spare key orders, and key fob programming jobs after confirming the vehicle application. Mainland fulfillment usually takes about 14 business days after order confirmation, making it useful for planned customer work and shop restock across ' | append: bks_geo | append: '.'
+      when 'remote'
+        assign bks_lead = bks_title | append: ' — key fob and remote key orders for Hawaii auto locksmiths via BestKeyShop mainland sourcing.'
+        assign bks_body = 'Submit a request for flip keys, integrated remotes, and keyless-entry replacements used in spare key, remote replacement, and car lockout service. Mainland lead time is typically 14 business days after confirmation. BestKeyShop supports automotive locksmiths with practical parts for ' | append: bks_geo | append: '.'
+      when 'transponder'
+        assign bks_lead = bks_title | append: ' — transponder and chip key sourcing for Hawaii locksmiths through BestKeyShop.'
+        assign bks_body = 'Order chip keys and transponder blanks for cut-and-program jobs, spare keys, and all-keys-lost workflows. This SKU is fulfilled from mainland stock with an estimated 14 business day lead time after confirmation. BestKeyShop supports key programming shops across ' | append: bks_geo | append: '.'
+      when 'programming'
+        assign bks_lead = bks_title | append: ' — diagnostic and programming tools available to order from BestKeyShop with mainland delivery.'
+        assign bks_body = 'Professional key programming, OBD pairing, and shop equipment for auto locksmith work across Hawaii. Mainland fulfillment usually takes about 14 business days after confirmation when the tool is not currently available from local stock.'
+      else
+        assign bks_lead = bks_title | append: ' — automotive locksmith parts available by mainland fulfillment for Hawaii shops.'
+        assign bks_body = 'Request this SKU for car key replacement, key fob service, transponder work, or locksmith shop restock after confirming it matches the job. Typical mainland lead time is 14 business days after order confirmation. BestKeyShop supports automotive locksmiths across ' | append: bks_geo | append: '.'
+    endcase
+  endif
+
+  if bks_vendor != blank and bks_mainland_ship == false
+    assign bks_body = bks_body | append: ' Brand: ' | append: bks_vendor | append: '.'
+  endif
+
+  if bks_type != blank and bks_mainland_ship == false
+    assign bks_body = bks_body | append: ' Product type: ' | append: bks_type | append: '.'
+  endif
+
+  assign bks_seo_text = bks_lead | append: ' ' | append: bks_body
+-%}
+
+{%- if bks_mode == 'plain' -%}
+{{- bks_seo_text -}}
+{%- else -%}
+<div class="bks-product-seo-copy">
+  <p>{{ bks_lead }}</p>
+  <p>{{ bks_body }}</p>
+</div>
+{%- endif -%}

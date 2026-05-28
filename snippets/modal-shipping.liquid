@@ -1,0 +1,25 @@
+<div class="modal fade bks-modal-shipping" id="modalProductInfo-02" tabindex="-1" role="dialog" aria-modal="true" aria-label="{{ 'bestkeyshop.shipping_modal_label' | t }}">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><span class="icon icon-clear"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="tt-layout-product-info-02">
+          {{ value }}
+          {%- if shop.phone != blank -%}
+            {%- assign ph = shop.phone | strip | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' | replace: '.', '' | replace: '–', '' | replace: '—', '' -%}
+            <p class="bks-store-phone-line" style="margin-top: 1.25rem; font-size: 1rem;">
+              <strong>{{ 'bestkeyshop.store_phone_label' | t }}</strong>
+              <a href="{{ 'tel:' | append: ph }}" rel="nofollow">{{ shop.phone }}</a>
+            </p>
+          {%- else -%}
+            <p class="bks-store-phone-missing" style="margin-top: 1.25rem; font-size: 0.95rem; color: #57534e;">
+              {{ 'bestkeyshop.store_phone_missing' | t }}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

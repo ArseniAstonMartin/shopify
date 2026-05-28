@@ -1,0 +1,77 @@
+{%- comment -%}
+  EasySearch embed still points at legacy t/2 CSV. Live theme asset (t/12) has mainland YMM rows.
+  Patch before initSearchTree → Papa.parse uses settings.form.db / dbSRC.
+{%- endcomment -%}
+<script>
+(function () {
+  var dbUrl = {{ 's1zifj-t0_myshopify_com.csv' | asset_url | json }};
+  if (!dbUrl) return;
+  dbUrl += (dbUrl.indexOf('?') === -1 ? '?' : '&') + 'v=20260524ymm3';
+  window.bksEasysearchDbUrl = dbUrl;
+
+  function toEmbedDb(url) {
+    if (!url) return url;
+    if (url.indexOf('//') === 0) return url;
+    return '//' + String(url).replace(/^https?:\/\//, '');
+  }
+
+  var embedDb = toEmbedDb(dbUrl);
+
+  function applyDb(es) {
+    if (!es || !es.settings) return false;
+    if (!es.settings.form) es.settings.form = {};
+    var cur = es.settings.form.db || es.dbSRC || '';
+    if (cur === embedDb || cur === dbUrl) return true;
+    es.settings.form.db = embedDb;
+    if (typeof es.normalizeFormData === 'function') es.normalizeFormData(es.settings.form);
+    else es.dbSRC = embedDb;
+    return true;
+  }
+
+  function reloadTree(es) {
+    if (!es || !es.dbSRC) return;
+    if (typeof es.initSearchTree === 'function') {
+      es.initSearchTree();
+      return;
+    }
+    if (typeof es.papaparseParse === 'function') es.papaparseParse();
+  }
+
+  document.addEventListener(
+    'easysearch_ready',
+    function () {
+      var es = window.easysearch;
+      if (!es || es.__bksDbHook) return;
+      es.__bksDbHook = true;
+      var orig = es.initDataByLiquid;
+      if (typeof orig !== 'function') return;
+      es.initDataByLiquid = function (data, force) {
+        if (data && data.settings && data.settings.form) data.settings.form.db = embedDb;
+        return orig.call(this, data, force);
+      };
+    },
+    true
+  );
+
+  document.addEventListener(
+    'easysearch_settings_inited',
+    function () {
+      var es = window.easysearch;
+      if (!applyDb(es)) return;
+      if (es.eventStates && es.eventStates.easysearch_tree_inited) reloadTree(es);
+    },
+    true
+  );
+
+  var n = 0;
+  var t = setInterval(function () {
+    var es = window.easysearch;
+    if (es && applyDb(es) && es.eventStates && es.eventStates.easysearch_tree_inited) {
+      reloadTree(es);
+      clearInterval(t);
+      return;
+    }
+    if (++n > 100) clearInterval(t);
+  }, 150);
+})();
+</script>

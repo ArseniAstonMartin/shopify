@@ -1,0 +1,480 @@
+{
+  "report": [
+    {
+      "handle": "gap-hu58-bmw-transponder",
+      "models": "BMW|3 Series",
+      "years": 9
+    },
+    {
+      "handle": "gap-2003-2005-mazda6-kpu41805-oem867",
+      "models": "Mazda|Mazda6",
+      "years": 3
+    },
+    {
+      "handle": "gap-2008-2010-saturn-vue-gm-transponder-key-b114-chip-46",
+      "models": "Saturn|Vue",
+      "years": 8
+    },
+    {
+      "handle": "gap-2010-2013-ford-transit-connect-3-button-remote-head-key-kr55wk47899",
+      "models": "Ford|Transit Connect",
+      "years": 4
+    },
+    {
+      "handle": "gap-toyota86-scionfrs-hyq12bel-gchip-490bks",
+      "models": "Toyota|86",
+      "years": 2
+    },
+    {
+      "handle": "gap-2017-2020-buick-encore-5button-hyq4aa-oem1072",
+      "models": "Buick|Encore",
+      "years": 4
+    },
+    {
+      "handle": "gap-2019-2021-dodge-ram-2500-3500-4500-5500-4button-gq476t-oem574",
+      "models": "Ram|2500, Ram|3500, Ram|4500, Ram|5500",
+      "years": 12
+    },
+    {
+      "handle": "gap-2019-2021-dodge-ram-2500-3500-5button-smart-key-gq476t-oem571",
+      "models": "Ram|2500, Ram|3500",
+      "years": 6
+    },
+    {
+      "handle": "gap-2019-2021-kia-stinger-gt-oem-4-button-smart-key-tq8-fob-4f17",
+      "models": "Kia|Stinger",
+      "years": 3
+    },
+    {
+      "handle": "gap-ram-1500-limited-6button-smartkey-oht4882056-oem572",
+      "models": "Ram|1500",
+      "years": 6
+    },
+    {
+      "handle": "gap-2019-2021-dodge-ram-1500-5button-oht4882056-oem578",
+      "models": "Ram|1500",
+      "years": 3
+    },
+    {
+      "handle": "gap-2019-2020-dodge-ram-limited-2500-5button-smart-key-gq476t-oem570",
+      "models": "Ram|2500",
+      "years": 6
+    },
+    {
+      "handle": "gap-jaguar-kr55wk49244-478bks",
+      "models": "Jaguar|XF, Jaguar|XJ, Jaguar|XK",
+      "years": 27
+    },
+    {
+      "handle": "gap-jaguar-landrover-rangerover-bks141",
+      "models": "Land Rover|Range Rover, Jaguar|XF",
+      "years": 20
+    },
+    {
+      "handle": "gap-acdelco-gmc-4button-22859403-m3n32337100-new-1859",
+      "models": "GMC|Canyon, GMC|Sierra 1500",
+      "years": 13
+    },
+    {
+      "handle": "gap-acura-2014-2020-kr5v1x-bks770",
+      "models": "Acura|MDX",
+      "years": 7
+    },
+    {
+      "handle": "gap-honda-acura-mlbhlik1t-246bks",
+      "models": "Acura|TL, Honda|Accord",
+      "years": 13
+    },
+    {
+      "handle": "gap-acura-ilx-tlx-4button-smartkey-kr5v2x-bks1958",
+      "models": "Acura|ILX, Acura|TLX",
+      "years": 6
+    },
+    {
+      "handle": "gap-acura-integra-2023-2025-4button-proximity-smart-key-kr5tp2-721473s5a21-d",
+      "models": "Acura|Integra",
+      "years": 4
+    },
+    {
+      "handle": "gap-acura-integra-oem-5button-kr5tp721473s5x01-driver1-2406",
+      "models": "Acura|Integra",
+      "years": 4
+    },
+    {
+      "handle": "gap-acura-mdx-2007-2013-4-button-remote-head-key-n5f-0602a1a-35111stx326-oem",
+      "models": "Acura|MDX",
+      "years": 7
+    },
+    {
+      "handle": "gap-acura-mdx-oem-4button-kr5tp2-72147tyaa11-driver1-2404",
+      "models": "Acura|MDX",
+      "years": 5
+    },
+    {
+      "handle": "gap-acura-mdx-type-s-2022-2024-oem-5-button-smart-key-kr5btp-72147-tyb-c21-o",
+      "models": "Acura|MDX",
+      "years": 5
+    },
+    {
+      "handle": "gap-acura-nsx-4button-kr5v2x-72147t6na01-oem1802",
+      "models": "Acura|NSX",
+      "years": 5
+    },
+    {
+      "handle": "gap-acura-nsx-3button-keyless-entry-remote-oucg8d387ha-aftermarket-2929",
+      "models": "Acura|NSX",
+      "years": 3
+    },
+    {
+      "handle": "gap-acura-rdx-4button-kr5434760-531bks",
+      "models": "Acura|RDX",
+      "years": 3
+    },
+    {
+      "handle": "gap-acura-rdx-2022-2025-4button-smart-key-kr5tp2-72147tjba31-driver2-oem2754",
+      "models": "Acura|RDX",
+      "years": 4
+    },
+    {
+      "handle": "gap-acura-kr5v1x-bks760",
+      "models": "Acura|RLX, Acura|ILX, Acura|TLX",
+      "years": 15
+    },
+    {
+      "handle": "gap-acura-tl-4button-smartkey-m3n5wy8145-bks532",
+      "models": "Acura|TL",
+      "years": 6
+    },
+    {
+      "handle": "gap-10-x-2004-2006-kia-sorento-4-button-keyless-entry-remote-pn-95430-3e420",
+      "models": "Kia|Sorento",
+      "years": 3
+    },
+    {
+      "handle": "gap-1999-2008-toyota-3-button-keyless-entry-remote-pn-5931640-gq43vt14t-stra",
+      "models": "Toyota|4Runner, Toyota|Sequoia",
+      "years": 20
+    },
+    {
+      "handle": "gap-2004-2007-nissan-sentra-4-button-keyless-entry-remote-pn-28268-6z700-cwt",
+      "models": "Nissan|Sentra",
+      "years": 4
+    },
+    {
+      "handle": "gap-2006-2013-honda-accord-crv-4-button-remote-head-key-pn-35118-ta0-a04-mlb",
+      "models": "Honda|Accord, Honda|CR-V",
+      "years": 16
+    },
+    {
+      "handle": "gap-2010-2015-mazda-3-3-button-smart-key-pn-ehy5-67-5rya-wazx1t763ske11a04-o",
+      "models": "Mazda|3, Mazda|CX-7, Mazda|CX-9",
+      "years": 18
+    },
+    {
+      "handle": "gap-2013-2015-nissan-pathfinder-4-button-smart-key",
+      "models": "Nissan|Pathfinder",
+      "years": 3
+    },
+    {
+      "handle": "gap-2014-2015-acura-mdx-5-button-smart-key-pn-72147-tz6-a51-kr537924100-oem",
+      "models": "Acura|MDX",
+      "years": 2
+    },
+    {
+      "handle": "gap-2014-2019-kia-soul-4-button-flip-key-gen-1-ps-pn-95430-b2101-osloka-875t",
+      "models": "Kia|Soul",
+      "years": 6
+    },
+    {
+      "handle": "gap-2016-2020-kia-optima-4-button-smart-key-pn-95440-d4000-sy5jffge04-afterm",
+      "models": "Kia|Optima",
+      "years": 5
+    },
+    {
+      "handle": "gap-2017-2020-toyota-yaris-ia-4-button-smart-key-pn-89904-wb001-wazske13d01",
+      "models": "Toyota|Yaris iA",
+      "years": 4
+    },
+    {
+      "handle": "gap-2019-2020-nissan-4-button-smart-key-pn-285e3-9uf5b-s180144904-kr5txn7-rs",
+      "models": "Nissan|Altima, Nissan|Sentra",
+      "years": 4
+    },
+    {
+      "handle": "gap-2019-2020-nissan-altima-sentra-5-button-smart-key-pn-285e3-6ca6a-kr5txn4",
+      "models": "Nissan|Altima, Nissan|Sentra",
+      "years": 4
+    },
+    {
+      "handle": "gap-2019-2020-nissan-maxima-5-button-smart-key-pn-285e3-9dj3b-kr5txn7-oem",
+      "models": "Nissan|Maxima",
+      "years": 2
+    },
+    {
+      "handle": "gap-2021-nissan-rogue-4-button-smart-key-pn-285e3-6ta5b-kr5txn3-oem-refurb",
+      "models": "Nissan|Rogue",
+      "years": 1
+    },
+    {
+      "handle": "gap-2007-2018-jaguar-land-rover-5-button-smart-key-hw06-smart-key-for-jlr-lo",
+      "models": "Jaguar|XF, Land Rover|Range Rover",
+      "years": 18
+    },
+    {
+      "handle": "gap-bmw-4button-smart-key-n5fid21a-315mhz-aftermarket-2688",
+      "models": "BMW|MHz",
+      "years": 5
+    },
+    {
+      "handle": "gap-ford-fusion-explorer-fseries-smartkey-m3na2c93142300-bks1104",
+      "models": "Ford|Fusion, Ford|Explorer, Ford|F-150",
+      "years": 18
+    },
+    {
+      "handle": "gap-ilco-lookalike-jaguar-landrover-5button-remote-prxjag5b1-la110",
+      "models": "Jaguar|XF, Land Rover|Range Rover",
+      "years": 18
+    },
+    {
+      "handle": "gap-subaru-brz-4-button-smart-key-hyq14ahk-88835-fl032-oem2370",
+      "models": "Subaru|BRZ",
+      "years": 9
+    },
+    {
+      "handle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739",
+      "models": "Volvo|S60, Volvo|S90, Volvo|V60, Volvo|V90, Volvo|XC40, Volvo|XC90, Volvo|C40",
+      "years": 61
+    },
+    {
+      "handle": "gap-toyota-4runner-1996-2004-4-button-remote-bab237131-056-0819100871-oem2781",
+      "models": "Toyota|4Runner",
+      "years": 9
+    },
+    {
+      "handle": "gap-volvo-s90xc90v90-oem-4button-smartkey-ygohuf8423-696rnl",
+      "models": "Volvo|S90, Volvo|V90, Volvo|XC90",
+      "years": 28
+    },
+    {
+      "handle": "gap-volvo-s90xc90v90-oem-4button-smartkey-ygohuf8423ms-motionsensor-1165rnl",
+      "models": "Volvo|S90, Volvo|V90, Volvo|XC90",
+      "years": 28
+    },
+    {
+      "handle": "gap-ford-e-350-2024-2025-3button-remote-2ach3wb1g0608-rc2z15k601a-oem2761",
+      "models": "Ford|E-350",
+      "years": 2
+    },
+    {
+      "handle": "gap-volvo-s90-xc90-v90-4button-shell-ygohuf8423-aftermarket-s433",
+      "models": "Volvo|S90, Volvo|V90, Volvo|XC90",
+      "years": 28
+    },
+    {
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb",
+      "models": "Mercedes|Mercedes-Benz C Class, Mercedes|Mercedes-Benz C200, Mercedes|Mercedes-Benz C220, Mercedes|Mercedes-Benz C230, Mercedes|Mercedes-Benz C240, Mercedes|Mercedes-Benz C280, Mercedes|Mercedes-Benz C320, Mercedes|Mercedes-Benz C32 AMG, Mercedes|Mercedes-Benz C36 AMG, Mercedes|Mercedes-Benz C43 AMG, Mercedes|Mercedes-Benz C55 AMG, Mercedes|Mercedes-Benz CL Class, Mercedes|Mercedes-Benz CL200, Mercedes|Mercedes-Benz CL230, Mercedes|Mercedes-Benz CL500, Mercedes|Mercedes-Benz CL55 AMG, Mercedes|Mercedes-Benz CL600, Mercedes|Mercedes-Benz CL65 AMG, Mercedes|Mercedes-Benz ML Class, Mercedes|Mercedes-Benz ML320, Mercedes|Mercedes-Benz ML350, Mercedes|Mercedes-Benz ML430, Mercedes|Mercedes-Benz ML500, Mercedes|Mercedes-Benz ML55 AMG, Mercedes|Mercedes-Benz S Class, Mercedes|Mercedes-Benz S320, Mercedes|Mercedes-Benz S350, Mercedes|Mercedes-Benz S420, Mercedes|Mercedes-Benz S430, Mercedes|Mercedes-Benz S55 AMG, Mercedes|Mercedes-Benz S65 AMG, Mercedes|Mercedes-Benz S500, Mercedes|Mercedes-Benz S600, Mercedes|Mercedes-Benz SL-Class, Mercedes|Mercedes-Benz SL320, Mercedes|Mercedes-Benz SL500, Mercedes|Flip",
+      "years": 173
+    },
+    {
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem",
+      "models": "Mercedes|Mercedes-Benz A190, Mercedes|Mercedes-Benz C Class, Mercedes|Mercedes-Benz C200, Mercedes|Mercedes-Benz C230, Mercedes|Mercedes-Benz C240, Mercedes|Mercedes-Benz C280, Mercedes|Mercedes-Benz C320, Mercedes|Mercedes-Benz C32 AMG, Mercedes|Mercedes-Benz C43 AMG, Mercedes|Mercedes-Benz C55 AMG, Mercedes|Mercedes-Benz CL Class, Mercedes|Mercedes-Benz CL200, Mercedes|Mercedes-Benz CL230, Mercedes|Mercedes-Benz CL500, Mercedes|Mercedes-Benz CL55 AMG, Mercedes|Mercedes-Benz CL600, Mercedes|Mercedes-Benz CL65 AMG, Mercedes|Mercedes-Benz ML Class, Mercedes|Mercedes-Benz ML350, Mercedes|Mercedes-Benz ML430, Mercedes|Mercedes-Benz ML500, Mercedes|Mercedes-Benz ML55 AMG, Mercedes|Mercedes-Benz S Class, Mercedes|Mercedes-Benz S430, Mercedes|Mercedes-Benz S500, Mercedes|Mercedes-Benz S55 AMG, Mercedes|Mercedes-Benz S600, Mercedes|Mercedes-Benz S65 AMG, Mercedes|Mercedes-Benz SL Class, Mercedes|Mercedes-Benz SL500, Mercedes|Mercedes-Benz SL600, Mercedes|Flip",
+      "years": 158
+    },
+    {
+      "handle": "gap-1999-2009-subaru-4-button-keyless-entry-remote-pn-88036-xa010-nhvwb1u711-afterma",
+      "models": "Subaru|Forester, Subaru|Legacy, Subaru|Impreza",
+      "years": 33
+    },
+    {
+      "handle": "gap-2011-2019-ford-3-button-smart-key-peps-pn-164-r8048-kr55wk48801-oem",
+      "models": "Ford|C-Max, Ford|PEPS",
+      "years": 14
+    },
+    {
+      "handle": "gap-2005-2008-subaru-2-button-keyless-entry-remote-pn-88036-fe041-nhvwb1u711-afterma",
+      "models": "Subaru|Forester, Subaru|Legacy",
+      "years": 8
+    },
+    {
+      "handle": "gap-2006-2012-ford-4-button-remote-head-key-pn-164-r7040-oucd6000022-oem-recase",
+      "models": "Ford|Edge, Ford|Escape, Ford|Five Hundred, Ford|Explorer, Ford|Fusion, Ford|Flex, Ford|Expedition, Ford|Mustang, Ford|Taurus, Ford|Focus, Ford|Freestyle",
+      "years": 77
+    },
+    {
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-0657660023s-iyz-3314-315-mhz-aftermarket",
+      "models": "Audi|A3, Audi|A4, Audi|A5, Audi|A6, Audi|A8, Audi|Q3, Audi|Q5, Audi|Q7, Audi|R8, Audi|RS4, Audi|S3, Audi|S4, Audi|S5, Audi|S6, Audi|S8, Audi|TT, Audi|Flip",
+      "years": 79
+    },
+    {
+      "handle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket",
+      "models": "Buick|Allure w/ Prox, Buick|Encore w/ Prox, Buick|LaCrosse w/ Prox, Buick|Regal w/ Prox, Buick|Verano w/ Prox, Chevrolet|Equinox w/ Prox, Chevrolet|Cruze w/ Prox, Chevrolet|Sonic w/ Prox, Chevrolet|Impala w/ Prox, Chevrolet|Malibu w/ Prox, GMC|Terrain w/ Prox",
+      "years": 70
+    },
+    {
+      "handle": "gap-2012-2019-subaru-4-button-remote-head-key-pn-57497-fj031-cwtwbu766-aftermarket",
+      "models": "Subaru|STI, Subaru|STI 2.5L TURBO 6MT, Subaru|STI 2.5L TURBO 6MT STI, Subaru|STI STI, Subaru|WRX, Subaru|WRX 2.0L 6MT, Subaru|WRX 2.0L 6MT Base, Subaru|WRX 2.0L 6MT Premium, Subaru|WRX 2.0L CVT, Subaru|WRX 2.0L CVT Base, Subaru|WRX 2.0L CVT Premium, Subaru|WRX STI w/Spoiler, Subaru|WRX WRX STI, Subaru|Head",
+      "years": 34
+    },
+    {
+      "handle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001",
+      "models": "Land Rover|Range Rover Evoque, Land Rover|Range Rover, Land Rover|Range Rover Sport, Land Rover|LR2, Land Rover|LR4, Land Rover|Range Rover Velar, Land Rover|Discover Sport, Jaguar|F Type, Jaguar|XJ (FROM VIN V39427), Jaguar|XF (FROM VIN S61362), Jaguar|F-Pace, Jaguar|XE",
+      "years": 69
+    },
+    {
+      "handle": "gap-2019-2021-kia-emergency-key-kk12-pn-81999-j7020-aftermarket",
+      "models": "Kia|Forte EX, Kia|Soul! (Exclaim), Kia|Soul EV, Kia|Soul EV+ (Plus), Kia|Niro, Kia|K900, Kia|K5",
+      "years": 18
+    },
+    {
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220ag-iyz-3314",
+      "models": "Audi|A3, Audi|A4, Audi|A5, Audi|A6, Audi|A8, Audi|Q3, Audi|Q5, Audi|Q7, Audi|R8, Audi|RS4, Audi|S3, Audi|S4, Audi|S5, Audi|S6, Audi|S8, Audi|TT, Audi|Flip",
+      "years": 79
+    },
+    {
+      "handle": "gap-2011-2019-ford-3-button-peps-key-pn-prx-ford-3b3-kr55wk48801-aftermarket",
+      "models": "Ford|Fiesta S 1.6L L4 - Gas, Ford|Focus SE 1.0L L3 - Gas, Ford|Focus ST 2.0L L4 - Gas, Ford|Focus S 2.0L L4 - Flex, Ford|Focus S 2.0L L4 - Gas, Ford|Focus SE 2.0L L4 - Gas",
+      "years": 18
+    },
+    {
+      "handle": "gap-2005-2018-nissan-3-button-keyless-entry-remote-pn-28268-ea000-cwtwb1u415-oem",
+      "models": "Nissan|Armada, Nissan|Frontier, Nissan|Murano, Nissan|NV, Nissan|Pathfinder, Nissan|Sentra, Nissan|Titan, Nissan|Versa, Nissan|Xterra",
+      "years": 126
+    },
+    {
+      "handle": "gap-2011-2019-jaguar-land-rover-5-button-smart-key-pn-5e0b40287-kobjtf10a-315-mhz-af",
+      "models": "Jaguar|land",
+      "years": 9
+    },
+    {
+      "handle": "gap-2015-2021-bmw-g-series-4-button-smart-key-9367401-01-n5f-id21a-black-oem-refurb",
+      "models": "BMW|3 Series, BMW|5 Series, BMW|X3",
+      "years": 18
+    },
+    {
+      "handle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80",
+      "models": "Lexus|IS250 CV, Lexus|IS350 CV, Lexus|ISF",
+      "years": 24
+    },
+    {
+      "handle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket",
+      "models": "Jaguar|F-PACE, Jaguar|F-TYPE, Jaguar|XE, Jaguar|XF, Jaguar|XJ, Jaguar|XK, Land Rover|DISCOVERY SPORT, Land Rover|LR2, Land Rover|LR4, Land Rover|Range Rover, Land Rover|RANGE ROVER EVOQUE, Land Rover|RANGE ROVER SPORT, Land Rover|RANGE ROVER VELAR",
+      "years": 75
+    },
+    {
+      "handle": "gap-2018-2019-acura-tlx-ilx-4-button-smart-key-pn-72147-tz3-a21-kr5v21-oem-refurb",
+      "models": "Acura|TLX 24Base, Acura|TLX 24Tech L4, Acura|TLX Base, Acura|TLX Tech+ AA Spec, Acura|TLX Tech, Acura|ILX Base Package, Acura|ILX Premium, Acura|ILX Premium A-Spec, Acura|ILX A-Spec, Acura|ILX Tech, Acura|TLX ILX, Acura|tlx",
+      "years": 24
+    },
+    {
+      "handle": "gap-2018-2020-acura-tlx-ilx-4-button-smart-key-pn-72147-tz3-a32-kr5v2x-driver-2-oem",
+      "models": "Acura|TLX 24Base, Acura|TLX 24Tech L4, Acura|TLX Base, Acura|TLX Tech+ AA Spec, Acura|TLX Tech, Acura|ILX Base Package, Acura|ILX Premium, Acura|ILX Premium A-Spec, Acura|ILX A-Spec, Acura|ILX Tech, Acura|TLX ILX, Acura|tlx",
+      "years": 26
+    },
+    {
+      "handle": "gap-2018-2022-acura-ilx-tlx-4-button-smart-key-pn-72147-tx6-a32-kr5v2x-oem",
+      "models": "Acura|ILX, Acura|TLX",
+      "years": 10
+    },
+    {
+      "handle": "gap-2005-2021-lexus-emergency-key-blade-lx40-pn-69515-30300-ilco-lx40",
+      "models": "Lexus|ISC, Lexus|ISF",
+      "years": 10
+    },
+    {
+      "handle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem",
+      "models": "Kia|Forte EX, Kia|Soul! (Exclaim), Kia|Soul EV, Kia|Soul EV+ (Plus)",
+      "years": 12
+    },
+    {
+      "handle": "gap-2005-2020-lexus-emergency-key-blade-lx40-69515-30300-k-lex-em29",
+      "models": "Lexus|ISC, Lexus|ISF",
+      "years": 10
+    },
+    {
+      "handle": "gap-10-x-1992-1998-ford-mercury-lincoln-mazda-4-button-keyless-entry-remote-pn-31651",
+      "models": "Ford|Explorer, Ford|F-150, Mercury|Grand Marquis, Lincoln|Town Car, Mazda|B-Series",
+      "years": 35
+    },
+    {
+      "handle": "gap-1996-1997-toyota-3-button-keyless-entry-remote-pn-08191-00922-bab237131-022-afte",
+      "models": "Toyota|RAV4",
+      "years": 2
+    },
+    {
+      "handle": "gap-1997-2005-audi-3-button-keyless-entry-remote-pn-8z0-837-231-p-myt8z0837231-315-m",
+      "models": "Audi|A4",
+      "years": 9
+    },
+    {
+      "handle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem",
+      "models": "Ford|B-Max, Ford|C-Max, Ford|Kuga, Ford|S-Max, Ford|Bit",
+      "years": 29
+    },
+    {
+      "handle": "gap-2011-2014-subaru-4-button-keyless-entry-remote-88036-fg030-cwtwb1u819-aftermarke",
+      "models": "Subaru|Forester, Subaru|Legacy, Subaru|Outback",
+      "years": 12
+    },
+    {
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121",
+      "models": "Cadillac|ATS, Cadillac|CTS Sedan, Cadillac|ELR, Cadillac|Escalade ESV, Cadillac|SRX (C1UL), Cadillac|SRX, Cadillac|XTS, Cadillac|XT3, Cadillac|XT4, Cadillac|XT5, Cadillac|XT6",
+      "years": 38
+    },
+    {
+      "handle": "gap-2017-2020-lexus-lt20-07-8a-pcb-board-smart-key-for-lonsdor-k518s-k518ise-kh100-s",
+      "models": "Lexus|lt20",
+      "years": 4
+    },
+    {
+      "handle": "gap-2018-2021-jaguar-land-rover-can-be-modified-rke-and-pke-functions-315mhz-433mhz",
+      "models": "Jaguar|land",
+      "years": 4
+    },
+    {
+      "handle": "gap-10-x-2005-2011-gm-3-button-keyless-entry-remote-pn-15777636-kobgt04a-oem-recase",
+      "models": "Buick|Terraza, Chevrolet|Uplander, Chevrolet|HHR, Saturn|Relay",
+      "years": 28
+    },
+    {
+      "handle": "gap-1997-2006-audi-4-button-flip-key-pn-4d0837231p-myt8z0837231-315-mhz-aftermarket",
+      "models": "Audi|A4, Audi|A6, Audi|A8, Audi|RS6, Audi|S4, Audi|S6, Audi|S8, Audi|TT, Audi|Flip",
+      "years": 66
+    },
+    {
+      "handle": "gap-2007-2015-nissan-infiniti-4-button-smart-key-pn-285e3-jk62a-kr55wk48903-kr55wk49",
+      "models": "Nissan|Altima, Nissan|Maxima, Infiniti|G37, Infiniti|QX56",
+      "years": 36
+    },
+    {
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket",
+      "models": "Audi|A3, Audi|A4, Audi|A5, Audi|A6, Audi|A8, Audi|Q3, Audi|Q5, Audi|Q7, Audi|R8, Audi|RS4, Audi|S3, Audi|S4, Audi|S5, Audi|S6, Audi|S8, Audi|TT, Audi|Flip",
+      "years": 79
+    },
+    {
+      "handle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec",
+      "models": "Buick|Terraza, Chevrolet|Uplander, Chevrolet|HHR, Saturn|Relay",
+      "years": 28
+    }
+  ],
+  "skipped": [
+    "gap-2011-2019-ford-emergency-key-blade-hu101",
+    "gap-2013-2021-ford-lincoln-emergency-keyblade-hu101-bksb33",
+    "gap-2021-buick-emergency-key-blade-insert",
+    "gap-abrites-video-in-motion-can-filter-125k-p570",
+    "gap-avdi-cable-14-pins-round-diagnostic-connector-mercedes-sprinter-p638",
+    "gap-avdi-cable-instrument-cluster-mercedes-w203-w209-w211-w219-p640",
+    "gap-abrites-mercedes-actros-jumper-cable-p653",
+    "gap-abrites-esl-emulator-mercedes-p567",
+    "gap-abrites-video-in-motion-can-filter-500k-p571",
+    "gap-mercedes-odometer-calibration-emulator-w204-w212w205-w117-w176-w246-p572",
+    "gap-abrites-esl-emulator-mercedes-benz-w204-w207-w212-connector-p574",
+    "gap-landrover-kobjxf18a-emergencykey-614bks",
+    "gap-bmw-7series-lx8766s-481bks",
+    "gap-kia-oem-smart-key-insert-sheath-b360",
+    "gap-2020-2025-lexus-3-button-smart-key-hyq14fbz-aftermarket"
+  ],
+  "removed": 1247,
+  "added": 2073,
+  "updated": 91,
+  "imgFixed": 0
+}

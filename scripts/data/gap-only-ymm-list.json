@@ -1,0 +1,1039 @@
+{
+  "total": 110,
+  "real": [
+    {
+      "make": "Acura",
+      "model": "RLX",
+      "handle": "gap-acura-kr5v1x-bks760"
+    },
+    {
+      "make": "Acura",
+      "model": "TLX",
+      "handle": "gap-2018-2020-acura-tlx-ilx-4-button-smart-key-pn-72147-tz3-a32-kr5v2x-driver-2-oem"
+    },
+    {
+      "make": "Audi",
+      "model": "Q3",
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+    },
+    {
+      "make": "Audi",
+      "model": "Q7",
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+    },
+    {
+      "make": "Audi",
+      "model": "R8",
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+    },
+    {
+      "make": "Audi",
+      "model": "RS4",
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+    },
+    {
+      "make": "Audi",
+      "model": "RS6",
+      "handle": "gap-1997-2006-audi-4-button-flip-key-pn-4d0837231p-myt8z0837231-315-mhz-aftermarket"
+    },
+    {
+      "make": "Audi",
+      "model": "S3",
+      "handle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+    },
+    {
+      "make": "BMW",
+      "model": "3 Series",
+      "handle": "gap-hu58-bmw-transponder"
+    },
+    {
+      "make": "BMW",
+      "model": "5 Series",
+      "handle": "gap-2015-2021-bmw-g-series-4-button-smart-key-9367401-01-n5f-id21a-black-oem-refurb"
+    },
+    {
+      "make": "Buick",
+      "model": "LaCrosse",
+      "handle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket"
+    },
+    {
+      "make": "Buick",
+      "model": "Terraza",
+      "handle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+    },
+    {
+      "make": "Buick",
+      "model": "Verano",
+      "handle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket"
+    },
+    {
+      "make": "Cadillac",
+      "model": "ATS",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "CTS Sedan",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "ELR",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "Escalade ESV",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "XT3",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "XT5",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "XT6",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Cadillac",
+      "model": "XTS",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "HHR",
+      "handle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Uplander",
+      "handle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+    },
+    {
+      "make": "Ford",
+      "model": "E-350",
+      "handle": "gap-ford-e-350-2024-2025-3button-remote-2ach3wb1g0608-rc2z15k601a-oem2761"
+    },
+    {
+      "make": "Ford",
+      "model": "F-150",
+      "handle": "gap-10-x-1992-1998-ford-mercury-lincoln-mazda-4-button-keyless-entry-remote-pn-31651"
+    },
+    {
+      "make": "Ford",
+      "model": "Fiesta",
+      "handle": "gap-2011-2019-ford-3-button-peps-key-pn-prx-ford-3b3-kr55wk48801-aftermarket"
+    },
+    {
+      "make": "Ford",
+      "model": "Transit Connect",
+      "handle": "gap-2010-2013-ford-transit-connect-3-button-remote-head-key-kr55wk47899"
+    },
+    {
+      "make": "GMC",
+      "model": "Sierra 1500",
+      "handle": "gap-acdelco-gmc-4button-22859403-m3n32337100-new-1859"
+    },
+    {
+      "make": "GMC",
+      "model": "Terrain",
+      "handle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket"
+    },
+    {
+      "make": "Infiniti",
+      "model": "G37",
+      "handle": "gap-2007-2015-nissan-infiniti-4-button-smart-key-pn-285e3-jk62a-kr55wk48903-kr55wk49"
+    },
+    {
+      "make": "Jaguar",
+      "model": "F-Pace",
+      "handle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket"
+    },
+    {
+      "make": "Jaguar",
+      "model": "F-Type",
+      "handle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket"
+    },
+    {
+      "make": "Jaguar",
+      "model": "XE",
+      "handle": "gap-2011-2019-jaguar-land-rover-5-button-smart-key-pn-5e0b40287-kobjtf10a-315-mhz-af"
+    },
+    {
+      "make": "Jaguar",
+      "model": "XF",
+      "handle": "gap-jaguar-kr55wk49244-478bks"
+    },
+    {
+      "make": "Jaguar",
+      "model": "XJ",
+      "handle": "gap-jaguar-kr55wk49244-478bks"
+    },
+    {
+      "make": "Jaguar",
+      "model": "XK",
+      "handle": "gap-jaguar-kr55wk49244-478bks"
+    },
+    {
+      "make": "Kia",
+      "model": "K5",
+      "handle": "gap-2019-2021-kia-emergency-key-kk12-pn-81999-j7020-aftermarket"
+    },
+    {
+      "make": "Kia",
+      "model": "K900",
+      "handle": "gap-2019-2021-kia-emergency-key-kk12-pn-81999-j7020-aftermarket"
+    },
+    {
+      "make": "Land Rover",
+      "model": "Discovery Sport",
+      "handle": "gap-2011-2019-jaguar-land-rover-5-button-smart-key-pn-5e0b40287-kobjtf10a-315-mhz-af"
+    },
+    {
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "handle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001"
+    },
+    {
+      "make": "Mazda",
+      "model": "B-Series",
+      "handle": "gap-10-x-1992-1998-ford-mercury-lincoln-mazda-4-button-keyless-entry-remote-pn-31651"
+    },
+    {
+      "make": "Mazda",
+      "model": "Mazda6",
+      "handle": "gap-2003-2005-mazda6-kpu41805-oem867"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz A190",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C Class",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C200",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C220",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C230",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C240",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C280",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C32 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C320",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C36 AMG",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C43 AMG",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz C55 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL Class",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL200",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL230",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL500",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL55 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL600",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz CL65 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz ML Class",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz ML320",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz ML350",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz ML430",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz ML500",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz ML55 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S Class",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S320",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S350",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S420",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S430",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S500",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S55 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S600",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz S65 AMG",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz SL Class",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz SL-Class",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz SL320",
+      "handle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz SL500",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Mercedes",
+      "model": "Mercedes-Benz SL600",
+      "handle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+    },
+    {
+      "make": "Nissan",
+      "model": "NV",
+      "handle": "gap-2005-2018-nissan-3-button-keyless-entry-remote-pn-28268-ea000-cwtwb1u415-oem"
+    },
+    {
+      "make": "Saturn",
+      "model": "Relay",
+      "handle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+    },
+    {
+      "make": "Subaru",
+      "model": "WRX",
+      "handle": "gap-2012-2019-subaru-4-button-remote-head-key-pn-57497-fj031-cwtwbu766-aftermarket"
+    },
+    {
+      "make": "Toyota",
+      "model": "86",
+      "handle": "gap-toyota86-scionfrs-hyq12bel-gchip-490bks"
+    },
+    {
+      "make": "Volvo",
+      "model": "C40",
+      "handle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+    },
+    {
+      "make": "Volvo",
+      "model": "S90",
+      "handle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+    },
+    {
+      "make": "Volvo",
+      "model": "V90",
+      "handle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+    },
+    {
+      "make": "Volvo",
+      "model": "XC40",
+      "handle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+    },
+    {
+      "make": "Volvo",
+      "model": "XC90",
+      "handle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+    }
+  ],
+  "junk": [
+    {
+      "make": "BMW",
+      "model": "MHz",
+      "handle": "gap-bmw-4button-smart-key-n5fid21a-315mhz-aftermarket-2688"
+    },
+    {
+      "make": "Cadillac",
+      "model": "SRX (C1UL)",
+      "handle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+    },
+    {
+      "make": "Ford",
+      "model": "B-Max",
+      "handle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+    },
+    {
+      "make": "Ford",
+      "model": "Bit",
+      "handle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+    },
+    {
+      "make": "Ford",
+      "model": "C-Max",
+      "handle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+    },
+    {
+      "make": "Ford",
+      "model": "Kuga",
+      "handle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+    },
+    {
+      "make": "Ford",
+      "model": "PEPS",
+      "handle": "gap-2011-2019-ford-3-button-smart-key-peps-pn-164-r8048-kr55wk48801-oem"
+    },
+    {
+      "make": "Ford",
+      "model": "S-Max",
+      "handle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+    },
+    {
+      "make": "Jaguar",
+      "model": "F Type",
+      "handle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001"
+    },
+    {
+      "make": "Kia",
+      "model": "Forte EX",
+      "handle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+    },
+    {
+      "make": "Kia",
+      "model": "Soul EV",
+      "handle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+    },
+    {
+      "make": "Kia",
+      "model": "Soul EV+ (Plus)",
+      "handle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+    },
+    {
+      "make": "Kia",
+      "model": "Soul! (Exclaim)",
+      "handle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+    },
+    {
+      "make": "Land Rover",
+      "model": "Discover",
+      "handle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001"
+    },
+    {
+      "make": "Land Rover",
+      "model": "LR2",
+      "handle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket"
+    },
+    {
+      "make": "Lexus",
+      "model": "IS250 CV",
+      "handle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80"
+    },
+    {
+      "make": "Lexus",
+      "model": "IS350 CV",
+      "handle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80"
+    },
+    {
+      "make": "Lexus",
+      "model": "ISC",
+      "handle": "gap-2005-2020-lexus-emergency-key-blade-lx40-69515-30300-k-lex-em29"
+    },
+    {
+      "make": "Lexus",
+      "model": "ISF",
+      "handle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80"
+    },
+    {
+      "make": "Toyota",
+      "model": "Yaris iA",
+      "handle": "gap-2017-2020-toyota-yaris-ia-4-button-smart-key-pn-89904-wb001-wazske13d01"
+    }
+  ],
+  "byMake": {
+    "Acura": [
+      {
+        "model": "RLX",
+        "sampleHandle": "gap-acura-kr5v1x-bks760"
+      },
+      {
+        "model": "TLX",
+        "sampleHandle": "gap-2018-2020-acura-tlx-ilx-4-button-smart-key-pn-72147-tz3-a32-kr5v2x-driver-2-oem"
+      }
+    ],
+    "Audi": [
+      {
+        "model": "Q3",
+        "sampleHandle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+      },
+      {
+        "model": "Q7",
+        "sampleHandle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+      },
+      {
+        "model": "R8",
+        "sampleHandle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+      },
+      {
+        "model": "RS4",
+        "sampleHandle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+      },
+      {
+        "model": "RS6",
+        "sampleHandle": "gap-1997-2006-audi-4-button-flip-key-pn-4d0837231p-myt8z0837231-315-mhz-aftermarket"
+      },
+      {
+        "model": "S3",
+        "sampleHandle": "gap-2006-2015-audi-3-button-flip-key-pn-4f0837220-iyz-3314-315-mhz-aftermarket"
+      }
+    ],
+    "BMW": [
+      {
+        "model": "3 Series",
+        "sampleHandle": "gap-hu58-bmw-transponder"
+      },
+      {
+        "model": "5 Series",
+        "sampleHandle": "gap-2015-2021-bmw-g-series-4-button-smart-key-9367401-01-n5f-id21a-black-oem-refurb"
+      },
+      {
+        "model": "MHz",
+        "sampleHandle": "gap-bmw-4button-smart-key-n5fid21a-315mhz-aftermarket-2688"
+      }
+    ],
+    "Buick": [
+      {
+        "model": "LaCrosse",
+        "sampleHandle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket"
+      },
+      {
+        "model": "Terraza",
+        "sampleHandle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+      },
+      {
+        "model": "Verano",
+        "sampleHandle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket"
+      }
+    ],
+    "Cadillac": [
+      {
+        "model": "ATS",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "CTS Sedan",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "ELR",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "Escalade ESV",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "SRX (C1UL)",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "XT3",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "XT5",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "XT6",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      },
+      {
+        "model": "XTS",
+        "sampleHandle": "gap-2014-2020-cadillac-emergency-key-blade-b121-pn-20765513-ilco-b121"
+      }
+    ],
+    "Chevrolet": [
+      {
+        "model": "HHR",
+        "sampleHandle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+      },
+      {
+        "model": "Uplander",
+        "sampleHandle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+      }
+    ],
+    "Ford": [
+      {
+        "model": "B-Max",
+        "sampleHandle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+      },
+      {
+        "model": "Bit",
+        "sampleHandle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+      },
+      {
+        "model": "C-Max",
+        "sampleHandle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+      },
+      {
+        "model": "E-350",
+        "sampleHandle": "gap-ford-e-350-2024-2025-3button-remote-2ach3wb1g0608-rc2z15k601a-oem2761"
+      },
+      {
+        "model": "F-150",
+        "sampleHandle": "gap-10-x-1992-1998-ford-mercury-lincoln-mazda-4-button-keyless-entry-remote-pn-31651"
+      },
+      {
+        "model": "Fiesta",
+        "sampleHandle": "gap-2011-2019-ford-3-button-peps-key-pn-prx-ford-3b3-kr55wk48801-aftermarket"
+      },
+      {
+        "model": "Kuga",
+        "sampleHandle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+      },
+      {
+        "model": "PEPS",
+        "sampleHandle": "gap-2011-2019-ford-3-button-smart-key-peps-pn-164-r8048-kr55wk48801-oem"
+      },
+      {
+        "model": "S-Max",
+        "sampleHandle": "gap-2008-2015-ford-3-button-smart-key-pn-1713499-kr5876268-80-bit-oem"
+      },
+      {
+        "model": "Transit Connect",
+        "sampleHandle": "gap-2010-2013-ford-transit-connect-3-button-remote-head-key-kr55wk47899"
+      }
+    ],
+    "GMC": [
+      {
+        "model": "Sierra 1500",
+        "sampleHandle": "gap-acdelco-gmc-4button-22859403-m3n32337100-new-1859"
+      },
+      {
+        "model": "Terrain",
+        "sampleHandle": "gap-2010-2019-gm-5-button-smart-flip-key-pn-13504202-oht05918179-aftermarket"
+      }
+    ],
+    "Infiniti": [
+      {
+        "model": "G37",
+        "sampleHandle": "gap-2007-2015-nissan-infiniti-4-button-smart-key-pn-285e3-jk62a-kr55wk48903-kr55wk49"
+      }
+    ],
+    "Jaguar": [
+      {
+        "model": "F Type",
+        "sampleHandle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001"
+      },
+      {
+        "model": "F-Pace",
+        "sampleHandle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket"
+      },
+      {
+        "model": "F-Type",
+        "sampleHandle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket"
+      },
+      {
+        "model": "XE",
+        "sampleHandle": "gap-2011-2019-jaguar-land-rover-5-button-smart-key-pn-5e0b40287-kobjtf10a-315-mhz-af"
+      },
+      {
+        "model": "XF",
+        "sampleHandle": "gap-jaguar-kr55wk49244-478bks"
+      },
+      {
+        "model": "XJ",
+        "sampleHandle": "gap-jaguar-kr55wk49244-478bks"
+      },
+      {
+        "model": "XK",
+        "sampleHandle": "gap-jaguar-kr55wk49244-478bks"
+      }
+    ],
+    "Kia": [
+      {
+        "model": "Forte EX",
+        "sampleHandle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+      },
+      {
+        "model": "K5",
+        "sampleHandle": "gap-2019-2021-kia-emergency-key-kk12-pn-81999-j7020-aftermarket"
+      },
+      {
+        "model": "K900",
+        "sampleHandle": "gap-2019-2021-kia-emergency-key-kk12-pn-81999-j7020-aftermarket"
+      },
+      {
+        "model": "Soul EV",
+        "sampleHandle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+      },
+      {
+        "model": "Soul EV+ (Plus)",
+        "sampleHandle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+      },
+      {
+        "model": "Soul! (Exclaim)",
+        "sampleHandle": "gap-2013-2019-kia-sorento-emergency-key-kk12-pn-81996-p2710-oem"
+      }
+    ],
+    "Land Rover": [
+      {
+        "model": "Discover",
+        "sampleHandle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001"
+      },
+      {
+        "model": "Discovery Sport",
+        "sampleHandle": "gap-2011-2019-jaguar-land-rover-5-button-smart-key-pn-5e0b40287-kobjtf10a-315-mhz-af"
+      },
+      {
+        "model": "LR2",
+        "sampleHandle": "gap-2010-2020-land-rover-jaguar-emergency-key-hu101-pn-3521a-jtf10b-aftermarket"
+      },
+      {
+        "model": "Range Rover Sport",
+        "sampleHandle": "gap-2010-2019-land-rover-jaguar-emergency-key-hu101-pn-ch22-15k601-ab-ekb-lrj-001"
+      }
+    ],
+    "Lexus": [
+      {
+        "model": "IS250 CV",
+        "sampleHandle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80"
+      },
+      {
+        "model": "IS350 CV",
+        "sampleHandle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80"
+      },
+      {
+        "model": "ISC",
+        "sampleHandle": "gap-2005-2020-lexus-emergency-key-blade-lx40-69515-30300-k-lex-em29"
+      },
+      {
+        "model": "ISF",
+        "sampleHandle": "gap-2008-2015-lexus-emergency-key-blade-lx80-pn-69515-50260-ilco-lx80"
+      }
+    ],
+    "Mazda": [
+      {
+        "model": "B-Series",
+        "sampleHandle": "gap-10-x-1992-1998-ford-mercury-lincoln-mazda-4-button-keyless-entry-remote-pn-31651"
+      },
+      {
+        "model": "Mazda6",
+        "sampleHandle": "gap-2003-2005-mazda6-kpu41805-oem867"
+      }
+    ],
+    "Mercedes": [
+      {
+        "model": "Mercedes-Benz A190",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz C Class",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz C200",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz C220",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz C230",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz C240",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz C280",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz C32 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz C320",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz C36 AMG",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz C43 AMG",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz C55 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz CL Class",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz CL200",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz CL230",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz CL500",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz CL55 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz CL600",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz CL65 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz ML Class",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz ML320",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz ML350",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz ML430",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz ML500",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz ML55 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz S Class",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S320",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S350",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S420",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S430",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S500",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S55 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz S600",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz S65 AMG",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz SL Class",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz SL-Class",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz SL320",
+        "sampleHandle": "gap-1995-2007-mercedes-3-button-flip-key-pn-267-102-334-kr55-oem-refurb"
+      },
+      {
+        "model": "Mercedes-Benz SL500",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      },
+      {
+        "model": "Mercedes-Benz SL600",
+        "sampleHandle": "gap-1998-2005-mercedes-4-button-flip-key-pn-kpt6095-ncz-mb1k-oem"
+      }
+    ],
+    "Nissan": [
+      {
+        "model": "NV",
+        "sampleHandle": "gap-2005-2018-nissan-3-button-keyless-entry-remote-pn-28268-ea000-cwtwb1u415-oem"
+      }
+    ],
+    "Saturn": [
+      {
+        "model": "Relay",
+        "sampleHandle": "gap-2005-2011-gm-3-button-keyless-entry-remote-pn-5927411-kobgt04a-strattec"
+      }
+    ],
+    "Subaru": [
+      {
+        "model": "WRX",
+        "sampleHandle": "gap-2012-2019-subaru-4-button-remote-head-key-pn-57497-fj031-cwtwbu766-aftermarket"
+      }
+    ],
+    "Toyota": [
+      {
+        "model": "86",
+        "sampleHandle": "gap-toyota86-scionfrs-hyq12bel-gchip-490bks"
+      },
+      {
+        "model": "Yaris iA",
+        "sampleHandle": "gap-2017-2020-toyota-yaris-ia-4-button-smart-key-pn-89904-wb001-wazske13d01"
+      }
+    ],
+    "Volvo": [
+      {
+        "model": "C40",
+        "sampleHandle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+      },
+      {
+        "model": "S90",
+        "sampleHandle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+      },
+      {
+        "model": "V90",
+        "sampleHandle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+      },
+      {
+        "model": "XC40",
+        "sampleHandle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+      },
+      {
+        "model": "XC90",
+        "sampleHandle": "gap-volvo-2017-2026-4-button-smart-key-ygohuf8423-32425221-oem2739"
+      }
+    ]
+  }
+}

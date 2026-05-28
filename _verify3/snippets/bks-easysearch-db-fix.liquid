@@ -1,0 +1,83 @@
+{%- comment -%}
+  EasySearch embed uses legacy t/2 CSV. Load full YMM from live theme asset via fetch + Papa.parse.
+{%- endcomment -%}
+<script>
+(function () {
+  if (window.__bksEasysearchDbFix) return;
+  window.__bksEasysearchDbFix = true;
+  var dbUrl = {{ 's1zifj-t0_myshopify_com.csv' | asset_url | json }};
+  if (!dbUrl) return;
+  dbUrl += (dbUrl.indexOf('?') === -1 ? '?' : '&') + 'v=20260524ymm5';
+  window.bksEasysearchDbUrl = dbUrl;
+
+  function isLegacyDb(url) {
+    return url && (String(url).indexOf('/t/2/') !== -1 || String(url).indexOf('1776854626') !== -1);
+  }
+
+  function hookEasysearch() {
+    var es = window.easysearch;
+    if (!es || es.__bksCsvHook) return false;
+    es.__bksCsvHook = true;
+
+    var origInit = es.initDataByLiquid;
+    if (typeof origInit === 'function') {
+      es.initDataByLiquid = function (data, force) {
+        if (data && data.settings && data.settings.form) {
+          data.settings.form.db = dbUrl;
+        }
+        return origInit.call(this, data, force);
+      };
+    }
+
+    var origTree = es.initSearchTree;
+    if (typeof origTree !== 'function') return true;
+    es.initSearchTree = function () {
+      var self = this;
+      if (!self.settings || !self.settings.form) {
+        self.settings = self.settings || {};
+        self.settings.form = self.settings.form || {};
+      }
+      self.settings.form.db = dbUrl;
+      if (typeof self.normalizeFormData === 'function') self.normalizeFormData(self.settings.form);
+      else self.dbSRC = dbUrl;
+
+      var ranged = self.settings.form.ranged_field;
+      var Papa = self.Papa;
+      if (!Papa || !Papa.parse) return origTree.call(self);
+
+      self.tree = {};
+      fetch(dbUrl, { credentials: 'omit', cache: 'reload' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('csv ' + r.status);
+          return r.text();
+        })
+        .then(function (text) {
+          Papa.parse(text, {
+            download: false,
+            header: false,
+            skipEmptyLines: true,
+            worker: false,
+            delimiter: ',',
+            chunk: function (chunk) {
+              self._papaparseChunkHandler(chunk, ranged);
+            },
+            complete: function () {
+              self._papaparseCompleteHandler();
+            },
+          });
+        })
+        .catch(function () {
+          origTree.call(self);
+        });
+    };
+    return true;
+  }
+
+  document.addEventListener('easysearch_ready', hookEasysearch, true);
+
+  var n = 0;
+  var t = setInterval(function () {
+    if (hookEasysearch() || ++n > 120) clearInterval(t);
+  }, 100);
+})();
+</script>

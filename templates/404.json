@@ -1,0 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "404-template",
+      "settings": {
+        "image": "",
+        "bg_color": "#ffffff",
+        "t1_color": "#191919",
+        "t2_color": "#191919",
+        "cbtnbg": "#0f766e",
+        "cbtntext": "#ffffff",
+        "acbtnbg": "#0d5f59",
+        "acbtntext": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

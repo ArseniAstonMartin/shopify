@@ -1,0 +1,55 @@
+{%- comment -%} Mainland order request → Shopify contact notification {%- endcomment -%}
+<div class="modal fade bks-mainland-modal" id="bksMainlandRequestModal" tabindex="-1" role="dialog" aria-labelledby="bksMainlandRequestTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="bksMainlandRequestTitle">{{ 'products.general.mainland_request_title' | t }}</h4>
+        <button type="button" class="bks-close-x bks-mainland-close-btn" data-dismiss="modal" aria-label="{{ 'general.menu.button_close' | t }}"><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="modal-body" data-bks-mainland-body>
+        <div class="bks-mainland-form-panel">
+        <p class="bks-mainland-modal__product" data-bks-mainland-product-label></p>
+        {%- form 'contact', id: 'bksMainlandRequestForm', class: 'bks-mainland-request-form' -%}
+          <input type="hidden" name="contact[email]" value="" class="bks-mainland-email-field" autocomplete="off">
+          <input type="hidden" name="contact[body]" value="" class="bks-mainland-body-field" autocomplete="off">
+          <div class="form-group">
+            <input type="text" class="form-control" id="bksMainlandName" name="contact[name]" required autocomplete="name" placeholder="{{ 'products.general.mainland_request_name' | t }} *" aria-label="{{ 'products.general.mainland_request_name' | t }}">
+          </div>
+          <div class="form-group">
+            <input type="tel" class="form-control" id="bksMainlandPhone" name="contact[phone]" required autocomplete="tel" placeholder="{{ 'products.general.mainland_request_phone' | t }} *" aria-label="{{ 'products.general.mainland_request_phone' | t }}">
+          </div>
+          <div class="form-group">
+            <textarea class="form-control bks-mainland-message-field" id="bksMainlandMessage" name="contact[body]" rows="4" required placeholder="{{ 'products.general.mainland_request_notes' | t }} *" aria-label="{{ 'products.general.mainland_request_notes' | t }}"></textarea>
+          </div>
+          <p class="bks-mainland-form-msg hide" role="status"></p>
+          <button type="submit" class="btn btn-lg btn-block bks-mainland-submit">{{ 'products.general.mainland_request_submit' | t }}</button>
+        {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bks-mainland-thanks-screen hide" data-bks-mainland-thanks role="dialog" aria-labelledby="bksMainlandThanksTitle">
+    <div class="bks-mainland-thanks-screen__card">
+      <button type="button" class="bks-close-x bks-mainland-thanks-close" data-bks-mainland-thanks-close aria-label="{{ 'general.menu.button_close' | t }}"><span aria-hidden="true">×</span></button>
+      <div class="bks-mainland-thanks-head">
+        <p class="bks-mainland-thanks-msg"><span class="bks-mainland-thanks__check" aria-hidden="true">✓</span> <span id="bksMainlandThanksTitle">{{ 'products.general.mainland_request_thanks_title' | t }}</span></p>
+        <p class="bks-mainland-thanks__text">{{ 'products.general.mainland_request_thanks_body' | t }}</p>
+      </div>
+      <div class="bks-mainland-thanks-product" data-bks-mainland-thanks-product>
+        <div class="tt-item-img">
+          <img src="" alt="" width="80" height="80" data-bks-mainland-thanks-img loading="eager" decoding="async">
+        </div>
+        <div class="tt-item-descriptions">
+          <h2 class="tt-title" data-bks-mainland-thanks-title></h2>
+          <div class="tt-price" data-bks-mainland-thanks-price></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <iframe name="bksMainlandContactFrame" id="bksMainlandContactFrame" title="Contact form" tabindex="-1" class="bks-mainland-contact-frame"></iframe>
+</div>
+<script>
+  window.bksMainlandRequest = window.bksMainlandRequest || {};
+  window.bksMainlandRequest.shopDomain = {{ shop.domain | json }};
+  window.bksMainlandRequest.shopEmail = {{ shop.email | json }};
+</script>

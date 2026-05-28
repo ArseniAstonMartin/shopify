@@ -1,0 +1,155 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-template",
+      "blocks": {
+        "1513760820453": {
+          "type": "tab_desc",
+          "settings": {
+            "title": "",
+            "open_tab_by_default": true
+          }
+        },
+        "1571175093640": {
+          "type": "related_products_type2",
+          "settings": {
+            "fullscreen": false,
+            "titleincenter": false,
+            "title": "RELATED PRODUCTS",
+            "product_upsell_collection_count": "8",
+            "slickdesktoptoshow": "4"
+          }
+        },
+        "1580737710022": {
+          "type": "recently_view_products",
+          "settings": {
+            "fullscreen": false,
+            "titleincenter": false,
+            "title": "RECENTLY VIEWED PRODUCTS",
+            "product_upsell_collection_count": "8",
+            "slickdesktoptoshow": "4"
+          }
+        }
+      },
+      "block_order": [
+        "1513760820453",
+        "1571175093640",
+        "1580737710022"
+      ],
+      "custom_css": [
+        ".tt-collapse-content {color: #3c3c3c;}",
+        "p {font-weight: 600; margin-bottom: 16px; margin-top: -24px;}",
+        "ul {list-style: disc; margin: 0 0 16px 24px; padding: 0; color: #3c3c3c;}",
+        "strong {font-weight: 600;}",
+        "table {width: 100%; border-collapse: collapse; border: 1px solid #d0e6ff;}",
+        "th {background: #1565c0; color: #fff; text-align: left; padding: 10px 12px; font-weight: 600;}",
+        "td {padding: 10px 12px; border-top: 1px solid #e6f2ff;}",
+        "tr:nth-child(even) td {background: #e9f2ff;}",
+        ".stickprcolheight-js .old-price {font-weight: 400; font-size: 25px;}"
+      ],
+      "settings": {
+        "page_design": "product_page_1_design",
+        "full_width_description": "default",
+        "history": true,
+        "show_badge_new": false,
+        "show_badge_featured": true,
+        "show_review": true,
+        "show_share_buttons": true,
+        "show_tax_text": true,
+        "use_select_button": false,
+        "gallery_no_zoom": false,
+        "gallery_scroll": true,
+        "stickygallery": true,
+        "mobiledots": true,
+        "gallery_type": "vertical",
+        "show_thumbnails": true,
+        "show_thumbnails_arrows": true,
+        "show_thumbnails_zoom": true,
+        "show_product_main_info": true,
+        "show_sku": true,
+        "show_qiantity": true,
+        "show_trust_badge": false,
+        "image_max_width": "541",
+        "image_max_width_m": "541",
+        "designoption1": "getButtonHtml",
+        "designoption2": "getButtonHtml",
+        "designoption3": "getButtonHtml",
+        "show_product_info": true,
+        "show_product_vendor": false,
+        "show_product_type": true,
+        "show_product_barcode": false,
+        "show_product_tags": false,
+        "product_tab_tags": "",
+        "product_item_show_wishlist": false,
+        "product_item_show_compare": false,
+        "show_sizechart": false,
+        "btnname": "",
+        "popupcontent": "",
+        "show_shipping": true,
+        "btnname2": "<span class=\"icon-f-44\"></span> Shipping",
+        "popupcontentshipping": "<h6 class=\"tt-title\">SHIPPING</h6>\n<ul>\n    <li>Ground shipping available within 1 to 2 business days (delivery within Oahu, HI)</li>\n    <li>Fast and reliable service tailored for automotive keys</li>\n    <li>Purchases are securely packaged to ensure safe delivery</li>\n</ul>\n\n<h6 class=\"tt-title\">RETURNS AND EXCHANGES</h6>\n<ul>\n    <li>Easy returns and exchanges within 14 days</li>\n    <li>For details or to initiate a return, please call the store number below.</li>\n</ul>",
+        "show_message": true,
+        "btnname3": "<span class=\"icon-f-72\"></span> Ask about this product",
+        "prpage_tree_col_html": "<div class=\"tt-services-aside\">\n\t<a href=\"#\" class=\"tt-services-block\">\n\t\t<div class=\"tt-col-icon\">\n\t\t\t<i class=\"icon-f-48\"></i>\n\t\t</div>\n\t\t<div class=\"tt-col-description\">\n\t\t\t<h4 class=\"tt-title\">FREE SHIPPING</h4>\n\t\t\t<p>Free shipping on all US order or order above $99</p>\n\t\t</div>\n\t</a>\n\t<a href=\"#\" class=\"tt-services-block\">\n\t\t<div class=\"tt-col-icon\">\n\t\t\t<i class=\"icon-f-35\"></i>\n\t\t</div>\n\t\t<div class=\"tt-col-description\">\n\t\t\t<h4 class=\"tt-title\">SUPPORT 24/7</h4>\n\t\t\t<p>Contact us 24 hours a day, 7 days a week</p>\n\t\t</div>\n\t</a>\n\t<a href=\"#\" class=\"tt-services-block\">\n\t\t<div class=\"tt-col-icon\">\n\t\t\t<i class=\"icon-e-09\"></i>\n\t\t</div>\n\t\t<div class=\"tt-col-description\">\n\t\t\t<h4 class=\"tt-title\">30 DAYS RETURN</h4>\n\t\t\t<p>Simply return it within 30 days for an exchange.</p>\n\t\t</div>\n\t</a>\n</div>",
+        "show_custom_related": true,
+        "custom_related_fullscreen": false,
+        "custom_related_titleincenter": false,
+        "custom_related_title": "CUSTOM PRODUCTS",
+        "custom_related_length": "8",
+        "custom_related_slickdesktoptoshow": "4"
+      }
+    },
+    "1764416538961e7737": {
+      "type": "apps",
+      "blocks": {
+        "bundler_volume_target_element_x6x7rp": {
+          "type": "shopify://apps/bundler/blocks/volume-target-element/7a6ae1b8-3b16-449b-8429-8bb89a62c664",
+          "settings": {}
+        },
+        "bundler_custom_bundle_y9Tdim": {
+          "type": "shopify://apps/bundler/blocks/custom-bundle/7a6ae1b8-3b16-449b-8429-8bb89a62c664",
+          "settings": {
+            "shortcode": ""
+          }
+        },
+        "bundler_bundler_target_element_JENCVq": {
+          "type": "shopify://apps/bundler/blocks/bundler-target-element/7a6ae1b8-3b16-449b-8429-8bb89a62c664",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "bundler_volume_target_element_x6x7rp",
+        "bundler_custom_bundle_y9Tdim",
+        "bundler_bundler_target_element_JENCVq"
+      ],
+      "settings": {}
+    },
+    "1764417332b2cec449": {
+      "type": "apps",
+      "blocks": {
+        "bundler_bundler_target_element_tJQiVX": {
+          "type": "shopify://apps/bundler/blocks/bundler-target-element/7a6ae1b8-3b16-449b-8429-8bb89a62c664",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "bundler_bundler_target_element_tJQiVX"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "1764417332b2cec449",
+    "main",
+    "1764416538961e7737"
+  ]
+}

@@ -1,0 +1,111 @@
+{%- assign item = settings -%}
+{%- assign item_sidebar = item.sidebar -%}
+{%- capture flip_sidebar -%}{% if item_sidebar contains "rightColumn" %} flex-sm-row-reverse{% endif %}{%- endcapture -%}
+{%- assign pagination_limit_const = settings.pagination_limit | times: 1 -%}
+
+<div class="container-indent">
+  <div class="container{% if item_sidebar contains "_wide" %}-fluid-custom container-fluid-custom-mobile-padding{% endif %}">
+    <div class="row{{ flip_sidebar }}">
+
+      {%- unless item_sidebar contains "_disable_" -%}{%- include "collection-page-sidebar" -%}{%- endunless -%}
+
+      <div class="{% if item_sidebar contains "hidden_" %}col-md-12{% else %}col-md-12 col-lg-9 col-xl-9{% endif %}">
+        {%- if collection.description != '' and settings.show_collection_description -%}
+        <div class="content-indent">
+          <div class="row tt-layout-promo-box">
+            {{ collection.description }}
+          </div>
+        </div>{%- endif -%}
+        
+        <div class="content-indent container-fluid-custom-mobile-padding-02">
+
+          {%- paginate collection.products by current_pagination_limit -%}
+
+          <div class="tt-filters-options{% if item_sidebar contains "hidden_closed" %} desctop-no-sidebar{% endif %}">
+
+            {%- include "collection-page-toolbar" -%}
+
+          </div>
+
+          <div class="tt-product-listing row{% if collection.products.size == 0 %} flex-center-message{% endif %}{% if settings.products_in_one_row %} tt-col-one only-row{% endif %}" data-onerow="{{ settings.use_one_row_in_theme }}">
+            {%- if collection.products.size > 0 -%}
+            {%- for product in collection.products -%}
+            <div class="col-6 col-md-{% if item.products_in_column == '5' %}4{% else %}{{ item.products_in_column }}{% endif %}{% if item.products_in_column == '5' %} col-5-inrow-lg{% endif %} tt-col-item">
+              {%- include "product-grid-item" -%}
+            </div>
+            {%- endfor -%}
+
+            {%- comment -%} Последняя страница коллекции — рекомендации внутри того же грида для infinite scroll {%- endcomment -%}
+            {%- if paginate.next == blank -%}
+              {%- assign also_page_limit = current_pagination_limit | default: pagination_limit_const | times: 1 -%}
+              {%- assign also_collection = collections['also-searched'] -%}
+              {%- if also_collection == empty or also_collection.products_count == 0 -%}
+                {%- assign also_collection = collections['frontpage'] -%}
+              {%- endif -%}
+              {%- if also_collection == empty or also_collection.products_count == 0 -%}
+                {%- assign also_collection = collections.all -%}
+              {%- endif -%}
+
+              {%- if also_collection.products_count > 0 -%}
+              <div class="col-12 bks-also-searched-heading tt-col-item">
+                <h2 class="bks-also-searched__title">{{ 'collections.general.also_searched' | t | default: 'People also searched' }}</h2>
+              </div>
+              {%- assign also_count = 0 -%}
+              {%- for product in also_collection.products limit: also_page_limit -%}
+                <div class="col-6 col-md-{% if item.products_in_column == '5' %}4{% else %}{{ item.products_in_column }}{% endif %}{% if item.products_in_column == '5' %} col-5-inrow-lg{% endif %} tt-col-item bks-also-searched-item">
+                  {%- include "product-grid-item" -%}
+                </div>
+                {%- assign also_count = also_count | plus: 1 -%}
+              {%- endfor -%}
+              {%- if also_count > 0 and also_collection.products_count > also_page_limit -%}
+              <div class="col-12 tt-col-item bks-also-more-wrap">
+                <div class="text-center tt_product_showmore bks-also-showmore infinitybutton{% if settings.enable_infinite_scroll == 'autoscroll' %} autoscroll_yes{% endif %}">
+                  <div class="show-more">
+                    <a href="{{ also_collection.url }}?page=2&amp;view=ajax" class="btn btn-border ttshowmorestyle bks-also-more-link{% if settings.enable_infinite_scroll == 'autoscroll' %} autoscroll hide{% endif %}">{{ 'collections.toolbar.button_show_more' | t }}</a>
+                  </div>
+                </div>
+              </div>
+              {%- endif -%}
+              {%- endif -%}
+
+              {%- assign all_catalog = collections.all -%}
+              {%- assign all_start_page = 1 -%}
+              {%- if also_collection.handle == all_catalog.handle and also_count > 0 -%}
+                {%- assign all_start_page = 2 -%}
+              {%- endif -%}
+              {%- if all_catalog.products_count > 0 -%}
+              <div class="col-12 tt-col-item bks-all-more-wrap">
+                <div class="text-center tt_product_showmore bks-all-showmore infinitybutton{% if settings.enable_infinite_scroll == 'autoscroll' %} autoscroll_yes{% endif %}">
+                  <div class="show-more">
+                    <a href="{{ all_catalog.url }}?page={{ all_start_page }}&amp;view=allajax" class="btn btn-border ttshowmorestyle bks-all-more-link{% if settings.enable_infinite_scroll == 'autoscroll' %} autoscroll hide{% endif %}">{{ 'collections.toolbar.button_show_more' | t }}</a>
+                  </div>
+                </div>
+              </div>
+              {%- endif -%}
+            {%- endif -%}
+            {%- else -%}
+            <div class="tt-empty-search">
+              <span class="tt-icon icon-g-84"></span>
+              <h2 class="tt-title">{{ 'collections.general.empty' | t }}</h2>
+              <p>{{ 'collections.general.sort_result' | t }}</p>
+            </div>
+            {%- endif -%}
+          </div>
+
+          <div class="text-center tt_product_showmore infinitybutton{% if settings.enable_infinite_scroll == 'autoscroll' %} autoscroll_yes{% endif %}{% if paginate.next == empty? and paginate.previous == empty? %} hide{% endif %}">
+
+            {%- if paginate.next -%}
+            <div class="show-more">
+              <a href="{{ paginate.next.url }}{% if paginate.next.url contains '?' %}&amp;{% else %}?{% endif %}view=ajax" class="btn btn-border ttshowmorestyle{% if settings.enable_infinite_scroll == 'autoscroll' %} autoscroll hide{% endif %}">{{ 'collections.toolbar.button_show_more' | t }}</a>
+            </div>
+            {%- endif -%}
+
+          </div>
+
+          {%- endpaginate -%}
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

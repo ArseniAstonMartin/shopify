@@ -1,0 +1,3005 @@
+/**
+ * BestKeyShop — calmer trade-supplier look, fewer gimmicks, fixed stacking.
+ * Loads after theme + qty-cart-fix.
+ */
+
+:root {
+  --bks-ink: #1c1917;
+  --bks-muted: #57534e;
+  --bks-line: #e7e5e4;
+  --bks-teal: #0f766e;
+  --bks-teal-hover: #0d5f59;
+  --bks-paper: #fafaf9;
+  /* Единый зелёный акцент (как кнопка SHOP NOW) — кнопки, иконки, бейджи */
+  --bks-btn-blue: #0f766e;
+  --bks-btn-blue-hover: #0d5f59;
+  --bks-header-navy: #0f766e;
+  --bks-header-navy-hover: #0d5f59;
+  --bks-header-muted: #333333;
+  --bks-header-icon: var(--bks-btn-blue);
+  --bks-accent: var(--bks-btn-blue);
+  --bks-accent-hover: var(--bks-btn-blue-hover);
+}
+
+.template-index #tt-pageContent {
+  background-color: var(--bks-paper);
+}
+
+/* --- Header: dropdowns above product layers (desktop) --- */
+@media (min-width: 1025px) {
+  header .tt-dropdown-obj .tt-dropdown-menu,
+  .tt-desktop-header .tt-dropdown-obj .tt-dropdown-menu {
+    z-index: 10050 !important;
+  }
+}
+
+.tt-stuck-nav {
+  z-index: 10040 !important;
+}
+
+.tt-dropdown-obj.tt-search .tt-dropdown-menu {
+  z-index: 10055 !important;
+}
+
+/* --- Logo: prominent in header row --- */
+.tt-logo--bestkeyshop {
+  display: inline-flex !important;
+  align-items: center;
+  max-width: min(880px, 98vw);
+}
+
+.tt-logo--bestkeyshop .bks-logo-img {
+  max-height: 76px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bks-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  line-height: 1.08;
+}
+
+.bks-brand__crest .bks-brand__crest-img {
+  display: block;
+  width: clamp(80px, 14vw, 112px);
+  height: clamp(80px, 14vw, 112px);
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.bks-brand__name {
+  display: block;
+  font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.bks-brand__w1 {
+  color: #0f172a;
+}
+
+.bks-brand__w2 {
+  margin-left: 2px;
+  background: linear-gradient(120deg, #0d9488, #115e59);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bks-brand__tag {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--bks-muted);
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+  max-width: 18rem;
+}
+
+.bks-brand--compact {
+  gap: 8px;
+}
+
+.bks-brand--compact .bks-brand__crest .bks-brand__crest-img {
+  width: clamp(56px, 11vw, 72px);
+  height: clamp(56px, 11vw, 72px);
+}
+
+.bks-brand--compact .bks-brand__name {
+  font-size: 1.22rem;
+}
+
+.bks-brand--compact .bks-brand__tag {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bks-brand:not(.bks-brand--compact) .bks-brand__crest .bks-brand__crest-img {
+    width: clamp(72px, 18vw, 96px);
+    height: clamp(72px, 18vw, 96px);
+  }
+
+  .bks-brand:not(.bks-brand--compact) .bks-brand__name {
+    font-size: clamp(1.28rem, 4.8vw, 1.72rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .bks-brand__tag {
+    display: none;
+  }
+}
+
+/* --- Header row --- */
+/* Inline-centered logo row: allow logo height (theme setting headerheightcenter) */
+.tt-desktop-header .tt-header-holder[style*='height'] {
+  box-sizing: border-box;
+}
+
+.tt-desktop-header .tt-header-holder {
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Dropdowns: always clickable above page chrome */
+.tt-desktop-header li.dropdown .dropdown-menu {
+  pointer-events: auto;
+  z-index: 10060 !important;
+}
+
+/* Nested mega menu links: full contrast (not “dead grey”) */
+.tt-desktop-header .tt-megamenu-submenu > li ul li a,
+.tt-desktop-header .tt-megamenu-submenu > li ul li a span {
+  color: var(--bks-header-navy) !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+.tt-desktop-header .tt-megamenu-submenu > li ul li a:hover,
+.tt-desktop-header .tt-megamenu-submenu > li ul li a:hover span {
+  color: var(--bks-header-navy-hover) !important;
+}
+
+.tt-desktop-header .tt-megamenu-submenu > li ul li.active > a,
+.tt-desktop-header .tt-megamenu-submenu > li ul li.active > a span {
+  color: var(--bks-header-navy) !important;
+}
+
+.tt-desktop-header .tt-desctop-menu > nav > ul > li > a,
+.tt-desktop-header .tt-desctop-menu > nav > ul > li > span > a {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  padding: 8px 10px !important;
+  border-radius: 8px;
+  color: var(--bks-header-navy) !important;
+}
+
+.tt-desktop-header .tt-desctop-menu > nav > ul > li > a:hover,
+.tt-desktop-header .tt-desctop-menu > nav > ul > li > span > a:hover,
+.tt-desktop-header .tt-desctop-menu > nav > ul > li.dropdown:hover > a {
+  color: var(--bks-header-navy-hover) !important;
+}
+
+.tt-desktop-header .tt-btn-search,
+.tt-desktop-header .tt-dropdown-toggle,
+.tt-desktop-header .tt-cart > button,
+.tt-desktop-header .tt-account > button {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 10px !important;
+}
+
+/* --- Шапка: единая палитра (teal #0f766e / hover #0d5f59 / muted #333333) --- */
+.easysearch-header-block,
+.easysearch-header-block .easysearch-main-holder,
+.easysearch-header-block .easysearch-header-holder,
+.easysearch-header-block .easysearch-holder {
+  color: var(--bks-header-navy) !important;
+}
+
+.easysearch-header-block .easysearch-select-holder label {
+  color: var(--bks-header-muted) !important;
+}
+
+.easysearch-main-block {
+  color: var(--bks-header-navy) !important;
+}
+
+.tt-stuck-nav .tt-desctop-menu nav > ul > li.dropdown > a {
+  color: var(--bks-header-navy) !important;
+}
+
+.tt-stuck-nav .tt-desctop-menu nav > ul > li.dropdown > a:hover,
+.tt-stuck-nav .tt-desctop-menu nav > ul > li.dropdown.active > a,
+.tt-stuck-nav .tt-desctop-menu nav > ul > li.dropdown.selected > a {
+  color: var(--bks-header-navy-hover) !important;
+}
+
+.tt-stuck-nav .tt-menu-toggle i,
+header .tt-stuck-nav .tt-dropdown-obj .tt-dropdown-toggle {
+  color: var(--bks-header-icon) !important;
+}
+
+header .tt-stuck-nav .tt-dropdown-obj .tt-dropdown-toggle .tt-icon svg path,
+header .tt-stuck-nav .catmobbtn svg path {
+  fill: var(--bks-header-icon) !important;
+}
+
+header .tt-stuck-nav .tt-dropdown-obj.active .tt-dropdown-toggle,
+header .tt-stuck-nav .tt-dropdown-obj .tt-dropdown-toggle:hover {
+  color: var(--bks-header-navy-hover) !important;
+}
+
+header .tt-stuck-nav .tt-dropdown-obj .tt-dropdown-toggle:hover .tt-icon svg path,
+header .tt-stuck-nav .catmobbtn:hover svg path {
+  fill: var(--bks-header-navy-hover) !important;
+}
+
+header .tt-account .tt-dropdown-menu .tt-dropdown-inner ul li a,
+header .tt-multi-obj .tt-dropdown-menu .tt-dropdown-inner ul li a {
+  color: var(--bks-header-navy) !important;
+}
+
+header .tt-account .tt-dropdown-menu .tt-dropdown-inner ul li a:hover,
+header .tt-multi-obj .tt-dropdown-menu .tt-dropdown-inner ul li a:hover {
+  color: var(--bks-header-navy-hover) !important;
+}
+
+header .tt-account .tt-dropdown-menu .tt-dropdown-inner ul li a [class^='icon-'],
+header .tt-multi-obj .tt-dropdown-menu .tt-dropdown-inner ul li a [class^='icon-'] {
+  color: var(--bks-header-muted) !important;
+}
+
+header .tt-search .search-results ul > li a .tt-description .tt-title {
+  color: var(--bks-header-muted) !important;
+}
+
+/* --- Product grid cards --- */
+.bks-product-card {
+  border-radius: 12px !important;
+  /* Чёткое кольцо вместо border: верхняя/боковые границы тонкие, нижняя — заметнее, чтобы карточка была «упакованной» */
+  border: none !important;
+  box-shadow:
+    0 0 0 1px #d6d3d1,
+    0 2px 0 0 #d6d3d1,
+    0 4px 6px rgba(28, 25, 23, 0.06);
+  background: #fff;
+  overflow: visible !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+}
+
+.bks-product-card:hover {
+  z-index: 20;
+}
+
+/* Wokiee на hover ставит inline height/top/opacity. Сбрасываем всё, чтобы карточка не «прыгала». */
+.bks-product-card.tt-product,
+.bks-product-card.tt-product.hovered,
+.bks-product-card.element-item,
+.bks-product-card.element-item.hovered {
+  height: auto !important;
+  top: 0 !important;
+  position: relative !important;
+}
+
+.bks-product-card .tt-description,
+.bks-product-card.hovered .tt-description {
+  top: 0 !important;
+  opacity: 1 !important;
+}
+
+.bks-product-card .tt-product-inside-hover,
+.bks-product-card.hovered .tt-product-inside-hover {
+  opacity: 1 !important;
+}
+
+/* Form row фиксированной высоты — кнопка ↔ счётчик без скачков */
+.bks-product-card .tt-row-btn:has(.bks-cart-form),
+.bks-product-card .bks-cart-form {
+  min-height: 44px !important;
+  height: 44px !important;
+  align-items: stretch !important;
+}
+
+.bks-product-card .tt-row-btn:has(.bks-mainland-request-btn) {
+  min-height: auto !important;
+  height: auto !important;
+  align-items: center !important;
+}
+
+.bks-product-card:hover {
+  box-shadow:
+    0 0 0 1px #a8a29e,
+    0 2px 0 0 #a8a29e,
+    0 12px 24px rgba(28, 25, 23, 0.10);
+  transform: none !important;
+}
+
+.bks-product-card .tt-image-box {
+  border-radius: 12px 12px 0 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--bks-line) !important;
+  overflow: hidden;
+}
+
+.bks-product-card .tt-description {
+  padding: 12px 12px 14px !important;
+  border-radius: 0 0 12px 12px !important;
+  min-width: 0;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Wokiee: при hover двигает весь .tt-description вверх — отключаем для наших карточек */
+.bks-product-card.tt-product .tt-description,
+.bks-product-card.tt-product.hovered .tt-description {
+  top: 0 !important;
+}
+
+.bks-product-card .tt-title {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  color: var(--bks-ink) !important;
+}
+
+/* Текст под заголовком: 3 строки; полное описание — во всплывающем блоке при hover */
+.bks-product-card .thumbnail_small_description {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  overflow: hidden !important;
+  margin-top: 6px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: var(--bks-muted) !important;
+  font-weight: 500 !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.bks-product-card .tt-price {
+  margin-top: 10px !important;
+}
+
+/* --- Cart row: всегда видна (фиксированная Add → swap to +/- via JS) --- */
+.bks-product-card .tt-product-inside-hover {
+  position: relative !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  max-height: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 10px !important;
+  margin-bottom: 0 !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+
+.bks-product-card .tt-option-block {
+  display: block !important;
+}
+
+/* Shop Pay / "Buy with Shop" — фиолетовый по умолчанию, перекрашиваем в общий teal через CSS-переменные web-компонента */
+shop-pay-button,
+.shopify-payment-button shop-pay-button,
+.shopify-payment-button {
+  --shop-pay-button-color: #ffffff !important;
+  --shop-pay-button-background: var(--bks-btn-blue, #0f766e) !important;
+  --shop-pay-button-background-hover: var(--bks-btn-blue-hover, #0d5f59) !important;
+  --shop-pay-button-border-radius: 999px !important;
+}
+
+.shopify-payment-button__button,
+.shopify-payment-button__button--branded,
+.tt-product-single-info .shopify-payment-button__button,
+.tt-product-single-info .shopify-payment-button__button--branded {
+  background: var(--bks-btn-blue, #0f766e) !important;
+  background-color: var(--bks-btn-blue, #0f766e) !important;
+  color: #ffffff !important;
+  border-color: var(--bks-btn-blue, #0f766e) !important;
+}
+
+.shopify-payment-button__button:hover,
+.shopify-payment-button__button--branded:hover,
+.tt-product-single-info .shopify-payment-button__button:hover {
+  background: var(--bks-btn-blue-hover, #0d5f59) !important;
+  background-color: var(--bks-btn-blue-hover, #0d5f59) !important;
+  color: #ffffff !important;
+  border-color: var(--bks-btn-blue-hover, #0d5f59) !important;
+}
+
+/* Описание товара: блокируем синие фоны таблиц (inline-стили из RTE), переводим в общий teal */
+.tt-collapse-content table th,
+.tt-collapse-content table thead,
+.tt-collapse-content table thead tr,
+.tt-collapse-content table thead th,
+.tt-collapse-content table thead td,
+.tt-collapse-content table tr:first-child th,
+.tt-collapse-content table tr[style*="background"],
+.tt-collapse-content table tr[style*="BACKGROUND"],
+.tt-collapse-content table td[style*="background"],
+.tt-collapse-content table th[style*="background"],
+.tt-collapse-content table [style*="#2563eb"],
+.tt-collapse-content table [style*="#1d4ed8"],
+.tt-collapse-content table [style*="#1e40af"],
+.tt-collapse-content table [style*="#3b82f6"],
+.tt-collapse-content table [style*="#2879fe"],
+.tt-collapse-content table [style*="#3677e7"],
+.tt-collapse-content table [style*="#00235c"],
+.tt-collapse-content table [style*="#002456"] {
+  background: var(--bks-btn-blue, #0f766e) !important;
+  background-color: var(--bks-btn-blue, #0f766e) !important;
+  color: #ffffff !important;
+}
+
+.tt-collapse-content table [style*="color: #2563eb"],
+.tt-collapse-content table [style*="color:#2563eb"],
+.tt-collapse-content table [style*="color: #1d4ed8"],
+.tt-collapse-content table [style*="color:#1d4ed8"],
+.tt-collapse-content table [style*="color: #2879fe"],
+.tt-collapse-content table [style*="color:#2879fe"],
+.tt-collapse-content table [style*="color: #00235c"],
+.tt-collapse-content table [style*="color:#00235c"] {
+  color: #ffffff !important;
+}
+
+/* Product page SEO block: section custom_css sets p { margin-top: -24px } */
+.tt-collapse-content .bks-product-seo-copy,
+.tab-pane .bks-product-seo-copy {
+  clear: both;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bks-line, #e7e5e4);
+}
+
+.tt-collapse-content .bks-product-seo-copy p,
+.tab-pane .bks-product-seo-copy p {
+  margin-top: 0 !important;
+  margin-bottom: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.55;
+}
+
+.tt-collapse-content .bks-product-seo-copy p:last-child,
+.tab-pane .bks-product-seo-copy p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.bks-label-mainland {
+  background: #57534e !important;
+  color: #fff !important;
+}
+
+.product_page_template .btn-addtocart .icon-f-47 {
+  display: none;
+}
+
+/* То же для общих rich-text блоков, на случай если описание рендерится не в таб */
+.tt-content-block table th,
+.tt-content-block table thead th,
+.tt-content-block table tr[style*="background"],
+.rte table th,
+.rte table thead th,
+.rte table tr[style*="background"],
+.product-description table th,
+.product-description table thead th,
+.product-description table tr[style*="background"] {
+  background: var(--bks-btn-blue, #0f766e) !important;
+  background-color: var(--bks-btn-blue, #0f766e) !important;
+  color: #ffffff !important;
+}
+
+/* Блок "People also searched" внутри грида коллекции */
+.bks-also-searched-heading {
+  margin: 48px 0 8px !important;
+  padding: 24px 10px 0 !important;
+  border-top: 1px solid var(--bks-line);
+}
+
+.bks-also-searched-heading .bks-also-searched__title {
+  font-family: var(--brand-font-sans, inherit) !important;
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin: 0 !important;
+  color: var(--bks-ink, #1c1917) !important;
+}
+
+.bks-also-more-wrap {
+  margin-top: 8px;
+}
+
+.bks-also-more-wrap .tt_product_showmore {
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .bks-also-searched-heading {
+    margin-top: 32px !important;
+  }
+  .bks-also-searched-heading .bks-also-searched__title {
+    font-size: 20px !important;
+  }
+}
+
+/* Удаление из мини-корзины — крестик поверх ссылки товара, не перекрывается */
+header .tt-cart .tt-cart-list .tt-item,
+.tt-mobile-header .tt-cart .tt-cart-list .tt-item {
+  position: relative !important;
+  padding-right: 32px !important;
+}
+
+header .tt-cart .tt-cart-list .tt-item > a:not([class]),
+.tt-mobile-header .tt-cart .tt-cart-list .tt-item > a:not([class]) {
+  width: auto !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 8px) !important;
+}
+
+header .tt-cart .tt-item-close,
+.tt-mobile-header .tt-cart .tt-item-close {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 30 !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+header .tt-cart .tt-item-close a,
+.tt-mobile-header .tt-cart .tt-item-close a,
+header .tt-cart .bks-mini-remove,
+.tt-mobile-header .tt-cart .bks-mini-remove,
+header .tt-cart .header_delete_cartitem_js,
+.tt-mobile-header .tt-cart .header_delete_cartitem_js {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  position: relative;
+  z-index: 31 !important;
+}
+
+/* Плавающая панель соцсетей при прокрутке вверх */
+.bks-footer-float {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10030;
+  pointer-events: none;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.bks-footer-float.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bks-footer-float__inner {
+  background: #f3f4f6;
+  border-top: 1px solid var(--bks-line, #e7e5e4);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12);
+  padding: 12px 16px 14px;
+}
+
+.bks-footer-float__inner .social-bar-wrap {
+  padding: 0 !important;
+}
+
+.bks-footer-float__inner .social-bar {
+  gap: 12px !important;
+}
+
+@media (max-width: 768px) {
+  .bks-footer-float__inner {
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .bks-footer-float__inner .social-icon {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 18px !important;
+  }
+}
+
+/* Блок "People also searched" внизу коллекции, после исчерпания пагинации */
+.bks-also-searched {
+  margin: 56px 0 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--bks-line);
+}
+
+.bks-also-searched__title {
+  font-family: var(--brand-font-sans, inherit) !important;
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin: 0 0 24px !important;
+  color: var(--bks-ink, #1c1917) !important;
+  text-transform: none !important;
+}
+
+.bks-also-searched__grid {
+  margin: 0 -10px;
+}
+
+.bks-also-searched__grid > .tt-col-item {
+  padding: 0 10px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .bks-also-searched {
+    margin-top: 36px;
+  }
+  .bks-also-searched__title {
+    font-size: 20px !important;
+  }
+}
+
+/* Контейнер для попапа: фото-зона */
+.bks-product-card .tt-image-box {
+  position: relative;
+}
+
+/* Попап-плашка с полным названием: приклеена к низу фотки, растёт ВВЕРХ по высоте текста,
+   подложка полупрозрачная, чтобы под ней просвечивала фотка ключа.
+   Соседние карточки не реагируют — селектор требует :hover именно на самой карточке. */
+.bks-product-card .bks-card-desc-popup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: 0 -1px 0 var(--bks-line), 0 -8px 18px rgba(15, 23, 42, 0.08);
+  max-height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.28s;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bks-product-card .bks-card-desc-popup__inner {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 100%;
+  color: var(--bks-ink);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 118, 110, 0.4) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bks-product-card .bks-card-desc-popup__title {
+  margin: 0 !important;
+  font-family: var(--brand-font-sans, inherit) !important;
+  font-size: 14.5px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  color: var(--bks-ink, #1c1917) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-align: center;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.bks-product-card .bks-card-desc-popup__text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--bks-muted, #57534e);
+  text-align: center;
+}
+
+.bks-product-card .bks-card-desc-popup__text p,
+.bks-product-card .bks-card-desc-popup__text li {
+  margin: 0 0 4px;
+}
+
+.bks-product-card .bks-card-desc-popup__inner::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bks-product-card .bks-card-desc-popup__inner::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.4);
+  border-radius: 999px;
+}
+
+.bks-product-card:hover > .tt-image-box .bks-card-desc-popup,
+.bks-product-card:focus-within > .tt-image-box .bks-card-desc-popup,
+.bks-product-card:hover .tt-product-design02 > .tt-image-box .bks-card-desc-popup,
+.bks-product-card:focus-within .tt-product-design02 > .tt-image-box .bks-card-desc-popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.bks-product-card .bks-card-desc-popup p,
+.bks-product-card .bks-card-desc-popup li {
+  margin: 0 0 6px;
+}
+
+.bks-product-card .bks-card-desc-popup p:last-child,
+.bks-product-card .bks-card-desc-popup ul:last-child,
+.bks-product-card .bks-card-desc-popup ol:last-child {
+  margin-bottom: 0;
+}
+
+.bks-product-card .bks-card-desc-popup ul,
+.bks-product-card .bks-card-desc-popup ol {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+/* Заголовок: 2 строки в обычном состоянии, на hover раскрывается ВВЕРХ с полупрозрачной подложкой
+   поверх фотки. Низ карточки (цена + Add to cart) при этом не двигается, потому что место
+   под 2 строки всегда зарезервировано. */
+.bks-product-card .bks-card-title {
+  position: relative !important;
+  height: 2.7em !important; /* 2 строки * 1.35 line-height */
+  margin: 0 0 6px !important;
+  overflow: visible !important; /* пускаем раскрытый текст вверх в зону фото */
+  z-index: 5;
+}
+
+.bks-product-card .bks-card-title a {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: 0;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-height: 2.7em;
+  padding: 0 12px;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  font-size: 14.5px !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  color: var(--bks-ink, #1c1917) !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-decoration: none !important;
+  /* Только background и box-shadow «дышат» — никаких transition по padding/max-height,
+     иначе текст реверфлоит и кажется, что он дёргается. */
+  transition: background-color 0.18s ease, box-shadow 0.2s ease, color 0.18s ease;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.bks-product-card:hover .bks-card-title a,
+.bks-product-card:focus-within .bks-card-title a {
+  /* Геометрия меняется мгновенно — текст сразу принимает финальный layout, без шейка */
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-height: 60vh;
+  padding: 10px 12px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 -6px 16px rgba(15, 23, 42, 0.12), inset 0 0 0 1px var(--bks-line);
+  color: var(--bks-ink, #1c1917) !important;
+  z-index: 30;
+}
+
+/* На дизайне 2 заголовок сидит в .tt-product-design02 .tt-description — структура та же */
+.bks-product-card .tt-title:not(.bks-card-title) {
+  /* у обычных tt-title оставим штатный clamp без overlay */
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.bks-product-card:focus {
+  outline: none;
+}
+
+.bks-product-card:focus-visible {
+  outline: 2px solid var(--bks-btn-blue, #0f766e);
+  outline-offset: 3px;
+}
+
+.bks-product-card .tt-row-btn form.bks-cart-form,
+.bks-product-card form.bks-cart-form[action*='/cart/add'],
+.bks-product-card .tt-row-btn form[action*='/cart/add'] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.bks-product-card .tt-input-counter.style-01,
+.bks-product-card .bks-qty-counter {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 14px !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--bks-line) !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+}
+
+.bks-product-card .tt-input-counter.style-01 .minus-btn,
+.bks-product-card .tt-input-counter.style-01 .plus-btn,
+.bks-product-card .bks-qty-counter .bks-qty-btn {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  flex: 0 0 32px !important;
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--bks-ink) !important;
+  border-radius: 8px !important;
+}
+
+.bks-product-card .tt-input-counter.style-01 input,
+.bks-product-card .bks-qty-counter input {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  padding: 0 2px !important;
+  text-align: center !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--bks-ink) !important;
+}
+
+.bks-product-card .tt-btn-addtocart:not(.bks-mainland-request-btn) {
+  flex: 1 1 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  border-radius: 999px !important;
+  background: var(--bks-btn-blue, #0f766e) !important;
+  border: 1px solid var(--bks-btn-blue, #0f766e) !important;
+  color: #fff !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  text-align: center !important;
+  line-height: 44px !important;
+}
+
+.bks-product-card .tt-btn-addtocart.bks-mainland-request-btn {
+  flex: 1 1 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 3.25rem !important;
+  max-height: none !important;
+  padding: 0.5rem 0.75rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  text-align: center !important;
+  border-radius: 999px !important;
+  background: var(--bks-btn-blue, #0f766e) !important;
+  border: 1px solid var(--bks-btn-blue, #0f766e) !important;
+  color: #fff !important;
+  box-sizing: border-box !important;
+}
+
+.bks-product-card .tt-btn-addtocart.bks-mainland-request-btn span {
+  display: block;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.bks-product-card .tt-btn-addtocart:not(.bks-mainland-request-btn):hover,
+.bks-product-card .tt-btn-addtocart.bks-mainland-request-btn:hover {
+  background: var(--bks-btn-blue-hover, #0d5f59) !important;
+  border-color: var(--bks-btn-blue-hover, #0d5f59) !important;
+}
+
+/* WB-like flow: initially show Add, then +/- when item is in cart */
+.bks-product-card .bks-cart-form.bks-wb-ready .bks-wb-counter {
+  display: none !important;
+}
+
+.bks-product-card .bks-cart-form.bks-wb-ready.in-cart .bks-wb-counter {
+  display: flex !important;
+}
+
+.bks-product-card .bks-cart-form.bks-wb-ready.in-cart .tt-btn-addtocart {
+  display: none !important;
+}
+
+.bks-product-card .bks-cart-form.bks-wb-ready:not(.in-cart) .tt-btn-addtocart {
+  display: inline-flex !important;
+}
+
+.bks-product-card .bks-qty-counter.is-syncing,
+.bks-product-card .bks-cart-form.is-syncing .bks-qty-counter {
+  opacity: 0.85;
+}
+
+
+/* Static Add button (no animation) */
+.bks-product-card .tt-btn-addtocart,
+.bks-product-card .tt-btn-addtocart:hover,
+.bks-product-card .tt-btn-addtocart:focus {
+  transition: none !important;
+  transform: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* Heroicons solid ± (inline SVG) — скрываем glyph темы */
+.bks-product-card .tt-input-counter.style-01 .minus-btn::before,
+.bks-product-card .tt-input-counter.style-01 .plus-btn::before,
+.bks-product-card .bks-qty-counter .bks-qty-btn::before {
+  content: none !important;
+  display: none !important;
+}
+
+.bks-product-card .tt-input-counter.style-01 .bks-qty-icon,
+.bks-product-card .bks-qty-counter .bks-qty-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--bks-btn-blue, #0f766e) !important;
+}
+
+.bks-product-card .tt-input-counter.style-01 .bks-qty-icon svg,
+.bks-product-card .bks-qty-counter .bks-qty-btn svg {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* +/- кнопки внутри широкой шкалы */
+.bks-product-card .tt-input-counter.style-01 .minus-btn,
+.bks-product-card .tt-input-counter.style-01 .plus-btn,
+.bks-product-card .bks-qty-counter .bks-qty-btn {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  font-size: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+}
+
+.bks-product-card .bks-qty-counter .bks-qty-btn {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.bks-product-card .bks-qty-counter .bks-qty-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.tt-cart-list .tt-item.bks-removing {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tt-block-title .tt-title,
+.tt-block-title h2.h2 {
+  text-transform: none !important;
+  letter-spacing: -0.02em !important;
+}
+
+.tt-block-title .btn,
+.tt-block-title a.btn {
+  border-radius: 10px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+}
+
+/* --- Trust row --- */
+.index-section-iconbanners .tt-services-block {
+  border-radius: 10px !important;
+  border: 1px solid var(--bks-line) !important;
+  background: #fff !important;
+}
+
+/* --- Hawaii trust --- */
+.hawaii-trust {
+  background-color: #fff !important;
+  border-top: 1px solid var(--bks-line);
+  border-bottom: 1px solid var(--bks-line);
+}
+
+.hawaii-trust .hawaii-trust__cta {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  background: var(--bks-btn-blue, #0f766e) !important;
+  color: #fff !important;
+  border: 1px solid var(--bks-btn-blue, #0f766e) !important;
+  text-decoration: none !important;
+}
+
+.hawaii-trust .hawaii-trust__cta:hover {
+  background: var(--bks-btn-blue-hover, #0d5f59) !important;
+  border-color: var(--bks-btn-blue-hover, #0d5f59) !important;
+  color: #fff !important;
+  transform: none !important;
+}
+
+.hawaii-trust .hawaii-trust__pillar:hover {
+  transform: none !important;
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06) !important;
+}
+
+/* --- Newsletter --- */
+.index-section-subscribe .btn,
+.index-section-subscribe button[type='submit'] {
+  border-radius: 10px !important;
+  text-transform: none !important;
+}
+
+/* --- Homepage rhythm --- */
+.template-index #tt-pageContent > .shopify-section + .shopify-section {
+  border-top: 1px solid rgba(231, 229, 228, 0.75);
+}
+
+.template-index .index-section-products,
+.template-index .index-section-iconbanners {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* --- Search: replace broken icon font --- */
+header .tt-search .tt-dropdown-menu .tt-btn-search {
+  font-family: system-ui, sans-serif !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+header .tt-search .tt-dropdown-menu .tt-btn-search:before {
+  content: none !important;
+}
+
+.bks-search-glyph {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--bks-header-icon);
+  display: inline-block;
+  padding: 4px;
+}
+
+/* --- Close buttons (×) --- */
+.bks-close-x {
+  font-family: system-ui, sans-serif !important;
+  color: var(--bks-ink) !important;
+  opacity: 0.75;
+  border: none !important;
+  background: transparent !important;
+  cursor: pointer;
+  line-height: 1 !important;
+  padding: 4px 8px !important;
+}
+
+.bks-close-x:before,
+.tt-btn-close.bks-close-x:before {
+  content: none !important;
+}
+
+.bks-close-x span[aria-hidden='true'] {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  display: block;
+}
+
+.tt-mobile-add .bks-close-label {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* --- Modal added to cart --- */
+#modalAddToCartProduct .modal-header {
+  border: none;
+  padding: 10px 14px 0;
+}
+
+#modalAddToCartProduct .modal-body {
+  padding-top: 0;
+}
+
+#modalAddToCartProduct .bks-close-x span[aria-hidden='true'] {
+  font-size: 32px;
+}
+
+#modalAddToCartProduct .tt-modal-messages {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.bks-modal-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--bks-teal);
+  font-size: 0.95em;
+  vertical-align: middle;
+}
+
+#modalAddToCartProduct .tt-modal-product .tt-title {
+  font-size: 0.95rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  max-height: 4.2em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+#modalAddToCartProduct .tt-modal-product .description {
+  font-size: 0.8rem;
+  color: var(--bks-muted);
+}
+
+#modalAddToCartProduct .ttmodalbtn {
+  width: 100%;
+  margin-bottom: 10px;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* --- Mini cart drawer (desktop only) --- */
+@media (min-width: 1025px) {
+  header .tt-cart .tt-dropdown-menu {
+    max-width: min(400px, 96vw);
+  }
+}
+
+header .tt-cart .tt-cart-list .tt-item .tt-item-descriptions .tt-title {
+  font-size: 0.82rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  max-height: 5em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+header .tt-cart .tt-cart-list .tt-item .tt-item-descriptions {
+  padding-right: 8px;
+}
+
+header .tt-cart .tt-cart-list .tt-item {
+  gap: 10px;
+}
+
+/* --- Collection grid layout icons (no icon font) --- */
+.tt-filters-options .tt-quantity > a::before {
+  font-family: system-ui, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  opacity: 0.55;
+}
+
+.tt-filters-options .tt-quantity .tt-col-one:before {
+  content: '▤' !important;
+}
+
+.tt-filters-options .tt-quantity .tt-col-two:before {
+  content: '▥' !important;
+}
+
+.tt-filters-options .tt-quantity .tt-col-three:before {
+  content: '▦' !important;
+}
+
+.tt-filters-options .tt-quantity .tt-col-four:before {
+  content: '▧' !important;
+}
+
+.tt-filters-options .tt-quantity .tt-col-six:before {
+  content: '▨' !important;
+}
+
+.tt-filters-options .tt-quantity > a.active::before,
+.tt-filters-options .tt-quantity > a:hover::before {
+  opacity: 1;
+}
+
+/* --- Product card: specs + cart row containment --- */
+.bks-specs {
+  margin: 6px 0 4px;
+  border: 1px solid var(--bks-line);
+  border-radius: 8px;
+  background: #fafaf9;
+}
+
+.bks-specs__summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bks-teal);
+  padding: 8px 10px;
+}
+
+.bks-specs__summary::-webkit-details-marker {
+  display: none;
+}
+
+.bks-specs__summary::after {
+  content: ' ▸';
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.bks-specs[open] .bks-specs__summary::after {
+  content: ' ▾';
+}
+
+.bks-specs__body {
+  padding: 0 10px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--bks-muted);
+  border-top: 1px solid var(--bks-line);
+}
+
+.bks-product-card .tt-row-btn {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+
+/* Full product title on cards */
+.bks-product-card .bks-card-title {
+  margin-top: 4px !important;
+}
+
+.bks-product-card .bks-card-title a {
+  display: block;
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 12.5px !important;
+  line-height: 1.38 !important;
+  font-weight: 600 !important;
+  color: var(--bks-ink) !important;
+  max-height: none !important;
+}
+
+/* (правила свёрнутого заголовка переехали выше; здесь оставлено пусто) */
+
+.bks-product-card .tt-price--unavailable {
+  opacity: 0.85;
+}
+
+.bks-product-card .tt-price--unavailable .old-price {
+  display: none !important;
+}
+
+/* Trust tiles without link: no fake navigation */
+.tt-services-block.bks-trust-tile {
+  cursor: default;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tt-services-block.bks-trust-tile:hover {
+  text-decoration: none;
+}
+
+.bks-product-card form.bks-cart-form {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+.bks-product-card form.bks-cart-form > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Клики по счётчику/кнопке поверх слоёв изображения */
+.bks-product-card .tt-product-inside-hover,
+.bks-product-card .bks-cart-form,
+.bks-product-card .tt-btn-addtocart {
+  position: relative;
+  z-index: 6;
+}
+
+.bks-product-card .tt-input-counter.style-01 .minus-btn,
+.bks-product-card .tt-input-counter.style-01 .plus-btn,
+.bks-product-card .bks-qty-counter .bks-qty-btn {
+  z-index: 7;
+}
+
+/* (старое узкое правило отключено — счётчик теперь во всю ширину) */
+
+@media (max-width: 520px) {
+  .bks-product-card form.bks-cart-form {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .bks-product-card .tt-input-counter.style-01,
+  .bks-product-card .bks-qty-counter,
+  .bks-product-card .tt-btn-addtocart {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Faster “added to cart” modal */
+.bks-modal-cart.fade .modal-dialog {
+  transition: transform 0.12s ease-out, opacity 0.12s ease-out !important;
+  transform: translate(0, 6px);
+}
+
+.bks-modal-cart.show .modal-dialog {
+  transform: none !important;
+}
+
+/* --- Global: readability, no overlap, unified rhythm --- */
+#tt-pageContent {
+  overflow-x: hidden;
+}
+
+#tt-pageContent p,
+#tt-pageContent li,
+#tt-pageContent .tt-title,
+#tt-pageContent .tt-description,
+#tt-pageContent .tt-text,
+.tt-breadcrumb li,
+.tt-breadcrumb a,
+.tt-breadcrumb span {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+
+.tt-breadcrumb ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  row-gap: 6px;
+}
+
+.tt-product-listing .tt-product .tt-description .tt-title,
+.tt-product-listing .tt-product .tt-description .tt-title a,
+.collection .tt-product .tt-description .tt-title,
+.collection .tt-product .tt-description .tt-title a {
+  white-space: normal !important;
+  line-height: 1.35 !important;
+}
+
+input.form-control:not([type='checkbox']):not([type='radio']),
+select.form-control {
+  min-height: 44px;
+}
+
+textarea.form-control {
+  min-height: 120px;
+}
+
+/* Trust tiles: tel links same affordance as URLs */
+.tt-services-listing a[href^='tel:'] {
+  text-decoration: none;
+}
+
+.tt-services-listing a[href^='tel:']:hover .tt-title {
+  text-decoration: underline;
+}
+
+/* 404 */
+#template404 .tt-page404.bks-page404,
+.page404 .tt-page404.bks-page404 {
+  padding: 3rem 1.25rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#template404 .tt-page404.bks-page404 .tt-title,
+.page404 .tt-page404.bks-page404 .tt-title {
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+#template404 .tt-page404.bks-page404 > p,
+.page404 .tt-page404.bks-page404 > p {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+
+#template404 .tt-page404.bks-page404 .btn,
+.page404 .tt-page404.bks-page404 .btn {
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* Blog / article: long words and images */
+.pagearticle .tt-post-content,
+.pageblog .tt-post-content {
+  overflow-wrap: anywhere;
+}
+
+.pagearticle .tt-post-content img,
+.pageblog .tt-post-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Cart & customer tables on small screens */
+@media (max-width: 767px) {
+  .pagecart .tt-shopcart-table {
+    font-size: 14px;
+  }
+
+  body[class*='customers'] .table {
+    font-size: 14px;
+  }
+}
+
+/* Icon banner tiles: long titles / descriptions */
+.index-section-iconbanners .tt-services-block .tt-title,
+.for-footer-blocks .tt-services-block .tt-title {
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere;
+}
+
+.index-section-iconbanners .tt-services-block .tt-col-description p,
+.for-footer-blocks .tt-services-block .tt-col-description p {
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere;
+}
+
+/* --- BKS service landing pages (template: bks-lock-service) --- */
+.bks-service-landing {
+  --bks-svc-teal: #0f766e;
+  --bks-svc-teal-d: #0d5f59;
+  --bks-svc-ink: #0f172a;
+  --bks-svc-muted: #57534e;
+  --bks-svc-line: #e7e5e4;
+  --bks-svc-paper: #fafaf9;
+}
+
+.bks-service-landing .bks-svc-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 42%, #134e4a 100%);
+  color: #f8fafc;
+  padding: 2rem 0 2.75rem;
+  margin-bottom: 0;
+}
+
+.bks-service-landing .bks-svc-hero__glow {
+  position: absolute;
+  inset: -40% 20% auto -20%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.bks-service-landing .bks-svc-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.bks-service-landing .bks-svc-breadcrumb {
+  font-size: 0.8rem;
+  margin: 0 0 1rem;
+  opacity: 0.85;
+}
+
+.bks-service-landing .bks-svc-breadcrumb a {
+  color: #99f6e4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.bks-service-landing .bks-svc-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.bks-service-landing .bks-svc-breadcrumb__sep {
+  margin: 0 0.35rem;
+  opacity: 0.6;
+}
+
+.bks-service-landing .bks-svc-breadcrumb__current {
+  color: #e2e8f0;
+}
+
+.bks-service-landing .bks-svc-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0 0 0.65rem;
+  color: #5eead4;
+}
+
+.bks-service-landing .bks-svc-title {
+  font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+  line-height: 1.12;
+  margin: 0 0 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-lead {
+  max-width: 40rem;
+  font-size: 1.08rem;
+  line-height: 1.58;
+  margin: 0;
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.bks-service-landing .bks-svc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.bks-service-landing .bks-svc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.bks-service-landing .bks-svc-btn--primary {
+  background: #fff;
+  color: #0f172a;
+  border-color: #fff;
+}
+
+.bks-service-landing .bks-svc-btn--primary:hover {
+  background: #ccfbf1;
+  border-color: #ccfbf1;
+  color: #0f172a;
+}
+
+.bks-service-landing .bks-svc-btn--ghost {
+  background: transparent;
+  color: #f0fdfa;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.bks-service-landing .bks-svc-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-related-inline {
+  padding: 1rem 0 0.25rem;
+}
+
+.bks-service-landing .bks-svc-related-inline__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bks-svc-muted);
+}
+
+.bks-service-landing .bks-svc-related-inline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.bks-service-landing .bks-svc-related-inline__list a {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--bks-svc-teal);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.bks-service-landing .bks-svc-related-inline__list a:hover {
+  border-bottom-color: var(--bks-svc-teal);
+}
+
+.bks-service-landing .bks-svc-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.75rem 0 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .bks-service-landing .bks-svc-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bks-service-landing .bks-svc-pillar {
+  background: #fff;
+  border: 1px solid var(--bks-svc-line);
+  border-radius: 14px;
+  padding: 1.1rem 1.15rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.bks-service-landing .bks-svc-pillar__icon {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--bks-svc-teal);
+  margin-bottom: 0.35rem;
+}
+
+.bks-service-landing .bks-svc-pillar__t {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--bks-svc-ink);
+  letter-spacing: -0.02em;
+}
+
+.bks-service-landing .bks-svc-pillar__d {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--bks-svc-muted);
+}
+
+.bks-service-landing .bks-svc-nav-outer--top {
+  padding: 1.5rem 0 0.25rem;
+}
+
+.bks-service-landing .bks-svc-nav {
+  border: 1px solid var(--bks-svc-line);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem 1.15rem;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.bks-service-landing .bks-svc-nav__group {
+  margin-bottom: 1rem;
+}
+
+.bks-service-landing .bks-svc-nav__group:last-child {
+  margin-bottom: 0;
+}
+
+.bks-service-landing .bks-svc-nav__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bks-svc-muted);
+}
+
+.bks-service-landing .bks-svc-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+}
+
+.bks-service-landing .bks-svc-nav__list a {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bks-svc-paper);
+  color: var(--bks-svc-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--bks-svc-line);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.bks-service-landing .bks-svc-nav__list a:hover {
+  background: var(--bks-svc-teal);
+  border-color: var(--bks-svc-teal);
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem;
+  padding: 2rem 0 1rem;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .bks-service-landing .bks-svc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bks-service-landing .bks-svc-copy .bks-svc-rte {
+  max-width: 46rem;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: #334155;
+}
+
+.bks-service-landing .bks-svc-rte .bks-svc-list {
+  margin: 1.1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.bks-service-landing .bks-svc-rte .bks-svc-list li {
+  margin-bottom: 0.45rem;
+}
+
+.bks-service-landing .bks-svc-trust {
+  position: sticky;
+  top: 1rem;
+  background: linear-gradient(180deg, #fff 0%, #fafaf9 100%);
+  border: 1px solid var(--bks-svc-line);
+  border-radius: 14px;
+  padding: 1.15rem 1.2rem 1.25rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.bks-service-landing .bks-svc-trust__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--bks-svc-ink);
+  letter-spacing: -0.02em;
+}
+
+.bks-service-landing .bks-svc-trust__list {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  color: var(--bks-svc-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.bks-service-landing .bks-svc-trust__list li {
+  margin-bottom: 0.4rem;
+}
+
+.bks-service-landing .bks-svc-trust__btn {
+  width: 100%;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 700;
+  text-transform: none;
+  border-color: var(--bks-svc-teal);
+  color: var(--bks-svc-teal);
+}
+
+.bks-service-landing .bks-svc-trust__btn:hover {
+  background: var(--bks-svc-teal);
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-products-wrap {
+  padding: 2.5rem 0 3rem;
+  margin-top: 0.5rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 18%);
+  border-top: 1px solid var(--bks-svc-line);
+}
+
+.bks-service-landing .bks-svc-products-head {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.bks-service-landing .bks-svc-products-head__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--bks-svc-ink);
+}
+
+.bks-service-landing .bks-svc-products-head__sub {
+  margin: 0 0 0.85rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--bks-svc-muted);
+}
+
+.bks-service-landing .bks-svc-products-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.bks-service-landing .bks-svc-chip {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #ecfdf5;
+  color: var(--bks-svc-teal-d);
+  border: 1px solid #99f6e4;
+}
+
+.bks-service-landing .bks-svc-link-arrow {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--bks-svc-teal);
+  text-decoration: none;
+}
+
+.bks-service-landing .bks-svc-link-arrow:hover {
+  text-decoration: underline;
+}
+
+.bks-service-landing .bks-svc-product-grid__cell {
+  margin-bottom: 0.5rem;
+}
+
+.bks-service-landing .bks-svc-product-grid .tt-product {
+  height: 100%;
+}
+
+.bks-service-landing .bks-svc-products-footer {
+  text-align: center;
+  margin-top: 1.75rem;
+}
+
+.bks-service-landing .bks-svc-btn--outline {
+  background: #fff;
+  color: var(--bks-svc-teal);
+  border: 2px solid var(--bks-svc-teal);
+}
+
+.bks-service-landing .bks-svc-btn--outline:hover {
+  background: var(--bks-svc-teal);
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-bottom {
+  background: linear-gradient(120deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+  color: #ecfdf5;
+  padding: 2rem 0 2.25rem;
+}
+
+.bks-service-landing .bks-svc-bottom__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.bks-service-landing .bks-svc-bottom__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-bottom__lead {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.bks-service-landing .bks-svc-bottom__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.bks-service-landing .bks-svc-btn--on-dark {
+  background: #fff;
+  color: #0f172a;
+  border-color: #fff;
+}
+
+.bks-service-landing .bks-svc-btn--on-dark:hover {
+  background: #ccfbf1;
+  border-color: #ccfbf1;
+}
+
+.bks-service-landing .bks-svc-btn--on-dark-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.bks-service-landing .bks-svc-btn--on-dark-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* Service page — collection shortcuts + filter hint */
+.bks-service-landing .bks-svc-quickshop {
+  padding: 0 0 1.5rem;
+}
+
+.bks-service-landing .bks-svc-quickshop__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bks-svc-muted);
+}
+
+.bks-service-landing .bks-svc-quickshop__hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--bks-svc-muted);
+  max-width: 44rem;
+}
+
+.bks-service-landing .bks-svc-quickshop__track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem 0.35rem;
+  scrollbar-width: thin;
+}
+
+.bks-service-landing .bks-svc-quickshop__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  min-width: min-content;
+}
+
+.bks-service-landing .bks-svc-quickshop__list li {
+  flex: 0 0 auto;
+}
+
+.bks-service-landing .bks-svc-quickshop__list a {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--bks-svc-line);
+  color: var(--bks-svc-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.bks-service-landing .bks-svc-quickshop__list a:hover {
+  background: var(--bks-svc-teal);
+  border-color: var(--bks-svc-teal);
+  color: #fff;
+}
+
+.bks-service-landing .bks-svc-products-head__filters {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--bks-svc-muted);
+  max-width: 42rem;
+}
+
+@media (max-width: 575px) {
+  .bks-service-landing .bks-svc-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bks-service-landing .bks-svc-hero__actions .bks-svc-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bks-service-landing .bks-svc-bottom__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .bks-service-landing .bks-svc-bottom__actions .bks-svc-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Global UI: blue header icons, blue primary buttons, compact product page --- */
+header .tt-search .tt-dropdown-toggle,
+header .tt-cart .tt-dropdown-toggle,
+header .tt-account .tt-dropdown-toggle,
+header .tt-multi-obj .tt-dropdown-toggle,
+header .tt-parent-box .tt-dropdown-toggle,
+header .tt-parent-box .tt-dropdown-toggle .icon-f-85,
+header .tt-parent-box .tt-dropdown-toggle .icon-f-39,
+.tt-stuck-nav .tt-search .tt-dropdown-toggle,
+.tt-stuck-nav .tt-cart .tt-dropdown-toggle,
+.tt-stuck-nav .tt-account .tt-dropdown-toggle,
+.tt-stuck-nav .tt-multi-obj .tt-dropdown-toggle,
+.tt-stuck-nav .tt-parent-box .tt-dropdown-toggle,
+.tt-mobile-header .tt-search .tt-dropdown-toggle,
+.tt-mobile-header .tt-cart .tt-dropdown-toggle,
+.tt-mobile-header .tt-account .tt-dropdown-toggle,
+.tt-mobile-header .tt-multi-obj .tt-dropdown-toggle,
+.tt-mobile-header .tt-parent-box .tt-dropdown-toggle {
+  color: var(--bks-header-icon) !important;
+}
+
+header .tt-search .tt-dropdown-toggle [class^="icon"]:before,
+header .tt-search .tt-dropdown-toggle [class^="icon"],
+header .tt-cart .tt-dropdown-toggle [class^="icon"]:before,
+header .tt-cart .tt-dropdown-toggle [class^="icon"],
+header .tt-account .tt-dropdown-toggle [class^="icon"]:before,
+header .tt-account .tt-dropdown-toggle [class^="icon"],
+header .tt-multi-obj .tt-dropdown-toggle [class^="icon"]:before,
+header .tt-multi-obj .tt-dropdown-toggle [class^="icon"],
+.tt-stuck-nav .tt-search .tt-dropdown-toggle [class^="icon"]:before,
+.tt-stuck-nav .tt-cart .tt-dropdown-toggle [class^="icon"]:before,
+.tt-mobile-header .tt-search .tt-dropdown-toggle [class^="icon"]:before,
+.tt-mobile-header .tt-cart .tt-dropdown-toggle [class^="icon"]:before,
+.tt-mobile-header .tt-account .tt-dropdown-toggle [class^="icon"]:before,
+.tt-mobile-header .tt-multi-obj .tt-dropdown-toggle [class^="icon"]:before {
+  color: var(--bks-header-icon) !important;
+}
+
+header .tt-cart .tt-dropdown-toggle svg,
+header .tt-search .tt-dropdown-toggle svg,
+header .tt-account .tt-dropdown-toggle svg,
+header .tt-multi-obj .tt-dropdown-toggle svg,
+.tt-stuck-nav .tt-cart .tt-dropdown-toggle svg,
+.tt-stuck-nav .tt-search .tt-dropdown-toggle svg,
+.tt-stuck-nav .tt-account .tt-dropdown-toggle svg,
+.tt-mobile-header .tt-cart .tt-dropdown-toggle svg,
+.tt-mobile-header .tt-search .tt-dropdown-toggle svg,
+.tt-mobile-header .tt-account .tt-dropdown-toggle svg,
+.tt-mobile-header .tt-multi-obj .tt-dropdown-toggle svg {
+  fill: var(--bks-header-icon) !important;
+}
+
+/* Mobile menu (hamburger) */
+.tt-mobile-header .tt-menu-toggle,
+.tt-mobile-header .mainmenumob-js {
+  color: var(--bks-header-icon) !important;
+}
+
+.tt-mobile-header .tt-menu-toggle svg path,
+.tt-mobile-header .mainmenumob-js svg path {
+  fill: var(--bks-header-icon) !important;
+}
+
+/* Mobile header: space between icons (avoid overlap with logo row) */
+.tt-mobile-header .tt-header-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 10px 14px !important;
+  row-gap: 10px !important;
+}
+
+.tt-mobile-header .tt-header-row > [class*='tt-mobile-parent'],
+.tt-mobile-header .tt-header-row > .tt-parent-box {
+  flex: 0 0 auto !important;
+}
+
+.tt-mobile-header .tt-mobile-parent-menu {
+  margin-right: 4px !important;
+}
+
+/* Primary actions: product + grid + modal checkout */
+.btn.btn-lg.btn-addtocart:not(.disable):not(:disabled),
+.tt-product-single-info .btn-addtocart:not(.disable):not(:disabled),
+.tt-btn-addtocart.thumbprod-button-bg:not(.disable):not(:disabled),
+#modalAddToCartProduct .tt-modal-addtocart.desctope a[href*="checkout"]:not(.disabled),
+#modalAddToCartProduct .tt-modal-addtocart.desctope .btn:not(.btn-border):not(.btn-close-popup):not(.btn-link),
+.bks-modal-cart .tt-modal-addtocart.desctope > .row a[href*="checkout"] {
+  background: var(--bks-btn-blue) !important;
+  border-color: var(--bks-btn-blue) !important;
+  color: #fff !important;
+}
+
+.btn.btn-lg.btn-addtocart:not(.disable):not(:disabled):hover,
+.tt-product-single-info .btn-addtocart:not(.disable):not(:disabled):hover,
+.tt-btn-addtocart.thumbprod-button-bg:not(.disable):not(:disabled):hover,
+#modalAddToCartProduct .tt-modal-addtocart.desctope a[href*="checkout"]:not(.disabled):hover,
+#modalAddToCartProduct .tt-modal-addtocart.desctope .btn:not(.btn-border):not(.btn-close-popup):not(.btn-link):hover {
+  background: var(--bks-btn-blue-hover) !important;
+  border-color: var(--bks-btn-blue-hover) !important;
+  color: #fff !important;
+}
+
+.tt-product-single-info .stickyaddtocart:not(.disable) {
+  background: var(--bks-btn-blue) !important;
+  border-color: var(--bks-btn-blue) !important;
+  color: #fff !important;
+}
+
+/* Страница товара: Shop Pay / «Buy with shop» — тот же синий, что «Add» */
+.tt-product-single-info .shopify-payment-button__button,
+.pageproduct .tt-product-single-info .shopify-payment-button__button {
+  background: var(--bks-btn-blue) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--bks-btn-blue) !important;
+  box-shadow: none !important;
+}
+
+.tt-product-single-info .shopify-payment-button__button:hover,
+.pageproduct .tt-product-single-info .shopify-payment-button__button:hover {
+  background: var(--bks-btn-blue-hover) !important;
+  background-image: none !important;
+  border-color: var(--bks-btn-blue-hover) !important;
+  color: #fff !important;
+}
+
+.tt-product-single-info .shopify-payment-button__button--branded,
+.tt-product-single-info .shopify-payment-button__button--branded:hover {
+  background: var(--bks-btn-blue) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: var(--bks-btn-blue) !important;
+}
+
+/* Шапка: убрать «настройки» (язык / валюта / слайдеры) */
+header .tt-desctop-parent-multi,
+.tt-mobile-header .tt-mobile-parent-multi,
+header .tt-stuck-parent-multi,
+.tt-stuck-nav .tt-stuck-parent-multi {
+  display: none !important;
+}
+
+/* Collection title: hide product count (backup if cached) */
+.listing-total-js,
+.tt-title-total {
+  display: none !important;
+}
+
+/* Product page: tighter layout, readable title, less overlap */
+.pageproduct #tt-pageContent .tt-product-single-info .tt-title {
+  font-size: clamp(1.15rem, 2.8vw, 1.65rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.pageproduct #tt-pageContent .tt-product-single-info .tt-price {
+  margin-bottom: 0.5rem !important;
+}
+
+.pageproduct #tt-pageContent .tt-product-single-info .tt-product-policies {
+  font-size: 0.85rem !important;
+  line-height: 1.45 !important;
+  color: var(--bks-muted) !important;
+  margin-top: 0.35rem !important;
+}
+
+.pageproduct #tt-pageContent .tt-row-custom-01 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+
+.pageproduct #tt-pageContent .tt-row-custom-01 .col-item {
+  flex: 1 1 140px !important;
+  min-width: 0 !important;
+}
+
+.pageproduct #tt-pageContent .tt-row-custom-01 .btn.btn-lg.btn-addtocart {
+  width: 100% !important;
+  min-height: 46px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  font-size: 0.95rem !important;
+  white-space: nowrap !important;
+}
+
+.pageproduct #tt-pageContent .tt-input-counter.style-01 {
+  max-width: 140px !important;
+}
+
+.pageproduct #tt-pageContent .tt-product-single-info .tt-add-info ul {
+  margin-bottom: 0.5rem !important;
+}
+
+.pageproduct #tt-pageContent .tt-product-single-info .tt-add-info li {
+  font-size: 0.88rem !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 575px) {
+  .pageproduct #tt-pageContent .tt-row-custom-01 .col-item {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* --- Homepage / carousel: equal-height product tiles --- */
+.tt-carousel-products-js .slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.tt-carousel-products-js .slick-slide {
+  height: auto !important;
+  display: flex !important;
+  align-self: stretch;
+}
+
+.tt-carousel-products-js .slick-slide > div.forsliders-margins {
+  height: 100%;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column;
+}
+
+.tt-carousel-products-js .slick-slide .bks-product-card {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* Карусель: запас снизу, чтобы Slick не обрезал кнопку и обводку */
+.tt-carousel-products-js.slick-slider .slick-list {
+  padding-bottom: 72px !important;
+  box-sizing: content-box;
+}
+
+@media (min-width: 1025px) {
+  .tt-carousel-products-js.slick-slider .slick-list {
+    padding-bottom: 48px !important;
+  }
+}
+
+.tt-carousel-products-js .element-item.bks-product-card .tt-product-design02 {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.tt-carousel-products-js .bks-product-card > .tt-description,
+.tt-carousel-products-js .element-item.bks-product-card .tt-product-design02 > .tt-description {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.tt-carousel-products-js .bks-product-card .tt-price,
+.tt-carousel-products-js .element-item.bks-product-card .tt-price {
+  margin-top: auto !important;
+  padding-top: 10px;
+  box-sizing: border-box;
+}
+
+.tt-carousel-products-js .bks-product-card .tt-image-box,
+.tt-carousel-products-js .element-item.bks-product-card .tt-image-box {
+  flex-shrink: 0;
+}
+
+/* Design-01: card root is .tt-product.bks-product-card */
+.tt-product.bks-product-card {
+  min-height: 100%;
+}
+
+/* Design-02: card wraps .tt-product-design02 */
+.element-item.product-parent.bks-product-card .tt-product-design02 {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Равная высота и «кнопка снизу» только на узких экранах — не ломаем десктопный hover Wokiee.
+   В .tt-product-listing / .tt-layout-product-item высоту выравнивает flex + margin-top:auto у .tt-price */
+@media (max-width: 1024px) {
+  .bks-product-card .tt-description {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .bks-product-card .tt-product-inside-hover {
+    margin-top: auto;
+  }
+
+  .tt-product-listing .bks-product-card .tt-product-inside-hover,
+  .tt-layout-product-item .bks-product-card .tt-product-inside-hover,
+  .tt-carousel-products-js .bks-product-card .tt-product-inside-hover {
+    margin-top: 0 !important;
+  }
+}
+
+/* Theme override safety: cart form must use full card width on tablet/mobile */
+@media (max-width: 1024px) {
+  .bks-product-card .tt-row-btn form,
+  .element-item.bks-product-card .tt-row-btn form {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* “View all” / section outline buttons — brand blue */
+.index-section-products .btn.btn-border.btn-top,
+.template-index .index-section-products a.btn.btn-border {
+  border-color: var(--bks-btn-blue) !important;
+  color: var(--bks-btn-blue) !important;
+}
+
+.index-section-products .btn.btn-border.btn-top:hover,
+.template-index .index-section-products a.btn.btn-border:hover {
+  border-color: var(--bks-btn-blue-hover) !important;
+  color: var(--bks-btn-blue-hover) !important;
+  background: rgba(29, 78, 216, 0.06) !important;
+}
+
+/* Non-carousel grids: stretch cards to row height */
+.tt-layout-product-item > [class*='col-'] {
+  display: flex !important;
+}
+
+.tt-layout-product-item > [class*='col-'] > .tt-product.bks-product-card,
+.tt-layout-product-item > [class*='col-'] > .element-item.bks-product-card {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 100%;
+}
+
+/* Равная высота карточек в строке (коллекция, поиск, блоки на главной, wishlist) */
+.tt-product-listing.row > .tt-col-item {
+  display: flex !important;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.tt-product-listing.row > .tt-col-item > .bks-product-card {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
+}
+
+.tt-product-listing .element-item.bks-product-card .tt-product-design02 {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.tt-product-listing .bks-product-card > .tt-description,
+.tt-product-listing .element-item.bks-product-card .tt-product-design02 > .tt-description,
+.tt-layout-product-item > [class*='col-'] > .tt-product.bks-product-card > .tt-description,
+.tt-layout-product-item > [class*='col-'] > .element-item.bks-product-card .tt-product-design02 > .tt-description {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.tt-product-listing .bks-product-card .tt-price,
+.tt-layout-product-item .bks-product-card .tt-price {
+  margin-top: auto !important;
+  padding-top: 10px;
+  box-sizing: border-box;
+}
+
+.tt-product-listing .bks-product-card .tt-image-box,
+.tt-layout-product-item .bks-product-card .tt-image-box {
+  flex-shrink: 0;
+}
+
+/* Inline SVG header icons (theme setting) */
+header .tt-dropdown-toggle .tt-icon svg,
+.tt-stuck-nav .tt-dropdown-toggle .tt-icon svg,
+.tt-mobile-header .tt-dropdown-toggle .tt-icon svg {
+  color: var(--bks-header-icon) !important;
+}
+
+header .tt-dropdown-toggle .tt-icon svg path,
+.tt-stuck-nav .tt-dropdown-toggle .tt-icon svg path,
+.tt-mobile-header .tt-dropdown-toggle .tt-icon svg path {
+  fill: currentColor !important;
+}
+
+/* Шапка: иконки идут готовыми SVG (.bks-hicon) внутри <i class="icon-... bks-icon-slot">{...}</i>.
+   Скрываем font-glyph (:before) и красим сами SVG в один цвет. */
+.tt-mobile-header .tt-dropdown-toggle,
+.tt-mobile-header .tt-menu-toggle,
+.tt-mobile-header .mainmenumob-js,
+.tt-stuck-nav .tt-dropdown-toggle,
+header .tt-search .tt-dropdown-toggle,
+header .tt-cart .tt-dropdown-toggle,
+header .tt-account .tt-dropdown-toggle {
+  color: var(--bks-header-icon) !important;
+}
+
+.bks-icon-slot {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  width: 30px;
+  height: 30px;
+  color: var(--bks-header-icon) !important;
+  vertical-align: middle;
+}
+
+.bks-icon-slot::before,
+.bks-icon-slot::after {
+  content: none !important;
+  display: none !important;
+}
+
+.bks-hicon {
+  width: 28px !important;
+  height: 28px !important;
+  display: block !important;
+  fill: currentColor !important;
+  color: var(--bks-header-icon) !important;
+}
+
+.bks-hicon path {
+  fill: currentColor !important;
+}
+
+/* Account dropdown: крупный, жирный текст + готовые SVG-иконки */
+.bks-account-menu {
+  padding: 14px 8px !important;
+}
+
+.bks-account-menu ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.bks-account-menu ul li {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.bks-account-menu ul li + li {
+  margin-top: 2px !important;
+}
+
+.bks-account-menu ul li a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  font-family: var(--brand-font-sans, inherit) !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.005em !important;
+  color: var(--bks-ink, #1c1917) !important;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.bks-account-menu ul li a:hover,
+.bks-account-menu ul li a:focus {
+  background-color: rgba(15, 118, 110, 0.08) !important;
+  color: var(--bks-btn-blue, #0f766e) !important;
+  text-decoration: none !important;
+}
+
+.bks-account-menu ul li a > i,
+.bks-account-menu ul li a > .bks-icon-slot {
+  flex: 0 0 auto;
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: var(--bks-btn-blue, #0f766e) !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.bks-account-menu ul li a > i::before,
+.bks-account-menu ul li a > i::after {
+  content: none !important;
+  display: none !important;
+}
+
+.bks-account-menu ul li a svg {
+  width: 24px !important;
+  height: 24px !important;
+  display: block !important;
+  fill: currentColor !important;
+  color: var(--bks-btn-blue, #0f766e) !important;
+}
+
+.bks-account-menu ul li a svg path,
+.bks-account-menu ul li a svg polygon,
+.bks-account-menu ul li a svg circle,
+.bks-account-menu ul li a svg rect {
+  fill: currentColor !important;
+}
+
+.bks-account-menu ul li a > span {
+  flex: 1 1 auto;
+  display: inline-block;
+}
+
+/* Расширим выпадающее меню под более крупный контент */
+.tt-desctop-parent-account .tt-dropdown-menu {
+  min-width: 240px;
+}
+
+/* Бургер */
+.tt-mobile-header .tt-menu-toggle,
+.tt-mobile-header .mainmenumob-js {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bks-header-icon) !important;
+}
+
+.tt-mobile-header .tt-menu-toggle .bks-hicon,
+.tt-mobile-header .mainmenumob-js .bks-hicon {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+/* Cart badge: единый стиль */
+.tt-mobile-header .tt-badge-cart,
+header .tt-badge-cart,
+.tt-stuck-nav .tt-badge-cart {
+  background: var(--bks-btn-blue) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  border: 0 !important;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+/* Если шапка использует SVG (settings.use_svg_cart_header) — заливаем тем же цветом */
+header .tt-cart .tt-dropdown-toggle .tt-icon svg path,
+.tt-mobile-header .tt-cart .tt-dropdown-toggle .tt-icon svg path,
+.tt-stuck-nav .tt-cart .tt-dropdown-toggle .tt-icon svg path {
+  fill: var(--bks-header-icon) !important;
+  stroke: var(--bks-header-icon) !important;
+  stroke-width: 0 !important;
+}
+
+/* --- Соцсети в футере: единый зелёный круглый стиль --- */
+.social-bar .social-icon,
+.social-bar a.social-icon {
+  background: var(--bks-btn-blue, #0f766e) !important;
+  color: #ffffff !important;
+  border-color: var(--bks-btn-blue, #0f766e) !important;
+}
+.social-bar .social-icon:hover,
+.social-bar a.social-icon:hover,
+.social-bar .social-icon:focus,
+.social-bar a.social-icon:focus {
+  background: var(--bks-btn-blue-hover, #0d5f59) !important;
+  color: #ffffff !important;
+  border-color: var(--bks-btn-blue-hover, #0d5f59) !important;
+}
+.social-bar .social-icon i,
+.social-bar a.social-icon i,
+.social-bar .social-icon svg,
+.social-bar a.social-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* На случай если в проекте появятся другие .tt-social-icon-блоки —
+   тоже выводим их в едином зелёном тоне. */
+footer .tt-social-icon li a,
+footer .tt-social-icon li a:visited {
+  color: var(--bks-btn-blue, #0f766e) !important;
+}
+footer .tt-social-icon li a:hover {
+  color: var(--bks-btn-blue-hover, #0d5f59) !important;
+}
+footer .tt-social-icon li a svg path,
+footer .tt-social-icon li a svg circle,
+footer .tt-social-icon li a svg rect,
+footer .tt-social-icon li a svg polygon {
+  fill: currentColor !important;
+}
+
+/* --- Mobile: header icons vs logo, collection description margins --- */
+@media (max-width: 767px) {
+  .tt-mobile-header-inline .tt-header-row {
+    position: relative;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-left: 0 !important;
+    padding-right: 88px !important;
+    min-height: 64px;
+    box-sizing: border-box;
+    gap: 0;
+  }
+
+  .tt-mobile-header-inline .tt-mobile-parent-menu {
+    position: relative !important;
+    left: auto !important;
+    flex: 0 0 auto;
+    order: 1;
+    margin-left: 8px;
+    z-index: 3;
+  }
+
+  .tt-mobile-header-inline .tt-mobile-parent-menu-icons {
+    position: absolute !important;
+    right: max(14px, env(safe-area-inset-right, 0px)) !important;
+    top: 0;
+    bottom: 0;
+    transform: none !important;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 2px;
+  }
+
+  .tt-mobile-header-inline .tt-mobile-parent-menu-icons .tt-parent-box {
+    margin-left: 0 !important;
+  }
+
+  .tt-mobile-header-inline .tt-logo-container {
+    flex: 1 1 auto;
+    order: 2;
+    width: auto !important;
+    max-width: calc(100% - 128px) !important;
+    min-width: 0;
+    padding: 6px 0 10px 6px !important;
+    box-sizing: border-box;
+    display: flex !important;
+    justify-content: flex-start !important;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop {
+    max-width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-logo-img {
+    max-height: 58px;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand {
+    max-width: 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand__name {
+    font-size: clamp(1.08rem, 4.8vw, 1.34rem) !important;
+    white-space: nowrap;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand--compact {
+    gap: 8px;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand--compact .bks-brand__crest .bks-brand__crest-img {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand--compact .bks-brand__crest {
+    margin-right: 0;
+    line-height: 0;
+  }
+
+  .collection .content-indent > .row.tt-layout-promo-box {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  .collection .content-indent > .row.tt-layout-promo-box p,
+  .collection .content-indent > .row.tt-layout-promo-box ul,
+  .collection .content-indent > .row.tt-layout-promo-box ol,
+  .collection .content-indent > .row.tt-layout-promo-box h1,
+  .collection .content-indent > .row.tt-layout-promo-box h2,
+  .collection .content-indent > .row.tt-layout-promo-box h3 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .tt-mobile-header-inline .tt-header-row {
+    padding-right: 82px !important;
+    min-height: 60px;
+  }
+
+  .tt-mobile-header-inline .tt-mobile-parent-menu {
+    margin-left: 6px;
+  }
+
+  .tt-mobile-header-inline .tt-mobile-parent-menu-icons {
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand--compact .bks-brand__crest .bks-brand__crest-img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .tt-mobile-header-inline .tt-logo--bestkeyshop .bks-brand__name {
+    font-size: clamp(1rem, 4.5vw, 1.22rem) !important;
+  }
+}
+
+/* Mobile cart drawer: slide from left, full height (do not affect desktop) */
+@media (max-width: 1024px) {
+  body.tt-popup-dropdown .header-popup-bg {
+    z-index: 10050 !important;
+    left: min(320px, 88vw) !important;
+    width: calc(100% - min(320px, 88vw)) !important;
+  }
+
+  body.tt-popup-dropdown header {
+    position: relative !important;
+    z-index: 10070 !important;
+  }
+
+  body.tt-popup-dropdown .tt-mobile-header-inline-stuck,
+  body.tt-popup-dropdown .tt-mobile-header-inline-stuck.stuck {
+    z-index: 10070 !important;
+  }
+
+  body.tt-popup-dropdown .tt-mobile-header-inline-stuck.stuck:before,
+  body.tt-popup-dropdown .tt-stuck-nav.stuck:before {
+    display: none !important;
+    content: none !important;
+  }
+
+  header .tt-mobile-header .tt-cart.active,
+  header .tt-mobile-header-inline .tt-cart.active {
+    z-index: 10080 !important;
+  }
+
+  header .tt-mobile-header .tt-cart .tt-dropdown-menu,
+  header .tt-mobile-header-inline .tt-cart .tt-dropdown-menu {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: 0 !important;
+    height: 100% !important;
+    width: 320px !important;
+    max-width: min(320px, 88vw) !important;
+    transform: translate(-100%, 0) !important;
+    z-index: 10080 !important;
+    display: block !important;
+    overflow: hidden;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: #fff !important;
+    box-shadow: 2px 0 16px rgba(15, 23, 42, 0.12);
+  }
+
+  header .tt-mobile-header .tt-cart.active .tt-dropdown-menu,
+  header .tt-mobile-header-inline .tt-cart.active .tt-dropdown-menu,
+  header .tt-mobile-header .tt-cart.activetoview.active .tt-dropdown-menu,
+  header .tt-mobile-header-inline .tt-cart.activetoview.active .tt-dropdown-menu {
+    transform: translate(0, 0) !important;
+  }
+
+  header .tt-mobile-header .tt-cart .tt-dropdown-inner,
+  header .tt-mobile-header-inline .tt-cart .tt-dropdown-inner,
+  header .tt-mobile-header .tt-cart .tt-cart-layout,
+  header .tt-mobile-header-inline .tt-cart .tt-cart-layout,
+  header .tt-mobile-header .tt-cart .tt-cart-content,
+  header .tt-mobile-header-inline .tt-cart .tt-cart-content {
+    pointer-events: auto !important;
+    opacity: 1 !important;
+  }
+
+  header .tt-mobile-header .tt-cart .tt-cart-list .tt-item .tt-item-img,
+  header .tt-mobile-header-inline .tt-cart .tt-cart-list .tt-item .tt-item-img {
+    flex: 0 0 67px !important;
+    width: 67px !important;
+    min-width: 67px !important;
+  }
+
+  header .tt-mobile-header .tt-cart .tt-cart-list .tt-item .tt-item-img img,
+  header .tt-mobile-header-inline .tt-cart .tt-cart-list .tt-item .tt-item-img img {
+    display: block !important;
+    width: 67px !important;
+    height: auto !important;
+    max-width: 67px !important;
+    object-fit: contain;
+  }
+
+  header .tt-mobile-header .tt-cart .tt-cart-list .tt-item > a:not([class]),
+  header .tt-mobile-header-inline .tt-cart .tt-cart-list .tt-item > a:not([class]) {
+    display: flex !important;
+    align-items: flex-start !important;
+  }
+}

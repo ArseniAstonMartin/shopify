@@ -1,0 +1,19 @@
+<a href="{{ routes.root_url }}"
+   class="tt-logo tt-logo--bestkeyshop"
+   itemprop="url"
+   aria-label="{{ 'bestkeyshop.logo_aria' | t }}"
+   title="{{ 'bestkeyshop.logo_title' | t }}">
+  {%- if template == 'index' and settings.header_position and settings.show_static_logo -%}
+    <img src="{{ headerlogo }}"
+         srcset="{{ headerlogo }} 1x, {{ headerlogoretina }} 2x"
+         alt="{{ headerlogoalt | default: shop.name }}"
+         class="tt-retina bks-logo-img" itemprop="logo" style="top:{{ item.logo_margin_top }}px"/>
+  {%- elsif headerlogo contains "title_" -%}
+    {%- render 'logo-bestkeyshop' -%}
+  {%- else -%}
+    <img src="{{ headerlogo }}"
+         srcset="{{ headerlogo }} 1x, {{ headerlogoretina }} 2x"
+         alt="{{ headerlogoalt | default: shop.name }}"
+         class="tt-retina bks-logo-img" itemprop="logo" style="top:{{ item.logo_margin_top }}px"/>
+  {%- endif -%}
+</a>

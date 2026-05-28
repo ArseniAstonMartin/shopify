@@ -1,0 +1,119 @@
+.tt-product .tt-row-btn form,
+.tt-product form[action*="/cart/add"] {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tt-product .tt-input-counter.style-01 {
+  flex: 0 0 auto;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 96px;
+  max-width: 110px;
+  height: 42px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+
+.tt-product .tt-input-counter.style-01 input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: center;
+  padding: 0 2px;
+  font-size: 14px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.tt-product .tt-input-counter.style-01 .minus-btn,
+.tt-product .tt-input-counter.style-01 .plus-btn {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tt-product .tt-btn-addtocart {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 42px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .tt-product .tt-row-btn form,
+  .tt-product form[action*="/cart/add"] {
+    gap: 6px !important;
+  }
+  .tt-product .tt-input-counter.style-01 {
+    min-width: 84px;
+    max-width: 96px;
+    height: 40px;
+  }
+  .tt-product .tt-btn-addtocart {
+    height: 40px;
+    line-height: 40px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .tt-product .tt-row-btn form,
+  .tt-product form[action*="/cart/add"] {
+    gap: 6px !important;
+  }
+  .tt-product .tt-input-counter.style-01 {
+    min-width: 76px;
+    max-width: 86px;
+    height: 38px;
+    padding: 0 4px;
+  }
+  .tt-product .tt-input-counter.style-01 input {
+    font-size: 13px;
+  }
+  .tt-product .tt-input-counter.style-01 .minus-btn,
+  .tt-product .tt-input-counter.style-01 .plus-btn {
+    width: 20px;
+    height: 20px;
+  }
+  .tt-product .tt-btn-addtocart {
+    height: 38px;
+    line-height: 38px;
+    font-size: 12px;
+    padding: 0 8px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .tt-product .tt-row-btn form,
+  .tt-product form[action*="/cart/add"] {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .tt-product .tt-input-counter.style-01,
+  .tt-product .tt-btn-addtocart {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+}

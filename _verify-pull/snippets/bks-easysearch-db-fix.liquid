@@ -1,0 +1,52 @@
+{%- comment -%}
+  EasySearch reads a stale CSV (t/2). Point loads to the live theme asset with mainland YMM rows.
+  Must run before easysearch.min.js (fetch/XHR intercept + settings patch).
+{%- endcomment -%}
+<script>
+(function () {
+  var dbUrl = {{ 's1zifj-t0_myshopify_com.csv' | asset_url | json }};
+  if (!dbUrl) return;
+  dbUrl += (dbUrl.indexOf('?') === -1 ? '?' : '&') + 'v=20260524ymm2';
+  window.bksEasysearchDbUrl = dbUrl;
+
+  function isStaleDbUrl(url) {
+    return url && String(url).indexOf('s1zifj-t0_myshopify_com.csv') !== -1;
+  }
+
+  if (window.fetch) {
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url);
+      if (isStaleDbUrl(url)) {
+        if (typeof input === 'string') input = dbUrl;
+        else input = new Request(dbUrl, input);
+      }
+      return nativeFetch.call(this, input, init);
+    };
+  }
+
+  var XO = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    if (isStaleDbUrl(url)) arguments[1] = dbUrl;
+    return XO.apply(this, arguments);
+  };
+
+  function patchSettings() {
+    var es = window.easysearch;
+    if (!es || !es.settings || !es.settings.form) return false;
+    if (es.settings.form.db !== dbUrl) {
+      es.settings.form.db = dbUrl;
+      if (typeof es.reloadDatabase === 'function') es.reloadDatabase();
+      else if (typeof es.initDatabase === 'function') es.initDatabase();
+      else if (typeof es.initAppDatabase === 'function') es.initAppDatabase();
+    }
+    return true;
+  }
+
+  document.addEventListener('easysearch_settings_inited', patchSettings);
+  var n = 0;
+  var t = setInterval(function () {
+    if (patchSettings() || ++n > 80) clearInterval(t);
+  }, 100);
+})();
+</script>
